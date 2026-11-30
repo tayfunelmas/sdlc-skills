@@ -1,0 +1,215 @@
+---
+name: close-work
+description: "Close a task: bring its documents to their final state (design doc reworded or incorporated, test and operations notes moved, plan deleted), then after your go-ahead commit, push, create or update the pull requests and write the changelog entry. Run it again after later changes to update the pull requests and the changelog."
+argument-hint: "[plan | design doc | task key] [instructions, e.g. \"changelog only\"]"
+disable-model-invocation: true
+---
+
+# Close work
+
+The closing step of a task, run after the last phase and its review. It finalizes the
+documents and then ships the task: commits, pull requests and the changelog entry.
+
+This is the one skill of the method that commits and pushes. It does so only after the user
+has seen what will be committed and has said go ahead.
+
+## Arguments
+
+All are optional and may come in any order.
+
+- **Plan, design doc or task key.** Without one, the current task is used.
+- **Instructions** that narrow the run, in plain words: for example "changelog only",
+  "no changelog", "documents only", or what becomes of the design doc.
+
+## Reads
+
+- The plan, the proposed design doc, and the existing documents the change affects.
+- The git state of every repository of the task, and the pull requests that already exist for
+  the task branch.
+- The tracker issue, when there is a task key.
+
+## Writes
+
+Documents:
+
+- The proposed design doc: reworded as a current design and renamed without the task key, or
+  incorporated into the existing documents and removed. The user chooses.
+- Deployment and operations notes: moved from the plan into the current-state documents. The
+  test documentation is already in the design doc and moves with it.
+- Other documents the change affects, including agent instruction files.
+- The plan: deleted.
+
+Git and tracker, only after the user's go-ahead:
+
+- Commits in every repository of the task: the staged changes and the document changes. When
+  the plan was never committed, there are two commits, so that git history keeps the plan: the
+  work with the plan, then the closing changes.
+- A push of each task branch. It never force-pushes or rewrites history.
+- A pull request per repository: created, or updated when one exists and its title or
+  description no longer matches. Pull requests of the same task link to each other.
+- The changelog entry of the task in the tracker.
+
+## Stops
+
+- To ask what becomes of the proposed design doc.
+- Before any git action. It shows, per repository, what will be committed, the commit message
+  and the pull request title, and waits. Unstaged or untracked changes are listed and never
+  included without being asked.
+- At the end, with the pull request links and the changelog text.
+
+## Running it again
+
+On a task that is already closed, or one that never had a plan or a design doc, it skips the
+document part and does the git and tracker part.
+
+## Next
+
+Nothing. Run `/close-work` again when later changes need to reach the pull requests.
+
+## Procedure
+
+Paths are relative to this skill's directory. Open these files with the file-reading tool;
+the shell may not be allowed to reach them. Read these first:
+
+- [../sdlc-method/workspace.md](../sdlc-method/workspace.md): the layout, the task, the
+  tracker, the repository's own rules, where documents live;
+- [../sdlc-method/git.md](../sdlc-method/git.md): the git rules. This skill is the exception
+  they name, within the limits below;
+- [../sdlc-method/documents.md](../sdlc-method/documents.md): the kinds of document, the
+  layers and the writing standard.
+
+Read [references/pull-requests.md](references/pull-requests.md) when you reach step 8, and
+[references/changelog.md](references/changelog.md) when you reach step 9.
+
+### 1. Find out which run this is
+
+Find the layout and the task, then the plan and the design doc (workspace.md, section 5).
+Note the git state of each repository (git.md, section 2).
+
+| What exists | Do |
+|---|---|
+| A plan with phases that are not "Done", a plan without an implementation review, or a proposed design doc without a plan | Say what is open, ask whether to close anyway, and stop. |
+| A plan that is implemented and reviewed, and a proposed design doc | The whole run: steps 2 to 10. |
+| No plan, and no proposed design doc | The documents are final, or the task never had any. Skip to step 5. |
+
+The instructions of the invocation narrow the run: "documents only" ends after step 4,
+"changelog only" does step 9 alone, "no changelog" leaves step 9 out.
+
+### 2. Ask what becomes of the proposed design doc
+
+Unless the invocation says it, ask and stop. Give a recommendation:
+
+- **Reword it as a current design.** It stays a document of its own. This fits a new
+  component or capability that the existing documents do not describe.
+- **Incorporate it** into the existing documents of the system, and remove it. This fits a
+  change to something that already has its documents, such as a fix or an extension.
+
+### 3. Keep the plan for git history
+
+Look whether the plan was ever committed (`git log --oneline -- <plan>`). When it was not,
+the first commit of step 7 has to contain it, so stage the plan and the proposed design doc
+now, as they are, before you change them. Say that you did. These two files are the only
+thing this skill stages before the go-ahead.
+
+### 4. Bring the documents to their final state
+
+The design doc must have no open questions. When it has, stop and ask.
+
+**When the doc is reworded as a current design:**
+
+- The first line becomes the "Current design" line, and the status table becomes the one of a
+  current design, with today's date as the date it was checked against the code.
+- Reword the document to describe what is. Remove "will", the phases, and every reference to
+  the plan, the task's steps or the history of the work. The document must stand alone.
+- Section 2 becomes "Purpose and requirements": what the component is for and what it must
+  do. The analysis of a defect that is now fixed shrinks to what a later reader needs.
+- Keep the level of detail. Closing rewords the document; it does not shorten it.
+- Keep sections 5 and 8. The boundaries and the reasons for decisions cannot be read from the
+  code.
+- Fill section 7 from sections 4 and 5 of the plan, with what stays true after release: how
+  to run it locally, configuration, feature flags, the order of deployment, how to roll back.
+- Fill section 11, the code map, from the code.
+- Check section 6 and Appendix A against the test code: every test that is listed exists.
+- Rename the file without the task key, and correct the links that point to it.
+
+**When the doc is incorporated:**
+
+- Move each part to where it belongs in the existing documents: overview-level content into
+  their overviews, detail into their detail sections, and boundaries, decisions, tests and
+  operations notes into the matching sections. Follow the layering rules (documents.md,
+  section 4): do not paste detail into a short section.
+- Keep a content map for the message of step 6: where each section of the proposed doc went.
+- Delete the proposed doc, and correct the links that point to it.
+
+**In both cases:**
+
+- Check what you write about the code against the code.
+- Update the other documents the change affects: API and database documents, READMEs,
+  operating guides, changelog files that a repository keeps.
+- When the work created a rule that agents should follow from now on, propose the exact text
+  for the repository's instruction files in the message of step 6. Add it only when the user
+  agrees.
+- Move what must outlive the plan and is not in a document yet. Name still-open items of the
+  plan, such as deferred work or known unrelated failures, in the message of step 6.
+- Delete the plan.
+
+Leave all of these changes unstaged. Delete and rename files with plain file operations, not
+with `git rm` or `git mv`: the staged area has to stay as it is until the go-ahead, because
+the first commit is made from it.
+
+### 5. Prepare the git part
+
+Per repository of the task, work out:
+
+- **The commits.** When step 3 staged the plan: commit 1 is everything staged now, which is
+  the work with the plan; commit 2 is the closing changes of step 4. Otherwise there is one
+  commit: the staged changes together with the closing changes. A repository with nothing to
+  commit gets no commit.
+- **The commit messages,** in the repository's convention (git.md, section 1).
+- **Changes that are neither staged nor made by this run.** List them. They are not included
+  unless the user says so.
+- **The pull request:** whether one exists for the task branch, and the title it will get
+  (references/pull-requests.md).
+
+Draft the changelog entry (references/changelog.md), unless the run leaves the changelog out.
+
+### 6. Stop before any git action
+
+Show, per repository: what each commit will contain, as a short list of files or areas; the
+commit messages; the changes that will be left out; the pull request title, and whether the
+pull request is created or updated. Then show the changelog entry, the content map if a doc
+was incorporated, and any text proposed for instruction files.
+
+Ask for the go-ahead, and stop. A go-ahead covers what this message shows. When the user
+changes something, show the affected part again before you act.
+
+### 7. Commit and push
+
+After the go-ahead, per repository:
+
+1. Make the commits of step 5. For the closing commit, stage the closing changes by path.
+2. Push the task branch with a normal push, setting the upstream when the branch is new on
+   the remote.
+
+Never amend, never force-push, never rewrite history. When a push is rejected or the branch
+has diverged, stop and report it. A repository without a remote is committed and not pushed;
+say so.
+
+### 8. Create or update the pull requests
+
+Follow references/pull-requests.md. Create a pull request where none exists. Update the title
+or the description of an existing one only when it no longer matches the changes.
+
+### 9. Write the changelog entry
+
+Follow references/changelog.md. Skip this step when the task has no tracker issue, and say
+so.
+
+### 10. The closing message
+
+- The commits per repository, and what was pushed.
+- The pull requests with their links, titles and whether they were created or updated.
+- The changelog entry as it was written, or why it was not.
+- What was left out or skipped: uncommitted changes, repositories without a remote, a tracker
+  that could not be reached.
+- What is left for the user: reviews, merging, and manual checks the plan named.

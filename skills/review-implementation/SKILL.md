@@ -1,0 +1,193 @@
+---
+name: review-implementation
+description: "Review implemented code together with its design doc and plan, for the whole work or for selected phases, capped by a severity bar and by the boundaries the design records. Fixes findings at or above the bar, each with a test, and lists the rest."
+argument-hint: "[plan | design doc] [phases=A-B] [bar=low|medium|high|critical] [rounds=N] [stage] [focus | intent]"
+disable-model-invocation: true
+---
+
+# Review implementation
+
+The last step of the implementation phase. It reviews the code and the documents together,
+against what the design set out to do, and it ends: it fixes what matters, lists the rest,
+and stops.
+
+## Arguments
+
+All are optional and may come in any order.
+
+- **Plan or design doc:** its path. Without one, the documents of the current task are used.
+- **`phases=A-B`:** the phases to review. The default is every implemented phase.
+- **`bar=`** the lowest severity that gets fixed: `low`, `medium`, `high` or `critical`. The
+  default is `medium`.
+- **`rounds=N`:** the most review rounds to run. The default is 2: one full review, then one
+  check of the fixes.
+- **`stage`:** stage the fixes when the review is done. Without it they stay unstaged, apart
+  from the implementation.
+- **Focus:** a part or a concern to look at first.
+- **Intent:** for a change that has no design doc, what it is meant to do and which decisions
+  are settled. The review measures the code against that.
+- On a later run: **answers** to the review's questions, or a request to fix a finding that
+  was left below the bar, for example "fix F4".
+
+## Reads
+
+- The design doc and the plan, with the boundaries the design records.
+- The changes of the selected phases in every repository: committed on the task branch,
+  staged and unstaged.
+- The tests and the test documentation.
+
+## Writes
+
+- Fixes for findings at or above the bar: code, a test that fails without the fix, and the
+  documents the fix affects.
+- A finding that needs the user's decision becomes a question, not a fix.
+- The review result in the plan's status: date, bar and scope.
+- Staged changes only with `stage`. It never commits.
+
+## Stops
+
+After the last round. The closing message lists every finding with its scenario and severity:
+fixed, turned into a question, declined with its reason, or below the bar and left alone. It
+also reports the checks that were run and their results.
+
+## Next
+
+`/close-work`. After a review of selected phases: the next `/implement-phase`.
+
+## Procedure
+
+Paths are relative to this skill's directory. Open these files with the file-reading tool;
+the shell may not be allowed to reach them. Read these first:
+
+- [../sdlc-method/review.md](../sdlc-method/review.md): what counts as a finding, the bar, the
+  boundaries, fixing, rounds, fresh eyes, and the closing message;
+- [../sdlc-method/workspace.md](../sdlc-method/workspace.md): the layout, the task, the
+  repository's own rules, where documents live;
+- [../sdlc-method/git.md](../sdlc-method/git.md): what you may do in git, and how to read the
+  state;
+- [../sdlc-method/implementing.md](../sdlc-method/implementing.md): the rules for changing
+  code, which hold for every fix.
+
+### 1. Find out which run this is
+
+Find the layout and the task, then the plan and the design doc (workspace.md, section 5).
+
+| What exists | Do |
+|---|---|
+| This session already reviewed, and the reply holds answers or asks for a fix | Apply them, run the checks for what changed, and stop. |
+| A plan, and `phases=` in the invocation | Review those phases. |
+| A plan, and no `phases=` | Review every phase that is "Done". When some phases are not done, say which ones the review leaves out. |
+| No plan and no design doc | Review against the intent in the invocation. Restate it first: what the change is meant to do, and which decisions are settled. When it is too thin to measure code against, ask, and stop. |
+
+### 2. Set up
+
+- Note the git state of each repository (git.md, section 2). Work out what is under review:
+  the changes of the task against the base branch, whether committed, staged or unstaged.
+- Start a findings file in the session's scratch directory, not in a repository: one line per
+  finding with its number, severity, place, summary and status. Bring it up to date after
+  every round. A long review outlives its context, and this file is what survives.
+- Read section 7 of the plan, the known unrelated failures. They are not findings.
+
+### 3. Fix the reference
+
+"Correct" means: as the design says. Read, for the phases in scope:
+
+- section 5 (boundaries) and section 8 (decisions) of the design doc first. What they settle
+  is not reopened;
+- the design sections the phases implement, the contracts in section 2 of the plan, and
+  section 6 of the plan, where the implementation recorded what it found and changed.
+
+Then write down, from the design, where this change can do real harm: data it deletes or
+overwrites, lines between users or tenants, input that callers supply, state that several
+instances share, steps that can be interrupted, migrations, feature flags. These are reviewed
+first and most closely. A review that spreads its attention evenly spends most of it where
+nothing can go wrong.
+
+### 4. Round 1: the review
+
+Go component by component, in the order of the plan's phases: the design section, then the
+code, then its tests. Then look across the components.
+
+What to look for, most important first:
+
+1. **Harm.** Data lost or corrupted; data shown to the wrong user or tenant; an operation
+   that lacks its permission check; secrets in responses or logs; a migration that can fail or
+   block; a feature flag that does not gate what it should; one failure that stops the work
+   for everyone.
+2. **Defects.** Wrong logic or wrong state changes; a race between instances; a crash between
+   two steps that leaves things inconsistent; wrong error handling or retrying; a resource
+   that is not released; a missing timeout; the edge cases the design's own scenarios name.
+3. **Gaps, in both directions.** Behaviour the design promises and the code lacks. Behaviour
+   in the code that neither the design nor section 6 of the plan mentions. For each departure
+   that section 6 records: is it acceptable?
+4. **Contracts between components and repositories.** Field names, enumerations, routes,
+   error codes and schemas, each consumer against its provider. A contract written for people
+   outside the system, against the code that implements it.
+5. **Tests.** A main behaviour without a test; a test that cannot fail, or passes for the
+   wrong reason; a test that depends on timing or on state left by another test; a claim in
+   section 6 or Appendix A of the design doc that the test code does not bear out.
+6. **Documents and configuration.** The design doc and the other documents say what the code
+   does, and agree with each other. Configuration, deployment files and the local stack are
+   in step with the code.
+7. **The repository's rules,** from its instruction files.
+
+For a large change, share the reading among sub-agents (review.md, section 7). Cut the work
+along the components of the plan, and add slices that cut across them: one that follows each
+contract from provider to consumer, and one that maps the tests the design lists to the test
+code.
+
+A small change needs none of this apparatus: read it, check it against the design, and
+report.
+
+### 5. Verify, rate and sort
+
+Check each lead in the code yourself. Give each finding a severity and write it in the
+finding format (review.md, sections 2 to 4). Drop what falls under a boundary or a recorded
+decision, and what is only an idea for an improvement. Remove duplicates. Bring the findings
+file up to date.
+
+### 6. Fix at or above the bar
+
+Fix in order of severity, by review.md, section 5, and implementing.md.
+
+- Write the test that shows the defect first and see it fail; then fix and see it pass.
+- Change the documents the fix affects in the same step, including section 6 and Appendix A
+  of the design doc when tests change.
+- Run builds and tests one at a time.
+- A fix that would change a contract, the design's approach or the scope is a question for
+  the user, not a fix.
+
+Bring the findings file up to date after each fix.
+
+### 7. Later rounds
+
+Up to the limit of `rounds=`, each later round checks the fixes of the round before it and
+nothing else (review.md, section 6). With `rounds=1` no fix is checked; say so in the closing
+message.
+
+To see the fixes: when the work under review is committed or staged, `git diff` shows exactly
+what the review changed. Otherwise go by the findings file.
+
+### 8. Run the checks
+
+After the last round, run the repository's check and test commands (implementing.md,
+section 4):
+
+- for a review of the whole work, the full check and test run that the instruction files
+  name, in every repository of the task;
+- for a review of selected phases, the checks of the areas those phases and your fixes
+  touched.
+
+A failure your fixes caused is yours to fix. A failure that exists without the change goes to
+section 7 of the plan with its evidence.
+
+### 9. Record and stop
+
+- When the review covered the whole work: set the plan to "Reviewed, bar <severity>" with
+  the date, and the Implementation row of the design doc to "Reviewed".
+- When it covered selected phases: add a row to section 6 of the plan: the phases, the bar,
+  and the numbers of findings fixed and open.
+- With `stage` in the invocation, stage the fixes by path (git.md, section 1). Do not commit.
+
+Then stop with the closing message of review.md, section 8. Add what is left for a person:
+the manual checks the plan names, and reading the diff of the fixes.
