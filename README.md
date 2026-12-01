@@ -322,6 +322,8 @@ The skills will not be right the first time, and a way of working changes.
 /retro
 /retro KEY-123
 /retro last 3
+/retro "plan-implementation: categorize each phase as Contracts, Component, Integration or Verification"
+/retro docs/design/payments.md "the categories of the phases in the plan"
 ```
 
 `/retro` reads sessions from the transcripts on disk, so it also sees what compaction removed
@@ -329,6 +331,10 @@ from the context. It looks for the places where you corrected the agent, instruc
 gave that a skill should have carried, questions that were needless or missing, and decisions
 that reveal a general preference. It proposes changes and stops. It edits nothing in the
 skills before you approve.
+
+You can also give it the change directly: a note in your words, or a document whose structure
+you like, with the section or the structure to capture. It learns the structure, not the
+content, and asks when it is not clear what to capture.
 
 **Each lesson has one of three homes:**
 
@@ -387,7 +393,7 @@ may come in any order.
 
 | Command | What it does |
 |---|---|
-| `/retro [session id, task key, or "last N"]` | Proposes changes to skills, playbooks or project documents from what happened in sessions. |
+| `/retro [session id, task key, "last N", a note, or a document and what to capture]` | Proposes changes to skills, playbooks or project documents from what happened in sessions, or from a note or a document you give it. |
 | `/update-from-main [notes]` | Merges the base branch into every task branch and adapts the work. |
 
 `bar=` takes `low`, `medium`, `high` or `critical`. The default is `medium`.

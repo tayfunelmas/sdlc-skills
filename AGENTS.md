@@ -73,3 +73,6 @@ temporary name. To test `retro`, point `SDLC_SKILLS_DIR` at a scratch copy of th
 
 Do not commit, and stage only when the user tells you to. Do not push. Do not change anything
 under `~/.claude/skills/` unless the user asks for it.
+
+This repository needs no pull requests. When the user asks for a commit and a push, commit on
+`main` and push `main` directly.

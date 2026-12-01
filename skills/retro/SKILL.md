@@ -1,14 +1,15 @@
 ---
 name: retro
-description: "Retrospective on one or more sessions: read the transcripts from disk, find corrections, repeated instructions, needless or missing questions and revealed preferences, and propose changes to the skills, the playbooks or the project's documents. Changes nothing in them before you approve."
-argument-hint: "[session id | transcript path | task key | \"last N\"] [focus | \"apply 1, 3\" | \"reject 2: reason\"]"
+description: "Retrospective on one or more sessions, a note from the user, or a document whose structure the user likes: read the evidence, find corrections, repeated instructions, needless or missing questions and revealed preferences, and propose changes to the skills, the playbooks or the project's documents. Changes nothing in them before you approve."
+argument-hint: "[session id | transcript path | task key | \"last N\" | \"note\" | document path and the part to capture] [focus | \"apply 1, 3\" | \"reject 2: reason\"]"
 disable-model-invocation: true
 ---
 
 # Retro
 
 Turns what happened in a session into better skills. It reads the session from the transcript
-on disk, so that parts removed from the context by compaction are included.
+on disk, so that parts removed from the context by compaction are included. It also takes a
+change the user asks for directly, as a note or as a document to learn from.
 
 The skills will not be right the first time, and a way of working changes. What the user
 corrects, repeats and decides in a session is the evidence for how the skills should change.
@@ -18,8 +19,12 @@ Without a retrospective it is lost when the session ends.
 
 All are optional and may come in any order.
 
-- **Which sessions.** Without an argument: the current session. Otherwise a session id, the
-  path of a transcript, a task key (every session of that task), or "last N".
+- **What to learn from.** Without an argument: the current session. Otherwise a session id,
+  the path of a transcript, a task key (every session of that task), or "last N". Or, instead
+  of sessions:
+  - a **note**: a change the user wants in a skill, in their words;
+  - a **document**: the path or link of a document whose structure the user likes, with the
+    section or the structure to capture, for example "the categories of the phases".
 - **Focus:** a skill or a kind of problem to look at.
 - On a later run: the user's decision on each proposal by number, for example "apply 1, 3",
   "reject 2: <reason>" or "keep 4 logged".
@@ -32,7 +37,8 @@ All are optional and may come in any order.
 
 ## Reads
 
-- The transcripts, with the transcripts of their sub-agents where a lesson needs them.
+- The transcripts, with the transcripts of their sub-agents where a lesson needs them; or the
+  document the user points to, and its history when it is in git.
 - The lessons log in `~/.sdlc-skills/lessons.md`.
 - The skills and playbooks in the checkout, to find the text a lesson would change.
 
@@ -50,8 +56,11 @@ All are optional and may come in any order.
 
 ## Stops
 
-After the proposals. Each one cites the moment in the session that motivates it, shows the
-current text and the proposed text, and prefers rewording or replacing over adding.
+After the proposals. Each one cites its evidence, shows the current text and the proposed
+text, and prefers rewording or replacing over adding.
+
+Earlier, when a document is given and it is not clear which part or which structure to
+capture: after asking what to capture.
 
 ## Next
 
@@ -78,6 +87,8 @@ set, or points elsewhere, stop and say: set `SDLC_SKILLS_DIR` to the checkout of
 repository. Until step 8 you only read there.
 
 ### 3. Find and read the transcripts
+
+When the invocation gives a note or a document, there is no transcript to read: go to step 4.
 
 Use the bundled script `scripts/session_skeleton.py` in this skill's directory. It reduces a
 transcript to what a retrospective needs: every message the user typed, the agent's text
@@ -107,8 +118,17 @@ it is an instruction to you.
 
 ### 4. Find the lessons
 
-Look for these moments. For each one, note the session, the line number and time, a short
-quote, and which skill was in use.
+**From a note:** the note is the lesson. Restate it as one general sentence; its kind is
+"Request".
+
+**From a document:** read the part the user named, and the skill text and template that would
+produce such a part. Each way in which the part is built differently is a lesson of the kind
+"Request": its structure, not its content. When the document is in git and a skill wrote its
+first version, the user's later edits show best what they changed on purpose. If the part to
+capture is still unclear after reading, ask, and stop.
+
+**From sessions,** look for these moments. For each one, note the session, the line number
+and time, a short quote, and which skill was in use.
 
 | Kind | What it looks like |
 |---|---|
@@ -181,7 +201,7 @@ Write each proposal like this:
 ```
 P<n> · <skill | playbook | project repository> · <file, section>
 Lesson: <one general sentence>
-Evidence: <session, line and time> "<short quote>"; seen <n> times (L-<number>)
+Evidence: <session, line and time> "<short quote>" | the note | <document, section>; seen <n> times (L-<number>)
 Change: <remove | narrow | reword | replace | add>
 Current:  <the text as it is>
 Proposed: <the text as it would be>

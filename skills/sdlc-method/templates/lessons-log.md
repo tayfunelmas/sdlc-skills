@@ -31,7 +31,8 @@ How to fill it
 <!--
 Kind: "Correction" (the user corrected or redirected the agent), "Repeated instruction" (an
 instruction a skill should have carried), "Needless question", "Missing question",
-"Preference" (a design decision that reveals a general preference).
+"Preference" (a design decision that reveals a general preference), "Request" (a note or a
+document the user gave the retrospective).
 Home: a skill, a playbook, or a project repository with the file that should hold it.
 Status: "Logged", "Proposed <date>", "Applied <date>: <what changed>",
 "Rejected <date>: <reason>".
@@ -40,3 +41,4 @@ Status: "Logged", "Proposed <date>", "Applied <date>: <what changed>",
 **Evidence**
 
 - <YYYY-MM-DD>, session `<session id>`, <timestamp>: "<short quote, or what happened>"
+  <!-- For a request: <YYYY-MM-DD>, note: "<the note>" or document `<path>`, <section> -->
