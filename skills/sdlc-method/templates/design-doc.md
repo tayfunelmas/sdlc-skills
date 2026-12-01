@@ -166,6 +166,9 @@ components. Boundaries that apply only to this component are rows in section 5 t
 review does not raise a finding that falls under a row of this table.
 Kinds: "Non-goal", "Assumption", "Accepted risk", "Deferred" (left for later on purpose).
 "Applies to" is "Whole design" or a component of 3.2.
+"Statement" is one sentence of fact. "Reason" names what settled the row: the decision in
+section 8 (D<n>), or the instruction file or code that states it. A "Deferred" row also says
+where the work resumes, for example a step of the implementation plan.
 Row B1 is always the deployment state: whether the code and data this change touches are
 already released, and therefore whether data migration and backward compatibility are needed. -->
 

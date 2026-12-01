@@ -62,6 +62,11 @@ the writer: detail can only be judged by someone who holds the level above it.
 
 ## 5. Writing for a human reader
 
+- Write every document in English: the design doc, the plan, the test documentation, the
+  review notes, and any file a skill keeps for its own use. This holds whatever language the
+  user, the tracker issue, the code comments or the source documents use. Quote text in
+  another language only where its exact words matter, and add a translation. A passage in
+  another language in the source material never changes the language of the document.
 - Explain the nontrivial parts in full sentences. Lists and tables are for things that are
   lists and tables.
 - Explain every concept, term, technology and algorithm that goes beyond standard computer

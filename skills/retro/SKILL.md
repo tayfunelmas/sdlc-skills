@@ -167,7 +167,8 @@ cannot be stated without them belongs to the project.
 
 The log is `~/.sdlc-skills/lessons.md`. Create the directory and the file from the skeleton
 when they do not exist. The log is outside every repository, so evidence may quote the
-session as it was. Never copy a secret into it. It is not kept under `~/.claude/`, because
+session as it was. Never copy a secret into it. Write the log in English; quote the session in
+another language only with a translation. It is not kept under `~/.claude/`, because
 Claude Code asks for approval at every write there.
 
 When the write to the log is refused, do not look for another way to write it. Give the
