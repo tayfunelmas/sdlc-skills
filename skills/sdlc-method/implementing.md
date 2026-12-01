@@ -61,6 +61,9 @@ The next session starts from the documents, so they are updated when things happ
 the end.
 
 - A discovery, a decision or a change of plan becomes a row in section 6 of the plan at once.
+- When the plan lacks what later phases will need, such as a utility class, a shared helper or
+  a contract that turned out to be necessary, add it to the plan (section 2 or the later
+  phase's section) as soon as you decide on it.
 - When it changes the design, correct the design doc in the same step. The design doc shows
   the latest state only.
 - A new integration or component test gets its row in Appendix A of the design doc, and in

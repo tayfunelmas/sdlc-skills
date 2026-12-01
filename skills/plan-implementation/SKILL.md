@@ -117,6 +117,13 @@ When a component spans repositories, so does its phase. Name the repositories of
 and keep the order that separately released parts need, for example a server contract before
 its client.
 
+**Milestones.** When the design defines milestones, or the plan has more than about eight
+phases, group the phases under milestone rows in the phase table. Each milestone is a result
+the user can check, and its phases run in this order: components, then an integration phase
+(guides, wiring), then a verification phase when the design calls for a run. Contracts stay in
+phase 1 and serve all milestones. Name each milestone after what it delivers, and state in the
+overview what it ends with. A small plan has no milestones.
+
 A small task may need only two phases: the contracts, then the change. Do not add phases to
 match the skeleton.
 

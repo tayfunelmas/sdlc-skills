@@ -42,7 +42,7 @@ All are optional and may come in any order.
   documents the fix affects.
 - A finding that needs the user's decision becomes a question, not a fix.
 - The review result in the plan's status: date, bar and scope.
-- Staged changes only with `stage`. It never commits.
+- Staged changes only with `stage`. It always asks before committing.
 
 ## Stops
 
@@ -187,7 +187,7 @@ section 7 of the plan with its evidence.
   the date, and the Implementation row of the design doc to "Reviewed".
 - When it covered selected phases: add a row to section 6 of the plan: the phases, the bar,
   and the numbers of findings fixed and open.
-- With `stage` in the invocation, stage the fixes by path (git.md, section 1). Do not commit.
+- With `stage` in the invocation, stage the fixes by path (git.md, section 1). Do not commit without asking (git.md, section 1).
 
 Then stop with the closing message of review.md, section 8. Add what is left for a person:
 the manual checks the plan names, and reading the diff of the fixes.

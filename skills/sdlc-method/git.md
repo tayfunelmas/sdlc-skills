@@ -6,8 +6,8 @@ own. So the rules are few and strict.
 
 ## 1. Rules
 
-- **Do not commit.** The exception is a skill that says it commits, and then only after the
-  user has seen what will be committed and has confirmed it in this session.
+- **Always ask before committing.** Never commit on your own: show what will be committed,
+  propose the message, and commit only after the user has confirmed it in this session.
 - **Stage only when told.** A skill that changes code has two modes, and the user picks one
   per run:
   - with `stage` in the invocation, stage the changes of this run when the run is done;

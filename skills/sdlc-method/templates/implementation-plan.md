@@ -41,6 +41,7 @@ How to fill it
 
 | # | Phase | Kind | Repositories | Builds on | State |
 |---|---|---|---|---|---|
+| | **Milestone 1: <what it delivers>** | | | | |
 | 1 | Contracts | Contracts | <repositories> | | Not started |
 | 2 | <Component> | Component | <repository> | 1 | Not started |
 | 3 | <Component> | Component | <repository> | 1 | Not started |
@@ -55,6 +56,9 @@ Kinds of phase
 - Component: one component built in depth behind its contracts.
 - Integration: components joined into the larger structure. Comes after its components.
 - Verification: a run, not code, for example a validation on a local stack.
+
+Milestone rows are optional and have empty cells. A large plan uses them; a verification phase
+closes a milestone.
 
 States of a phase: "Not started", "In progress", "Done" with its date.
 Whether a phase is unstaged, staged or committed is read from git, not recorded here.

@@ -1,6 +1,6 @@
 ---
 name: implement-phase
-description: "Implement the next phase of an implementation plan in this session: check the workspace, review the earlier phases, build and test the phase, and update the plan, the design doc and the test documentation. Resumes from the plan's progress notes. Never commits; stages only when told."
+description: "Implement the next phase of an implementation plan in this session: check the workspace, review the earlier phases, build and test the phase, and update the plan, the design doc and the test documentation. Resumes from the plan's progress notes. Commits only after the user confirms at the end; stages only when told."
 argument-hint: "[plan] [phase=N] [stage] [special instructions for this phase]"
 disable-model-invocation: true
 ---
@@ -37,7 +37,8 @@ All are optional and may come in any order.
   of plan.
 - In the design doc: corrections that the discoveries require, and the tests of this phase in
   section 6 and Appendix A.
-- Staged changes only with `stage`. It never commits.
+- Staged changes only with `stage`. It commits only when the user confirms at the end of the
+  phase.
 
 ## Stops
 
@@ -180,7 +181,11 @@ When you resume, trust the progress notes and git over what you remember.
    design doc to "Done".
 4. With `stage` in the invocation, stage this run's changes by path (git.md, section 1).
    Without it, stage nothing.
-5. Do not commit.
+5. Always ask before committing. Offer to: propose a commit message (git.md, section 1) and ask whether to
+   commit. When earlier phases' changes are staged and this phase's are unstaged, warn that
+   a plain commit takes only the staged part, and name which files belong to which phase, so
+   that the user can pick what to commit. Commit only after the user confirms, and only the
+   files they chose.
 
 ### 9. The closing message
 
@@ -198,8 +203,8 @@ do not list files.
 6. **Discoveries and decisions:** what changed in the plan and in the design doc.
 7. **Waiting for you:** questions, each with a recommendation.
 8. **Noticed, not touched:** leave this out when there is nothing.
-9. **Git:** what is staged and what is not; nothing is committed. Give the commit message
-   the plan suggests.
+9. **Git:** what is staged and what is not; nothing is committed. Propose the commit message
+   and ask whether to commit (step 8).
 10. **Next:** the next command.
 
 After a contracts phase, say that this is the stop for reviewing the contracts, and that
