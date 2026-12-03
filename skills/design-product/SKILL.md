@@ -174,7 +174,8 @@ row of 3.4 to its subsection.
   stored and computes no results of its own.
 - **Status** is always readable as text. Colour supports a label and never replaces it, and a
   colour that marks a type does not also mean severity.
-- **Labels** use the names users see, from 3.1 and the glossary, and nothing else.
+- **Labels** use the names users see, from 3.1 and the glossary, and nothing else. Labels
+  and messages follow [../sdlc-method/ui-text.md](../sdlc-method/ui-text.md).
 
 Stay at this level: a screen names the existing page it follows and the design system
 components it uses, but no new code. Check before you stop: every screen of 3.4 has its

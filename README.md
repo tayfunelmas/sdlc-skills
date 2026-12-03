@@ -12,6 +12,7 @@ skill carries the method.
 - [The lifecycle at a glance](#the-lifecycle-at-a-glance)
 - [A task from start to close](#a-task-from-start-to-close)
 - [Existing code and documents](#existing-code-and-documents)
+- [UI text](#ui-text)
 - [Improving the skills](#improving-the-skills)
 - [Skill reference](#skill-reference)
 - [Install](#install)
@@ -337,6 +338,43 @@ form "the system does X when Y happens", and says what is not covered. The list 
 component's design doc: a short part in section 6 and every test in Appendix A. It runs to
 the end without a stop.
 
+## UI text
+
+Two skills look after the text users read: labels, buttons, messages, notifications, and their
+translations. They work on translation files, one file per language, wherever they are; you
+name them. Both measure text by the same rules: what happened and what the user can do next,
+in the user's words and not the system's, one term for one concept, and translations that say
+the same thing as a native speaker would.
+
+Product terms belong to the product, so they live in a glossary in its repository. It records
+which word names each concept in each language, and whether a term such as "tenant" is
+translated or kept in English, because its dictionary translation may suggest something else.
+These choices are yours; the skills propose them as questions.
+
+### Review the existing text
+
+```
+/review-ui-text src/assets/i18n
+/review-ui-text src/assets/i18n settings. bar=low
+```
+
+The skill checks that the files are valid and that every language has the same keys and
+placeholders. Then it settles the glossary and stops when a term needs your decision. After
+your answers it reviews every message in its place in the code, fixes findings at or above
+the bar in every language at once, and lists the rest. It changes text only, never keys or
+code.
+
+### Write new text
+
+```
+/write-ui-text "an error when the export fails, and a notification when it is done" src/assets/i18n
+/write-ui-text "polish: 'Cannot delete, item in use'" languages=en,de,tr
+```
+
+From a description of the situation or from drafts, the skill writes each message in the
+reference language and in every other language, reuses existing messages where they fit, and
+adds the new ones to the translation files. Give feedback in plain words, or reply "approved".
+
 ## Improving the skills
 
 The skills will not be right the first time, and a way of working changes.
@@ -413,6 +451,13 @@ may come in any order.
 | `/refresh-design-doc <doc>` | Reports where a design doc and the code disagree, and corrects the doc after you confirm. |
 | `/document-tests <tests or module> [design doc]` | Writes the test documentation into the design doc. |
 
+**UI text**
+
+| Command | What it does |
+|---|---|
+| `/review-ui-text <translation files> [reference language] [keys] [bar=…] [glossary]` | Settles the product's terms in a glossary, then reviews the messages and fixes at or above the bar in every language. |
+| `/write-ui-text "request" [translation files] [languages] [keys]` | Writes new messages, or polishes drafts, in every language, and adds them to the translation files. |
+
 **Improving, and git**
 
 | Command | What it does |
@@ -438,7 +483,7 @@ scripts/link-skills.sh --dry-run   # see what would change
 scripts/link-skills.sh
 ```
 
-The script links every entry of `skills/` into `~/.claude/skills/`: fourteen skills and the
+The script links every entry of `skills/` into `~/.claude/skills/`: sixteen skills and the
 two shared folders, `sdlc-method` and `sdlc-playbooks`. The shared folders are not skills. The
 skills read their common rules, the document skeletons and the playbooks from them, so they
 must be linked too. A change to a file in the checkout takes effect without running the script
@@ -527,6 +572,8 @@ skills read and follow them.
 - **A place for design docs,** for example `docs/design/` or a `design-docs/` directory beside
   a service. Plans go into a `plans/` directory beside it. `/design-product` also needs a
   place for product documents, such as `product-docs/`.
+- **A glossary of UI terms,** for `/review-ui-text` and `/write-ui-text`. When there is none,
+  `/review-ui-text` creates one beside the translation files.
 - **A tracker integration** in the session, when tasks have tracker keys: tools or a
   command-line client for reading issues and for writing the changelog field.
 - **The `gh` command,** for pull requests on GitHub.
@@ -558,6 +605,7 @@ skills/
   design-product/  start-work/  design-change/  plan-implementation/  review-design/
   implement-phase/  review-implementation/  close-work/
   document-component/  restructure-design-doc/  refresh-design-doc/  document-tests/
+  review-ui-text/  write-ui-text/
   retro/  update-from-main/
   sdlc-method/       rules shared by the skills, and the document skeletons
   sdlc-playbooks/    playbooks about public technologies, with an index
@@ -577,6 +625,7 @@ it reads and writes, where it stops, and what comes next. The second part is the
 | `sdlc-method/implementing.md` | Rules for changing code |
 | `sdlc-method/review.md` | What counts as a finding, severity, the bar, rounds |
 | `sdlc-method/existing-work.md` | Rules for documenting existing code |
+| `sdlc-method/ui-text.md` | Rules for UI text and its translations, the glossary, findings in text |
 | `sdlc-method/templates/` | Skeletons of the design doc, the product design doc, the plan, the test documentation, a playbook and the lessons log |
 
 ### Other agents
