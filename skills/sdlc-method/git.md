@@ -7,7 +7,9 @@ own. So the rules are few and strict.
 ## 1. Rules
 
 - **Always ask before committing.** Never commit on your own: show what will be committed,
-  propose the message, and commit only after the user has confirmed it in this session.
+  propose the message, and commit only after the user has confirmed it in this session. When
+  the changes serve different purposes (code, plan or design documents, a copied or generated
+  file), propose one commit for each and say which files go into which.
 - **Stage only when told.** A skill that changes code has two modes, and the user picks one
   per run:
   - with `stage` in the invocation, stage the changes of this run when the run is done;

@@ -16,6 +16,12 @@ holds a correct picture.
 The test documentation is part of the design doc: section 6 and Appendix A, from
 [templates/test-documentation.md](templates/test-documentation.md).
 
+A task may also leave documents that outlive it, such as a guide, a catalogue or a runbook.
+When it leaves more than one on a subject, plan them as a set: one entry document that is read
+first and explains the approach, how the others fit together and who reads which; one naming
+pattern and folder for all of them; and their shared terms defined once, in the entry
+document, and used the same way in each.
+
 Each document also holds the state of the work in its status block: which level is approved,
 which phase comes next. A skill reads the status first and writes it last.
 
@@ -74,7 +80,8 @@ the writer: detail can only be judged by someone who holds the level above it.
   standard computer science vocabulary, where it first appears or in the glossary.
 - Assume the reader knows neither the application's domain nor the system's history. Link to a
   specific section of another document instead of repeating it.
-- Use one word for one thing. Once a term is in the glossary, do not vary it.
+- Use one word for one thing, across every document of the task. Once a term is in the
+  glossary, do not vary it, and do not use it for a second thing in another document.
 - Prefer a concrete scenario to an abstract statement: this input, in this state, leads to
   this outcome. A claim such as "fast", "scalable" or "secure" names the mechanism behind it
   and a limit or a way to check it, or it is left out.
@@ -96,7 +103,10 @@ the writer: detail can only be judged by someone who holds the level above it.
 
 - An **open question** has a number that is never reused, the reason it matters, the options,
   and a recommendation with its reason. Ask what neither the code nor the documents can
-  answer and what would change the design. Do not ask what the code can tell you.
+  answer and what would change the design. Do not ask what the code can tell you. When one
+  option closes a gap the work found, inside the task and within what the current phase can
+  absorb, recommend it over deferring; recommend deferring only when the gap needs a design
+  of its own, and say what deferring would leave open.
 - When the user answers, the answer becomes a **decision**: a row in section 8, with the
   sections it changed. Change those sections in the same step, so that the text always
   reflects the decisions, and remove the question from section 9.

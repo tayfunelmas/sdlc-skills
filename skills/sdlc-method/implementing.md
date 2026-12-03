@@ -21,7 +21,8 @@ commands.
   surrounding code and decide. Record the choice in section 6 of the plan when a later
   session needs to know it.
 - **Ask** when a choice would change behaviour the design describes, a contract, or the scope
-  of the task.
+  of the task. When you record an answer, say in the same message what is still open, or that
+  nothing is.
 
 ## 3. Tests
 
