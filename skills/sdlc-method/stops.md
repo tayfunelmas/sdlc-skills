@@ -33,17 +33,33 @@ stop.
 ## 3. The closing message
 
 The document carries the content. The closing message tells the user how to take it in, so
-keep it short and do not repeat the document in the chat.
+keep it short and do not repeat the document in the chat. The questions are the exception, as
+the end of this section says.
 
 1. **What was written:** the document as a link, the level, and the outcome in one or two
    sentences.
 2. **What to read, in what order:** the sections as links, most important first.
-3. **What you need to decide:** the open questions by their numbers, each with your
-   recommendation in one line.
+3. **What you need to decide:** the open questions by their numbers, each put so that it can
+   be decided from the chat alone.
 4. **Noticed, not acted on:** bugs, mismatches or risks you saw that are outside this level.
    Leave this out when there is nothing.
 5. **How to continue:** what to reply, for example: answer the questions, and when the level
    is right, reply "level 2 approved".
+
+**A question to the user stands on its own,** in a closing message and wherever else you ask
+for a decision. Assume the user has not read the document closely. A question reduced to a
+line and a recommendation leaves them to accept a choice they cannot weigh. For each question
+write:
+
+- the situation: what the work found or what forces the choice, in plain terms or terms the
+  question explains;
+- the options, each with what it means in practice: what changes, what it costs, what it
+  rules out;
+- your recommendation, its reason, and what the user gives up by taking it.
+
+Keep it to what is needed to decide: a few sentences, or a few bullets, per question, longer
+only when the consequences are. Link the document's section for the detail instead of copying
+it.
 
 ## 4. When the user replies
 
@@ -64,9 +80,9 @@ changed.
 count; ask in one line whether the level is approved.
 
 - When questions are still open at approval, do not record your recommendations as the user's
-  decisions. A question that the next level depends on has to be answered first: name it, ask,
-  and stop without writing the next level. A question that the next level does not depend on
-  stays open and is listed again in the next closing message.
+  decisions. A question that the next level depends on has to be answered first: ask it as
+  section 3 says, and stop without writing the next level. A question that the next level
+  does not depend on stays open and is listed again in the next closing message.
 - An approval covers what the user has seen. If you changed the document after the user last
   read it, say what changed before you take the approval.
 - Record the approval in the status block with its date. Then go on to the next level, or

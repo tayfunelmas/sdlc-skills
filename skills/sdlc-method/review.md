@@ -111,7 +111,8 @@ A reviewer who wrote the work reads what was meant, not what is there.
    were fixed, turned into questions, declined, and left below the bar. When nothing was
    found at or above the bar, say that plainly.
 2. **Fixed:** each finding in the format of section 4, with what was changed.
-3. **Questions for you:** each with a recommendation.
+3. **Questions for you:** each put so that it can be decided from the chat alone
+   ([stops.md](stops.md), section 3).
 4. **Declined:** each with its reason.
 5. **Below the bar:** one line each, not fixed. The user can ask for any of them to be fixed.
 6. **Checks:** the commands and their results, and what was not run.

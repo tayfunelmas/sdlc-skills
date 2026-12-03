@@ -98,7 +98,9 @@ at any time:  /update-from-main        at the end of a session:  /retro
 ```
 
 Every skill ends its turn at a stop with the same kind of closing message: what was written,
-what to read and in what order, what you need to decide, and the next command.
+what to read and in what order, what you need to decide, and the next command. Each question
+explains the situation, the options and the recommendation well enough that you can decide
+without reading the document first.
 
 ## A task from start to close
 

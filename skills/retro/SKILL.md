@@ -210,8 +210,10 @@ Size: <lines added and removed>
 ```
 
 For a lesson that belongs to a project repository, name the file and give the text. Then list
-the lessons that were only logged, one line each, and ask the user to decide by number:
-apply, reject with a reason, or keep logged.
+the lessons that were only logged. Ask the user to decide each proposal and lesson by number:
+apply, reject with a reason, or keep logged. Give your recommendation for each, and put it so
+that it can be decided from the chat alone
+([../sdlc-method/stops.md](../sdlc-method/stops.md), section 3).
 
 Stop. Up to here the lessons log is the only file you changed.
 

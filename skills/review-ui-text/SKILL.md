@@ -66,8 +66,8 @@ Find the glossary (ui-text.md, section 9) and read its open questions.
 | What exists | Do |
 |---|---|
 | No glossary, or a glossary without open questions | Steps 2 to 4, then 5 to 8 unless step 4 stops. |
-| A glossary with open questions, and the reply answers them | Record the answers in the glossary, then steps 2, 3 and 5 to 8. A question still open: name it, ask, and stop. |
-| A glossary with open questions, and no answers | List the questions with their recommendations, and stop. |
+| A glossary with open questions, and the reply answers them | Record the answers in the glossary, then steps 2, 3 and 5 to 8. A question still open: ask it as step 4 says, and stop. |
+| A glossary with open questions, and no answers | Ask the questions as step 4 says, and stop. |
 | This session already reviewed, and the reply holds answers or asks for a fix | Apply them, check as step 7, and stop. |
 
 ### 2. Read and check the files
@@ -108,7 +108,8 @@ The terms decide many findings, so they come before the messages.
    messages affected, and a recommendation.
 
 When a question is open, stop here, before any message is reviewed. The closing message links
-the glossary, lists its questions with their recommendations, and says: answer by number, then
+the glossary, puts its questions so that each can be decided from the chat alone
+([stops.md](../sdlc-method/stops.md), section 3), and says: answer by number, then
 run the skill again or reply in this session. When no question is open, go on, and name the
 terms you recorded in the final closing message.
 

@@ -201,7 +201,8 @@ do not list files.
 4. **Checks:** the commands and their results, and what was not run.
 5. **Earlier phases:** what the check in step 4 found and what you fixed.
 6. **Discoveries and decisions:** what changed in the plan and in the design doc.
-7. **Waiting for you:** questions, each with a recommendation.
+7. **Waiting for you:** questions, each put so that it can be decided from the chat alone
+   ([stops.md](../sdlc-method/stops.md), section 3).
 8. **Noticed, not touched:** leave this out when there is nothing.
 9. **Git:** what is staged and what is not; nothing is committed. Propose the commit message
    and ask whether to commit (step 8).

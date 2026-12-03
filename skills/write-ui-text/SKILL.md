@@ -129,7 +129,8 @@ Stop with a closing message:
 2. **The messages:** one table per message, or one table for a few short ones: key, where it
    appears, and the text in every language. After it, what you changed in a draft and why, and
    any alternative.
-3. **What you need to decide:** the open questions by number, each with a recommendation.
+3. **What you need to decide:** the open questions by number, each put so that it can be
+   decided from the chat alone (stops.md, section 3).
 4. **Noticed, not acted on:** existing messages that contradict the new ones or the glossary,
    with `/review-ui-text` as the way to fix them. Leave this out when there is nothing.
 5. **How to continue:** feedback in plain words, answers by number, or "approved".

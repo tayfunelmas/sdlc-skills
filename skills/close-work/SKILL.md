@@ -98,7 +98,8 @@ The instructions of the invocation narrow the run: "documents only" ends after s
 
 ### 2. Ask what becomes of the proposed design doc
 
-Unless the invocation says it, ask and stop. Give a recommendation:
+Unless the invocation says it, ask and stop, with the question put as
+[stops.md](../sdlc-method/stops.md), section 3 says. Give a recommendation:
 
 - **Reword it as a current design.** It stays a document of its own. This fits a new
   component or capability that the existing documents do not describe.
