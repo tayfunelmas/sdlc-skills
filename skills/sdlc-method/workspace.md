@@ -111,6 +111,10 @@ apply in every repository.
 - A proposed design doc is named `<task key>-<short-name>.md`, or `<short-name>.md` for work
   without a key.
 
+**Product design docs** live where the repository keeps its product documents, such as a
+`product-docs/` directory, and are named like design docs. When there is no such place,
+propose one beside the design docs and ask.
+
 **Implementation plans** live in a `plans/` directory that sits in the repository the same way
 the directory of the design docs does: beside it. `service/design-docs/` goes with
 `service/plans/`, and `docs/design/` with `docs/plans/`. A plan is named
@@ -121,7 +125,9 @@ named the one that holds the plan, ask.
 
 - the design doc: a Markdown file in the task's repositories whose status table has the row
   `| Document | Proposed design |` and names the task in its `Task` row;
-- the plan: a file in a `plans/` directory whose name starts with the task key or short name.
+- the plan: a file in a `plans/` directory whose name starts with the task key or short name;
+- the product design doc: a Markdown file whose status table has the row
+  `| Document | Proposed product design |` and names the task.
 
 When exactly one is found, use it. When several are found, ask which one. When none is found,
 say so, name the skill that creates it, and stop.

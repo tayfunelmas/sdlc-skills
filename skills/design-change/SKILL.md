@@ -128,7 +128,7 @@ Set level 2 to "Written, awaiting approval" and stop with the closing message.
 
 **Research.** Read the code that each component will touch, extend or replace, closely enough
 to describe the behaviour exactly: the flows it joins, the data it reads and writes, the ways
-it can fail. Read the playbooks that match.
+it can fail, and every consumer of a contract it changes. Read the playbooks that match.
 
 **Write** section 4, one subsection per component of 3.2 that is new or changes, in an order a
 reader can follow. When the components only make sense together, start with a subsection that
@@ -139,7 +139,7 @@ applies:
 
 - the behaviour, step by step;
 - the data it keeps or passes on, as a logical model: the entities, the fields that matter,
-  the states and their transitions;
+  the states with the first and the final ones, and the transitions with what triggers them;
 - its interfaces as a caller sees them: the operations, what goes in and comes out, the
   errors;
 - what happens on failure, and where it matters: retries, concurrency, security;
@@ -150,7 +150,8 @@ example.
 
 Also write:
 
-- **6.1 Strategy:** which kinds of test will exist and what each kind proves.
+- **6.1 Strategy:** which kinds of test will exist and what each kind proves, including the
+  end-to-end suites or evaluation tools that the repository's instructions name.
 - **7. Operations:** only what the design itself decides, such as a feature flag that gates
   the change or a new configuration value.
 - **3.2:** the link from each row to its subsection. Do not make section 3 longer.
@@ -165,6 +166,7 @@ and belong in the implementation plan.
 - Every new or changed component of 3.2 has its subsection and links to it.
 - A reader who does not know the implementation could explain the algorithms, the flows and
   the behaviour of the interfaces from section 4 alone.
+- Every failure leaves the data in a state that section 4 names.
 - The level is no longer than the task needs.
 - Section 4 names no implementing class, and no exact column type or method signature.
 - Every term beyond standard vocabulary is explained.

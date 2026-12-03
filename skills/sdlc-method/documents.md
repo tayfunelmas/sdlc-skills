@@ -5,22 +5,23 @@ design, decide on it and steer it. That person reads faster than they can absorb
 documents are built to be read in layers: a reader stops at the depth they need and still
 holds a correct picture.
 
-## 1. Two documents
+## 1. The documents
 
 | Document | Holds | Skeleton |
 |---|---|---|
+| Product design doc | For a feature users work with: what they see and do, and the prototype. Optional, and written first. | [templates/product-design.md](templates/product-design.md) |
 | Design doc | Levels 1 to 3: problem analysis, high-level solution, detailed design | [templates/design-doc.md](templates/design-doc.md) |
 | Implementation plan | Level 4, the phases and the progress notes. Temporary. | [templates/implementation-plan.md](templates/implementation-plan.md) |
 
 The test documentation is part of the design doc: section 6 and Appendix A, from
 [templates/test-documentation.md](templates/test-documentation.md).
 
-Both documents also hold the state of the work in their status block: which level is approved,
+Each document also holds the state of the work in its status block: which level is approved,
 which phase comes next. A skill reads the status first and writes it last.
 
 ## 2. Proposed or current, never both
 
-A design doc is one of two kinds, and its first line says which.
+A design doc is one of two kinds, and its first line says which. So is a product design doc.
 
 - A **proposed design** describes a change that is not implemented yet.
 - A **current design** describes a system as it is implemented.
@@ -69,18 +70,27 @@ the writer: detail can only be judged by someone who holds the level above it.
   another language in the source material never changes the language of the document.
 - Explain the nontrivial parts in full sentences. Lists and tables are for things that are
   lists and tables.
-- Explain every concept, term, technology and algorithm that goes beyond standard computer
-  science vocabulary, where it first appears or in the glossary.
+- Explain every concept, term, abbreviation, technology and algorithm that goes beyond
+  standard computer science vocabulary, where it first appears or in the glossary.
 - Assume the reader knows neither the application's domain nor the system's history. Link to a
   specific section of another document instead of repeating it.
 - Use one word for one thing. Once a term is in the glossary, do not vary it.
 - Prefer a concrete scenario to an abstract statement: this input, in this state, leads to
-  this outcome.
-- Show a flow with more than a few steps as a numbered list or a diagram.
+  this outcome. A claim such as "fast", "scalable" or "secure" names the mechanism behind it
+  and a limit or a way to check it, or it is left out.
+- Examples are made up. A document holds no credentials, tokens, personal or customer data,
+  and no payloads copied from production: it is committed and read widely.
+- Show a flow with more than a few steps as a numbered list or a diagram. Draw a diagram as
+  text in the document, in Mermaid unless the repository uses another format, so that it is
+  reviewed in the same diff as the prose. Give it one sentence on what it shows, use the
+  names the text uses, and draw flows that differ, such as a failure path, as separate
+  diagrams rather than one dense one.
 - Write the latest state only. The document has no edit history, no "as discussed" and no
   reference to a conversation. What was decided, and why, goes into section 8.
 - Separate what you verified from what you infer. A statement about existing code carries a
-  link to that code, or it is labelled as an assumption.
+  link to that code, or it is labelled as an assumption. Name code in another repository by
+  the repository's name and the path in it, or link to it on its host: a relative path across
+  repositories breaks once the document is published.
 
 ## 6. Decisions and open questions
 

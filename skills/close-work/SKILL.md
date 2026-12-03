@@ -34,6 +34,7 @@ Documents:
 
 - The proposed design doc: reworded as a current design and renamed without the task key, or
   incorporated into the existing documents and removed. The user chooses.
+- The proposed product design doc, when the task has one: the same choice.
 - Deployment and operations notes: moved from the plan into the current-state documents. The
   test documentation is already in the design doc and moves with it.
 - Other documents the change affects, including agent instruction files.
@@ -144,8 +145,11 @@ The design doc must have no open questions. When it has, stop and ask.
 **In both cases:**
 
 - Check what you write about the code against the code.
+- Treat a proposed product design doc of the task the same way, by the same choice, among
+  the product documents. Its prototype and handoff sections shrink to where the screens live
+  in the code.
 - Update the other documents the change affects: API and database documents, READMEs,
-  operating guides, changelog files that a repository keeps.
+  indexes of design docs, operating guides, changelog files that a repository keeps.
 - When the work created a rule that agents should follow from now on, propose the exact text
   for the repository's instruction files in the message of step 6. Add it only when the user
   agrees.

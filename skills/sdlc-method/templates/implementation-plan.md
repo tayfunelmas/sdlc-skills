@@ -100,11 +100,12 @@ logic exists. Leave out the subsections that do not apply. -->
 ### 2.1 Database
 
 <!-- Each new or changed table: columns with data types, constraints, indexes, and the
-migration that creates them. -->
+migration that creates them, with any backfill of existing rows. -->
 
 ### 2.2 Data transfer objects and messages
 
-<!-- Each object: fields with types, which are required, and validation rules. -->
+<!-- Each object: fields with types, which are required, and validation rules. A field that
+holds a nested structure, such as "metadata" or "config", has its shape defined too. -->
 
 ### 2.3 Interfaces and abstract classes
 

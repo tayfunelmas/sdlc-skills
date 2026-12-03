@@ -68,6 +68,10 @@ skill carries the method.
 - **The implementation plan** holds level 4, the phases and the progress notes. It lives in a
   `plans/` directory beside the design docs and is deleted when the work is closed.
 
+A feature that users work with can start one step earlier, with a **product design doc**:
+what users see and do, in levels of its own, and a prototype in the product's frontend. The
+design doc then takes the approved product design as given.
+
 Both open with a status block and short sections that point to the deeper ones, so a reader
 can stop at the depth they need. Both are written for a reader who knows neither the
 application's domain nor the system's history.
@@ -75,6 +79,9 @@ application's domain nor the system's history.
 ## The lifecycle at a glance
 
 ```
+/design-product KEY-123      optional, for a feature users see:
+                             users, product model, screens        stop after each
+                             prototype on sample data             stop after each slice
 /start-work KEY-123          level 1: problem analysis            stop
 /design-change               level 2: high-level solution         stop
                              level 3: detailed design             stop
@@ -97,6 +104,22 @@ what to read and in what order, what you need to decide, and the next command.
 You type only what is specific to the task. In the same session you answer in plain words. In
 a new session you type the command again, and the skill reads the documents to find out where
 the work stands.
+
+### 0. Optional: the product and its screens
+
+```
+/design-product KEY-123 docs/requirements/alerts.md
+```
+
+For a feature that users see and work with, decide what the product does before the system is
+designed. The skill writes a product design doc one level per stop: the users and their
+requirements, then the concepts users work with and the flows through them, then each screen.
+Then it builds a prototype in the product's own frontend, with its components and
+conventions, one slice per stop. Only the data is fake, behind one sample-data boundary.
+
+Give feedback on the prototype in plain words or as a screenshot. When it is right, reply
+"level 4 approved". The skill writes what the technical design has to provide, and
+`/start-work` takes it from there and designs what the prototype fakes.
 
 ### 1. Start: the problem
 
@@ -372,6 +395,7 @@ may come in any order.
 
 | Command | What it does |
 |---|---|
+| `/design-product [task key or "description"] [sources] [stage]` | Writes a product design doc level by level, then builds a prototype on sample data, one slice per run. |
 | `/start-work [task key or "description"]` | Analyzes the problem and writes level 1 into a new proposed design doc. |
 | `/design-change [design doc] [answers, "level N approved", or a change request]` | Writes level 2, then level 3, one per run. Applies a change request to an approved level. |
 | `/plan-implementation [design doc] [repository for the plan]` | Writes level 4 as an implementation plan with phases. Revises a plan. |
@@ -414,7 +438,7 @@ scripts/link-skills.sh --dry-run   # see what would change
 scripts/link-skills.sh
 ```
 
-The script links every entry of `skills/` into `~/.claude/skills/`: thirteen skills and the
+The script links every entry of `skills/` into `~/.claude/skills/`: fourteen skills and the
 two shared folders, `sdlc-method` and `sdlc-playbooks`. The shared folders are not skills. The
 skills read their common rules, the document skeletons and the playbooks from them, so they
 must be linked too. A change to a file in the checkout takes effect without running the script
@@ -501,7 +525,8 @@ skills read and follow them.
   commands, comment standard, commit message and pull request title format, where design docs
   live, and whether the system is already released.
 - **A place for design docs,** for example `docs/design/` or a `design-docs/` directory beside
-  a service. Plans go into a `plans/` directory beside it.
+  a service. Plans go into a `plans/` directory beside it. `/design-product` also needs a
+  place for product documents, such as `product-docs/`.
 - **A tracker integration** in the session, when tasks have tracker keys: tools or a
   command-line client for reading issues and for writing the changelog field.
 - **The `gh` command,** for pull requests on GitHub.
@@ -530,7 +555,7 @@ A skill works out by itself which of two layouts it is in.
 
 ```
 skills/
-  start-work/  design-change/  plan-implementation/  review-design/
+  design-product/  start-work/  design-change/  plan-implementation/  review-design/
   implement-phase/  review-implementation/  close-work/
   document-component/  restructure-design-doc/  refresh-design-doc/  document-tests/
   retro/  update-from-main/
@@ -552,7 +577,7 @@ it reads and writes, where it stops, and what comes next. The second part is the
 | `sdlc-method/implementing.md` | Rules for changing code |
 | `sdlc-method/review.md` | What counts as a finding, severity, the bar, rounds |
 | `sdlc-method/existing-work.md` | Rules for documenting existing code |
-| `sdlc-method/templates/` | Skeletons of the design doc, the plan, the test documentation, a playbook and the lessons log |
+| `sdlc-method/templates/` | Skeletons of the design doc, the product design doc, the plan, the test documentation, a playbook and the lessons log |
 
 ### Other agents
 

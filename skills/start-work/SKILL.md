@@ -77,6 +77,10 @@ doc of the task (section 5).
 With a key, read the tracker issue (workspace.md, section 3). Without one, the user's
 description is the task.
 
+When the task has a proposed product design doc (workspace.md, section 5), read it. Its
+approved levels are the user's decisions about what the product does: section 2 links to
+them instead of repeating them, and analyzes what its section 7 hands over.
+
 Note what the task states: the problem or goal, the wanted outcome, acceptance criteria,
 constraints, and what it puts out of scope. Treat these as claims to check in step 5, not as
 facts.
@@ -111,7 +115,8 @@ and which parts of the system are involved. Stop investigating when you can say 
 - **Trace the flows the problem touches, end to end:** where a request or event enters, how it
   is processed, what is stored or sent on, which contracts are involved and who consumes them.
   For a task across repositories, find where they meet: APIs, messages, shared types, storage
-  paths, configuration, database schema.
+  paths, configuration, database schema. Read both sides of each contract, the producer and
+  every consumer; one side alone does not tell you what the contract is.
 - **For a defect,** find the cause and the evidence: the code path that produces the wrong
   outcome, and a scenario that triggers it. If you cannot confirm that the problem is real,
   say so plainly.

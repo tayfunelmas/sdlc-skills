@@ -14,6 +14,7 @@ repository, where its instruction files say.
 | Playbook | Use when |
 |---|---|
 | [Add a database migration (Flyway)](database-migration-flyway.md) | A change adds or alters tables, columns, indexes or constraints in a project that manages its database schema with Flyway. |
+| [Offer shared catalog items that customers copy and adapt](catalog-and-customer-copies.md) | A product ships reusable definitions, such as rules, queries, prompts or templates, that each customer can take into their own configuration and adapt. |
 | [Put a change behind a feature flag](feature-flag.md) | A change has to be deployable without being active, or has to be switched on per environment or per customer. |
 
 ## How playbooks change

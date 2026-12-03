@@ -92,7 +92,8 @@ who follows the document would build wrong, or what a reader would wrongly concl
   design's own scenarios, a failure nobody handles, an order of events that breaks it, a
   security hole.
 - A contradiction: between the levels, between the design doc and the plan, between a
-  section and a recorded decision or boundary, or in how a term is used.
+  section and a recorded decision or boundary, between a diagram and its text, or in how a
+  term is used.
 - A blocker for implementation or release: something the plan needs that does not exist, an
   order of phases that cannot build, a migration that cannot run, a rollout order that breaks
   compatibility given boundary B1.

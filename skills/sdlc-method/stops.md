@@ -25,7 +25,8 @@ The approval of a level arrives in a later message from the user. It never arriv
 turn in which the level was written.
 
 Between stops you may read code and documents and run commands that change nothing. During
-the design levels the only files you write are the design doc and, at level 4, the plan. When
+the design levels the only files you write are the task's documents and, at level 4, the plan
+or, in a product design, the prototype. When
 a command you ran leaves files behind, such as caches or build output, remove them before you
 stop.
 

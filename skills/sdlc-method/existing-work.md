@@ -34,7 +34,9 @@ alternatives that were rejected, what was left out on purpose, which risks were 
 ## 3. Check what you write
 
 A document that misstates the code is worse than no document. Check every statement about
-behaviour against the code before it enters the document, and link it. When sub-agents read
+behaviour against the code before it enters the document, and link it. Comments, TODOs and
+existing documents say what someone meant, not what the code does: where they describe
+behaviour the code does not have, report the mismatch and do not document the behaviour. When sub-agents read
 for you, their reports are leads: check the key statements yourself.
 
 ## 4. The levels of a current design
