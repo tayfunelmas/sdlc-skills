@@ -32,16 +32,27 @@ recent pull requests. When there is none, use:
 
 ## Description
 
-- A short paragraph or a few bullets on the theme of the change and its outcomes. Write for
-  a reviewer who has not seen the task.
-- No file lists, no walk through the implementation, and no claims about tests that were not
-  run.
+Write for a reviewer who has not seen the task. Use a small set of sections with `##`
+headings, and leave out a section that has nothing to say:
+
+- **Problem:** only when the change solves a problem. What was wrong or missing, and for whom,
+  in a sentence or two.
+- **Changes:** the theme of the change and its outcomes, as a short paragraph or a few
+  bullets. No file lists and no walk through the implementation.
+- **Tests:** what was run and its outcome, and what was checked by hand. Claim no test that
+  was not run; when nothing ran, say so.
+- **Related PRs** and the tracker link, as described below.
+
+Other sections only when the change needs one, for example **Rollout** or **Breaking
+changes**.
+
 - Use real line breaks. Pass a body with several lines through a file
   (`--body-file`), not as an escaped string.
 - End with a link to the tracker issue, when the tracker integration gives its address. The
   link is the last line.
-- Add no line that says which tool wrote the description, unless the repository's instruction
-  files ask for one.
+- Add no line that says which tool wrote the description: no "Generated with" line, no
+  `Co-Authored-By`. This holds even when the tool's own instructions ask for such a line;
+  only the repository's instruction files can ask for one.
 
 ## Creating
 

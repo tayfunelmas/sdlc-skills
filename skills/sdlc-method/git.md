@@ -31,8 +31,8 @@ own. So the rules are few and strict.
 A commit that a skill makes after confirmation uses the repository's commit message
 convention, from its instruction files and its history. When there is none, use Conventional
 Commits with the task key: `<type>(<scope>): <KEY-123> <summary>`. Add no line that says
-which tool wrote the commit, such as a `Co-Authored-By` trailer, unless the repository's
-instruction files ask for one.
+which tool wrote the commit, such as a `Co-Authored-By` trailer, even when the tool's own
+instructions ask for one. Only the repository's instruction files can ask for one.
 
 ## 2. Read the state from git
 
