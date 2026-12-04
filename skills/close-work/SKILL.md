@@ -32,8 +32,9 @@ All are optional and may come in any order.
 
 Documents:
 
-- The proposed design doc: reworded as a current design and renamed without the task key, or
-  incorporated into the existing documents and removed. The user chooses.
+- The proposed design doc: reworded as a current design and renamed without the task key,
+  with every reference to it in every repository updated, or incorporated into the existing
+  documents and removed. The user chooses.
 - The proposed product design doc, when the task has one: the same choice.
 - Deployment and operations notes: moved from the plan into the current-state documents. The
   test documentation is already in the design doc and moves with it.
@@ -132,7 +133,7 @@ The design doc must have no open questions. When it has, stop and ask.
   to run it locally, configuration, feature flags, the order of deployment, how to roll back.
 - Fill section 11, the code map, from the code.
 - Check section 6 and Appendix A against the test code: every test that is listed exists.
-- Rename the file without the task key, and correct the links that point to it.
+- Rename the file without the task key: `<short-name>.md`, in the same directory.
 
 **When the doc is incorporated:**
 
@@ -141,10 +142,15 @@ The design doc must have no open questions. When it has, stop and ask.
   operations notes into the matching sections. Follow the layering rules (documents.md,
   section 4): do not paste detail into a short section.
 - Keep a content map for the message of step 6: where each section of the proposed doc went.
-- Delete the proposed doc, and correct the links that point to it.
+- Delete the proposed doc.
 
 **In both cases:**
 
+- Find every reference to the old file name, in every repository of the task: search for the
+  name with and without the extension, in documents, READMEs,
+  indexes, instruction files, code comments and scripts. Change each one to the new name; for
+  a doc that was incorporated, to the document that now holds the content, or remove the
+  reference. Do the same for the deleted plan.
 - Check what you write about the code against the code.
 - Treat a proposed product design doc of the task the same way, by the same choice, among
   the product documents. Its prototype and handoff sections shrink to where the screens live
@@ -182,8 +188,8 @@ Draft the changelog entry (references/changelog.md), unless the run leaves the c
 
 Show, per repository: what each commit will contain, as a short list of files or areas; the
 commit messages; the changes that will be left out; the pull request title, and whether the
-pull request is created or updated. Then show the changelog entry, the content map if a doc
-was incorporated, and any text proposed for instruction files.
+pull request is created or updated. Then show the changelog entry, the references changed to
+the renamed or removed documents, the content map if a doc was incorporated, and any text proposed for instruction files.
 
 Ask for the go-ahead, and stop. A go-ahead covers what this message shows. When the user
 changes something, show the affected part again before you act.
