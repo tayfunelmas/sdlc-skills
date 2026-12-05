@@ -44,7 +44,7 @@ All are optional and may come in any order.
 
 ## Next
 
-`/review-design`, then `/implement-phase`.
+`/review-design`, then `/implement-phase`, or `/implement-plan` for every phase in one go.
 
 ## Procedure
 

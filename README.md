@@ -91,6 +91,9 @@ application's domain nor the system's history.
 /implement-phase   (repeat)  phase 1: contracts only              stop
                              one phase per session                stop after each
 /review-implementation       review of code and documents         stop
+  or, for a simple change:
+/implement-plan              every phase, then the review         stops only for
+                             one sub-agent per phase              your decisions
 /close-work                  documents final                      stop
                              commit, push, pull requests, changelog
 
@@ -217,6 +220,28 @@ The skill reviews the code and the documents against the design. It fixes findin
 above the bar, each with a test that fails without the fix, and lists the rest. It runs two
 rounds by default: one full review, then one check of its own fixes. It does not start
 another full review on its own; that is a new invocation and your decision.
+
+### 5 and 6 in one go, for a simple change
+
+```
+/implement-plan
+/implement-plan stage bar=high
+```
+
+When the change is simple and you do not need to read each phase on its own, this skill does
+what you would do between the phases. It runs each phase, and then the review, in a sub-agent
+with a fresh context, as a new session per phase would.
+
+After each run it answers the open questions that stay inside the approved design, when one
+option is clearly better by simplicity, safety and maintainability. Contracts, behaviour the
+design describes, boundaries and scope stay yours. It stops only for a question whose answer
+the remaining work depends on, for the manual parts of a verification phase, or when the work
+is stuck. Each question explains itself, so you can decide from the chat alone.
+
+At the end you get one report: how the change works, how to read it, the decisions the agent
+made, the review's result, the checks, and the questions that could wait. The agent's
+decisions are also in the plan, marked "Agent decision:". It never commits; `/close-work` is
+yours to run.
 
 ### 7. Close
 
@@ -442,6 +467,7 @@ may come in any order.
 | `/review-design [bar=…] [focus]` | Reviews the design doc and the plan; fixes at or above the bar. |
 | `/implement-phase [plan] [phase=N] [stage] [instructions]` | Implements one phase; resumes from the plan's progress notes. |
 | `/review-implementation [phases=A-B] [bar=…] [rounds=N] [stage]` | Reviews code and documents; fixes at or above the bar with tests. |
+| `/implement-plan [plan] [stage] [bar=…] [rounds=N] [instructions]` | Implements every phase, then reviews, each in a sub-agent; asks you only what it cannot decide inside the design. |
 | `/close-work [instructions]` | Finalizes the documents, then commits, pushes, handles pull requests and the changelog after your go-ahead. |
 
 **Existing code and documents**
@@ -485,7 +511,7 @@ scripts/link-skills.sh --dry-run   # see what would change
 scripts/link-skills.sh
 ```
 
-The script links every entry of `skills/` into `~/.claude/skills/`: sixteen skills and the
+The script links every entry of `skills/` into `~/.claude/skills/`: seventeen skills and the
 two shared folders, `sdlc-method` and `sdlc-playbooks`. The shared folders are not skills. The
 skills read their common rules, the document skeletons and the playbooks from them, so they
 must be linked too. A change to a file in the checkout takes effect without running the script
@@ -605,7 +631,7 @@ A skill works out by itself which of two layouts it is in.
 ```
 skills/
   design-product/  start-work/  design-change/  plan-implementation/  review-design/
-  implement-phase/  review-implementation/  close-work/
+  implement-phase/  implement-plan/  review-implementation/  close-work/
   document-component/  restructure-design-doc/  refresh-design-doc/  document-tests/
   review-ui-text/  write-ui-text/
   retro/  update-from-main/
@@ -633,10 +659,12 @@ it reads and writes, where it stops, and what comes next. The second part is the
 ### Other agents
 
 The skills are plain Markdown in the Agent Skills format, and most of what they say does not
-depend on Claude Code. Three things do:
+depend on Claude Code. Four things do:
 
 - `disable-model-invocation` in each skill's header makes the skill a command that only the
   user can start. Another agent may ignore it.
 - `/retro` reads Claude Code's transcripts and uses its session id.
+- `/implement-plan` needs sub-agents that start with a fresh context and can read files,
+  run commands and edit code.
 - The stops rely on the agent ending its turn. An agent that keeps going has to be told to
   stop by other means.

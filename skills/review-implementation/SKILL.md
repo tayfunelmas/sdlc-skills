@@ -74,7 +74,7 @@ Find the layout and the task, then the plan and the design doc (workspace.md, se
 
 | What exists | Do |
 |---|---|
-| This session already reviewed, and the reply holds answers or asks for a fix | Apply them, run the checks for what changed, and stop. |
+| This session already reviewed, or the invocation names the findings file of an earlier review, and the reply holds answers or asks for a fix | Apply them, run the checks for what changed, and stop. |
 | A plan, and `phases=` in the invocation | Review those phases. |
 | A plan, and no `phases=` | Review every phase that is "Done". When some phases are not done, say which ones the review leaves out. |
 | No plan and no design doc | Review against the intent in the invocation. Restate it first: what the change is meant to do, and which decisions are settled. When it is too thin to measure code against, ask, and stop. |

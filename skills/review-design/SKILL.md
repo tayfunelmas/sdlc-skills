@@ -44,7 +44,8 @@ its scenario and severity: fixed, turned into a question, or below the bar and l
 
 ## Next
 
-`/implement-phase`. When the review ran before the plan existed: `/plan-implementation`.
+`/implement-phase`, or `/implement-plan` for every phase in one go. When the review ran
+before the plan existed: `/plan-implementation`.
 
 ## Procedure
 
