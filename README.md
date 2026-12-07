@@ -28,6 +28,7 @@ skill carries the method.
 | Detail arrives before understanding. The agent writes low-level design while you are still absorbing the approach. | One level of detail at a time, with a stop. |
 | Documents cannot be read in layers. Each round rewrites every section with more detail. | Detail goes into new sections. Earlier sections stay short and link down. |
 | Code arrives as one piece. | Contracts first, then one component per phase, then integration. |
+| The solution works but is hard to live with: logic written twice, a component with two jobs. | Every design is checked for a fixed set of qualities, and refactoring gets phases of its own. |
 | Reviews do not converge. Every review finds something more. | A finding needs a realistic scenario and a severity, and the design's recorded boundaries are not reopened. |
 
 ### Principles
@@ -41,6 +42,11 @@ skill carries the method.
   system as it is implemented.
 - **Contracts before logic, components before the system.** You review tables, data transfer
   objects, interfaces and schemas as real code before any logic exists.
+- **Check every design for the same qualities, and keep refactoring apart.** The qualities
+  are simplicity, modularity, code sharing, maintainability, testability and robustness, and
+  further ones such as concurrency or compatibility when the change calls for them. A
+  refactoring of existing code is your decision, and it is built in a phase that changes no
+  behaviour.
 - **Record the boundaries and review against them.** The design states its non-goals,
   assumptions and accepted risks, so a review has a place to stop.
 - **The same flow at every size.** A one-line fix and a new subsystem go through the same
@@ -154,6 +160,11 @@ One run writes one level. Level 2 gives the approach, the components and the alt
 After "level 2 approved", level 3 describes how each component works, without naming
 implementing classes.
 
+At both levels the agent checks the design for the qualities in `sdlc-method/qualities.md`.
+When it finds existing code that should be reshaped first, for example two code paths that do
+the same thing, it proposes the refactoring as an open question. You decide whether it is
+part of the task.
+
 At each stop you can also ask a question about what you read. The agent answers, and when
 the document itself was unclear, it corrects the passage without adding detail.
 
@@ -169,10 +180,11 @@ change affects and the levels below it, and those levels need your approval agai
 /plan-implementation level 3 approved
 ```
 
-The skill writes the implementation plan. Phase 1 holds the contracts and nothing else. Then
-comes one phase per component, and integration last. Each phase names its changes, its tests
-and conditions that show it is done. When the task spans several repositories, the skill asks
-which one holds the plan.
+The skill writes the implementation plan. Phase 1 holds the contracts and nothing else. A
+refactoring you approved gets a phase of its own, which changes no behaviour and is proven by
+the existing tests. Then comes one phase per component, and integration last. Each phase
+names its changes, its tests and conditions that show it is done. When the task spans several
+repositories, the skill asks which one holds the plan.
 
 You read the contracts section first; that is where your decisions are. Reply
 "plan approved".
@@ -233,7 +245,7 @@ what you would do between the phases. It runs each phase, and then the review, i
 with a fresh context, as a new session per phase would.
 
 After each run it answers the open questions that stay inside the approved design, when one
-option is clearly better by simplicity, safety and maintainability. Contracts, behaviour the
+option is clearly better by simplicity, robustness and maintainability. Contracts, behaviour the
 design describes, boundaries and scope stay yours. It stops only for a question whose answer
 the remaining work depends on, for the manual parts of a verification phase, or when the work
 is stuck. Each question explains itself, so you can decide from the chat alone.
@@ -410,7 +422,7 @@ The skills will not be right the first time, and a way of working changes.
 /retro
 /retro KEY-123
 /retro last 3
-/retro "plan-implementation: categorize each phase as Contracts, Component, Integration or Verification"
+/retro "plan-implementation: categorize each phase as Contracts, Refactoring, Component, Integration or Verification"
 /retro docs/design/payments.md "the categories of the phases in the plan"
 ```
 
@@ -491,7 +503,7 @@ may come in any order.
 | Command | What it does |
 |---|---|
 | `/retro [session id, task key, "last N", a note, or a document and what to capture]` | Proposes changes to skills, playbooks or project documents from what happened in sessions, or from a note or a document you give it. |
-| `/update-from-main [notes]` | Merges the base branch into every task branch and adapts the work. |
+| `/update-from-main [design doc, plan or notes]` | Merges the base branch into every task branch and adapts the work. |
 
 `bar=` takes `low`, `medium`, `high` or `critical`. The default is `medium`.
 
@@ -651,6 +663,7 @@ it reads and writes, where it stops, and what comes next. The second part is the
 | `sdlc-method/stops.md` | The loop of a level, the closing message, approval |
 | `sdlc-method/git.md` | What an agent may do in git |
 | `sdlc-method/implementing.md` | Rules for changing code |
+| `sdlc-method/qualities.md` | What a design is checked for besides its goals, and how refactoring is kept apart |
 | `sdlc-method/review.md` | What counts as a finding, severity, the bar, rounds |
 | `sdlc-method/existing-work.md` | Rules for documenting existing code |
 | `sdlc-method/ui-text.md` | Rules for UI text and its translations, the glossary, findings in text |

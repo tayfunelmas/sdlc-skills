@@ -14,6 +14,11 @@ recorded boundaries are not reopened.
 
 An idea for an improvement is neither. It is not a finding.
 
+A gap in a quality of [qualities.md](qualities.md) is a finding when it has a scenario, and
+an idea when it has none. "The rule is in A and in B, and a change to one gives two different
+results" is a finding. "This could be more modular" is not, and neither is a missing check
+for a state that no path in the system leads to.
+
 ## 2. A finding needs a realistic scenario and a severity
 
 **Scenario.** Name the concrete case in which the issue causes harm: this input, in this
@@ -30,7 +35,7 @@ suspicion is not a finding, and the report of a sub-agent is a lead, not evidenc
 |---|---|
 | Critical | Data is lost or corrupted, data is exposed or access is granted wrongly, the system fails for everyone, or the change cannot be released or rolled back. |
 | High | A main scenario of the design gives a wrong result or fails; a contract does not match its consumers; a behaviour the design promises is missing. |
-| Medium | A realistic but less common scenario gives a wrong result or fails; code and design disagree in a way that would mislead the next reader; a main behaviour has no test. |
+| Medium | A realistic but less common scenario gives a wrong result or fails; code and design disagree in a way that would mislead the next reader; a main behaviour has no test; the change implements a rule or computation a second time. |
 | Low | Anything else that is real: an unclear name, a small inconsistency, harm that is unlikely and small. |
 
 **The bar.** The bar is the lowest severity that gets fixed. The default is medium; the user
@@ -68,13 +73,14 @@ Fix: <what to change, and whether in the code or in the document>
 ## 5. Fixing
 
 - A fix is the smallest change that removes the finding. It is not a redesign and not an
-  occasion for other improvements.
+  occasion for other improvements, and it guards against the scenario of the finding only.
 - A fix in code comes with a test that fails without it, and with the document changes the
   fix makes necessary.
 - **When code and design disagree,** the design is the reference: change the code. When you
   think the design is the wrong side, that is a question to the user, not a fix. A plain
   factual slip in a document, such as a wrong name, is corrected directly.
-- A finding whose fix needs a decision becomes a question to the user.
+- A finding whose fix needs a decision, or would reshape code outside the change, becomes a
+  question to the user.
 - A finding may be declined only with a concrete reason. When the reason is about behaviour,
   propose it to the user as a boundary or a decision for the design doc, so that the next
   review does not raise it again.

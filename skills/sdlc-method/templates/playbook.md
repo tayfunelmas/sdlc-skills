@@ -28,8 +28,9 @@ How to fill it
 
 ## Design preferences
 
-<!-- The choices made for this kind of task, each with its reason. They feed the design levels:
-a design that departs from one says so and why. -->
+<!-- The choices made for this kind of task, each with its reason. A preference settles, for
+this kind of task, a question that a design otherwise answers for itself
+(sdlc-method/qualities.md, section 1). A design that departs from one says so and why. -->
 
 - **<Preference>.** <Reason.>
 

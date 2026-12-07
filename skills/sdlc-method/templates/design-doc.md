@@ -134,14 +134,19 @@ section 5. -->
 |---|---|---|---|---|
 | <name> | <one sentence> | <repository> | New | [4.1](#41-component-or-flow) |
 
+<!-- "New or changed" is one of: "New", "Changed", "Reused" (used as it is), "Consolidated"
+(one component in place of code paths that exist today: a refactoring, which the user
+decides). A row that depends on an open question names it, as in "Consolidated (Q3)". -->
+
 ### 3.3 Technologies
 
 <!-- The technologies to use, down to the specific product, each with the reason. -->
 
 ### 3.4 Alternatives considered
 
-<!-- For each alternative: the idea, its trade-offs, its feasibility, and why it is not the
-recommendation. If there is no realistic alternative, say so in one line. -->
+<!-- For each alternative: the idea, its trade-offs in terms of the qualities
+(sdlc-method/qualities.md), its feasibility, and why it is not the recommendation. If there
+is no realistic alternative, say so in one line. -->
 
 ### 3.5 Feasibility and risks
 
@@ -157,8 +162,9 @@ data models here, but not the classes that will implement it. -->
 ### 4.1 <Component or flow>
 
 <!-- Cover what applies: purpose; behaviour step by step; data it keeps or passes on; behaviour
-of its interfaces as seen by a caller; what happens on failure; what it leaves to other
-components. Boundaries that apply only to this component are rows in section 5 that name it. -->
+of its interfaces as seen by a caller; what happens on failure; what it shares with other
+components and what it leaves to them. Boundaries that apply only to this component are rows
+in section 5 that name it. -->
 
 ## 5. Boundaries
 

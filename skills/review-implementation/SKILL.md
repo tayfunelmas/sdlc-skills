@@ -123,13 +123,17 @@ What to look for, most important first:
 4. **Contracts between components and repositories.** Field names, enumerations, routes,
    error codes and schemas, each consumer against its provider. A contract written for people
    outside the system, against the code that implements it.
-5. **Tests.** A main behaviour without a test; a test that cannot fail, or passes for the
+5. **Duplication and structure the change introduced.** Logic the change wrote a second time
+   although it exists, or wrote in two places; a refactoring phase that changed behaviour or
+   what a test asserts; a caller that reaches past a contract. Each needs its scenario
+   (review.md, section 1).
+6. **Tests.** A main behaviour without a test; a test that cannot fail, or passes for the
    wrong reason; a test that depends on timing or on state left by another test; a claim in
    section 6 or Appendix A of the design doc that the test code does not bear out.
-6. **Documents and configuration.** The design doc and the other documents say what the code
+7. **Documents and configuration.** The design doc and the other documents say what the code
    does, and agree with each other. Configuration, deployment files and the local stack are
    in step with the code.
-7. **The repository's rules,** from its instruction files.
+8. **The repository's rules,** from its instruction files.
 
 For a large change, share the reading among sub-agents (review.md, section 7). Cut the work
 along the components of the plan, and add slices that cut across them: one that follows each

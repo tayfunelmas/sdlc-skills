@@ -145,8 +145,9 @@ Questions come from a run's closing message and from section 8 of the plan.
 - It stays inside the approved design: it changes no contract of section 2 of the plan, no
   behaviour the design describes, no boundary in section 5 and no decision in section 8 of
   the design doc, and not the scope of the task.
-- One option is clearly better by simplicity, safety and maintainability, and none of the
-  three speaks for another option. When they pull apart, there is no clear answer.
+- One option is clearly better by simplicity, robustness and maintainability, as
+  [qualities.md](../sdlc-method/qualities.md), section 2, defines them, and none of the three
+  speaks for another option. When they pull apart, there is no clear answer.
 
 Write the decision and its reason in one or two sentences. It goes into the brief of the next
 run, which records it.

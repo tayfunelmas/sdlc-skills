@@ -1,6 +1,6 @@
 ---
 name: plan-implementation
-description: "Write level 4 of a design as an implementation plan in the plans directory: a contracts phase first, one phase per component, integration last, with tests by name, local testing, deployment and rollout. Stops for your approval. Also revises a plan, or builds one for work that is already partly implemented."
+description: "Write level 4 of a design as an implementation plan in the plans directory: a contracts phase first, refactoring in phases of its own, one phase per component, integration last, with tests by name, local testing, deployment and rollout. Stops for your approval. Also revises a plan, or builds one for work that is already partly implemented."
 argument-hint: "[design doc | plan] [repository that holds the plan] [answers | \"plan approved\" | change request]"
 disable-model-invocation: true
 ---
@@ -11,9 +11,10 @@ Writes the implementation plan: level 4 of the design, split into phases. The pl
 separate, temporary file that `close-work` deletes at the end.
 
 The phases follow from how a person builds and understands a system. The contracts come first,
-because the user decides them and reviews them as real code before any logic exists. Then
-each component is built on its own, so that it can be understood and reviewed on its own.
-Integration comes last.
+because the user decides them and reviews them as real code before any logic exists. A
+refactoring of existing code gets a phase that changes no behaviour, so that a reader can
+check that nothing changed. Then each component is built on its own, so that it can be
+understood and reviewed on its own. Integration comes last.
 
 ## Arguments
 
@@ -49,7 +50,7 @@ All are optional and may come in any order.
 ## Procedure
 
 Paths are relative to this skill's directory. Open these files with the file-reading tool;
-the shell may not be allowed to reach them. Read these four files first:
+the shell may not be allowed to reach them. Read these five files first:
 
 - [../sdlc-method/workspace.md](../sdlc-method/workspace.md): the layout, the task, the
   repository's own rules, where documents live, playbooks;
@@ -57,6 +58,9 @@ the shell may not be allowed to reach them. Read these four files first:
   standard, which apply to the plan as they do to the design doc;
 - [../sdlc-method/stops.md](../sdlc-method/stops.md): the closing message, replies and
   approval;
+- [../sdlc-method/qualities.md](../sdlc-method/qualities.md): the qualities, which at this
+  level decide how the classes are cut and where shared code lives; when existing code calls
+  for a refactoring; and how a refactoring phase is kept apart;
 - [../sdlc-method/templates/implementation-plan.md](../sdlc-method/templates/implementation-plan.md):
   the skeleton of the plan.
 
@@ -88,6 +92,8 @@ Level 4 names real things, so read them. In every repository of the task:
 
 - the classes, methods, tables, migrations and configuration that the components of the design
   touch, and the conventions of the code around them;
+- for each new class or method the plan would name, the existing code that already does the
+  same or nearly the same;
 - how tests are written, named and run, from the instruction files;
 - how the change can be tried on a local stack, and how changes reach the test, staging and
   production environments;
@@ -100,6 +106,10 @@ Level 4 names real things, so read them. In every repository of the task:
 - **Phase 1 writes only the contracts, as real code:** table definitions, data transfer
   objects, interfaces and abstract classes, API and JSON schemas. It contains no logic. Where
   code must exist for the build to pass, it is the smallest placeholder the language allows.
+- **A refactoring phase** for each refactoring the design contains: it changes structure and
+  no behaviour, and by default it comes before the components that build on it
+  (qualities.md, section 6). Its "done when" condition is that the existing tests pass
+  unchanged; it names those tests, and any test it adds first to pin today's behaviour.
 - **Then one phase per component.** Each component is built in depth behind its contracts,
   with its tests. Order the phases by dependency.
 - **Integration comes after the components** it joins: wiring, end-to-end tests,
@@ -171,12 +181,20 @@ follow it, so say where things are and how they connect.
   closing message any that is not.
 - Every phase names the design sections it implements. The plan contains nothing that the
   design does not call for.
+- The classes keep the cut of the design: each has one responsibility, and none reaches past
+  a contract (qualities.md, section 2).
+- No two phases build the same helper or rule. What several phases need is built once, in the
+  earliest of them, and listed there under "Exposes".
+- Each named test can run as the plan says: what it has to replace, such as an external
+  service or the clock, is passed in.
 - Every "done when" condition is something that can be run or observed.
 
 **When the research shows that the design is wrong or incomplete,** do not repair it silently.
 Correct a plain factual slip, such as a wrong name of something that exists, in the design
-doc, and say so. Anything that changes behaviour or the approach is a change request: stop
-and name `/design-change`.
+doc, and say so. A refactoring the design does not contain, which the research now calls for
+(qualities.md, section 5), is an open question in section 8 when it stays inside one
+component. Anything that changes behaviour, the approach or the components is a change
+request: stop and name `/design-change`.
 
 ### 6. Update the design doc, then stop
 

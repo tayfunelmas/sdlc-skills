@@ -1,7 +1,7 @@
 ---
 name: update-from-main
 description: "Merge the local base branch into the task branch of every repository in the workspace, resolve conflicts including clashing identifiers, adapt the current work and its documents to what was merged, stage the result, and wait for your confirmation before committing."
-argument-hint: "[documents or notes that describe the current work]"
+argument-hint: "[design doc, plan or notes that describe the current work]"
 disable-model-invocation: true
 ---
 
@@ -12,8 +12,9 @@ task, and checks whether the current work must change because of what came in.
 
 ## Arguments
 
-- **Documents or notes** that describe the current work, in addition to the design doc and
-  the plan of the task, which are read anyway.
+- **A design doc, a plan, or notes** that describe the current work. A design doc or plan
+  given here is the task's own, and the skill does not search for that document; notes are
+  read in addition. Without arguments, the skill finds the task's design doc and plan.
 
 ## Reads
 
@@ -65,7 +66,7 @@ detached HEAD, and say so in the report.
 In a task directory the worktrees share their branches with the main checkouts, so the local
 base branch can be merged directly in each worktree.
 
-### 2. Check each repository before changing anything
+### 2. Check each repository and learn the current work
 
 - The working tree is clean (`git status --porcelain` is empty), and no merge, rebase or
   cherry-pick is in progress. When a repository is not clean, stop and ask how to go on. Do
@@ -80,15 +81,23 @@ base branch can be merged directly in each worktree.
 - When nothing comes in, the repository is up to date. Skip its merge, but keep it in step 4
   when it has work on the branch.
 
+Then, before merging, understand the current work. It tells you what the branch's side of a
+conflict is for, and which incoming changes matter to it. Take it from:
+
+- the design doc and the plan, as given in the arguments or found (workspace.md, section 5),
+  and the notes of the invocation;
+- the branch's commits recorded above, in every repository;
+- the tracker issue (workspace.md, section 3).
+
 ### 3. Merge and resolve
 
 Run `git merge --no-ff --no-commit <base>` in each repository with incoming commits. The
 merge stays uncommitted even when it is clean, so that the user confirms every merge commit.
 
 **Conflicts git reports.** Resolve each by understanding both sides: read the incoming
-commits that touched the file and the branch's commits that touched it, and produce a result
-that keeps the intent of both. Do not take one side wholesale for a file that really changed
-on both.
+commits that touched the file, the branch's commits that touched it, and what the design doc
+and the plan say that part of the work is for. Produce a result that keeps the intent of
+both. Do not take one side wholesale for a file that really changed on both.
 
 **Clashes git does not report.** The base branch is shared and may already be released, so
 when an identifier collides, the branch's side moves.
@@ -120,15 +129,10 @@ it. It goes into the report.
 A merge can leave the branch's work building and still wrong: based on something the base
 branch has since changed.
 
-Understand the current work from:
-
-- the design doc and the plan of the task, and the documents or notes of the invocation;
-- the branch's commits recorded in step 2, in every repository;
-- the tracker issue (workspace.md, section 3).
-
-Understand what came in from the incoming commits: their subjects, the task keys they name,
-and their diffs in the areas the branch touches. Read the instruction files as they are after
-the merge; a new rule may apply to the branch's work.
+Against the current work learned in step 2, understand what came in from the incoming
+commits: their subjects, the task keys they name, and their diffs in the areas the branch
+touches. Read the instruction files as they are after the merge; a new rule may apply to the
+branch's work.
 
 Look for overlap:
 

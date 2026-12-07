@@ -140,6 +140,9 @@ Follow implementing.md throughout. What the phase is depends on its kind.
   definitions, data transfer objects, interfaces and abstract classes, API and JSON schemas.
   Write no logic. Where code has to exist for the build to pass, use the smallest placeholder
   the language allows. The build passes at the end.
+- **Refactoring.** Change the structure and not the behaviour, by
+  [qualities.md](../sdlc-method/qualities.md), section 6. Run the tests the plan names before
+  you start and after you finish, and do not change what they assert.
 - **Component.** Build the component in depth behind its contracts, with the tests the plan
   names. Do not reach into other components beyond their contracts.
 - **Integration.** Join the components: wiring, configuration, deployment files, end-to-end

@@ -7,8 +7,12 @@ commands.
 ## 1. Build what the plan and the design say
 
 - Build what the phase or the fix calls for, and nothing more: no extra features, no
-  flexibility for cases nobody asked for, no cleanup of code you did not need to touch.
+  flexibility for cases nobody asked for, no check or fallback for a state that cannot occur,
+  no cleanup of code you did not need to touch.
 - Match the code around you, also where you would write it differently.
+- Before you write a helper, search for one that exists and use it. When the phase would
+  repeat logic that exists elsewhere and the plan does not say how to share it, ask; a
+  refactoring is a phase of its own ([qualities.md](qualities.md), section 6).
 - What you notice outside the task goes into a "noticed, not touched" list in the closing
   message. Do not fix it.
 

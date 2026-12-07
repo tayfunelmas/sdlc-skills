@@ -56,6 +56,8 @@ the shell may not be allowed to reach them. Read these first:
   boundaries, fixing, rounds, and the closing message;
 - [../sdlc-method/documents.md](../sdlc-method/documents.md): the standard the documents are
   measured against: kinds, levels, layers, writing;
+- [../sdlc-method/qualities.md](../sdlc-method/qualities.md): the qualities a design is
+  checked for;
 - [../sdlc-method/workspace.md](../sdlc-method/workspace.md): the layout, the task, where
   documents live.
 
@@ -95,6 +97,10 @@ who follows the document would build wrong, or what a reader would wrongly concl
 - A contradiction: between the levels, between the design doc and the plan, between a
   section and a recorded decision or boundary, between a diagram and its text, or in how a
   term is used.
+- A defect in a quality, with its scenario (review.md, section 1): a rule the design places
+  in two components; a component with two responsibilities that change for different
+  reasons; a mechanism that no goal and no question of a quality needs; a plan phase that
+  mixes a refactoring with a change of behaviour.
 - A blocker for implementation or release: something the plan needs that does not exist, an
   order of phases that cannot build, a migration that cannot run, a rollout order that breaks
   compatibility given boundary B1.
@@ -102,6 +108,8 @@ who follows the document would build wrong, or what a reader would wrongly concl
 **Completeness**
 
 - A goal or requirement of section 2 that the solution does not meet.
+- A quality whose trigger holds (qualities.md, section 3) and whose question the design does
+  not answer.
 - A component of 3.2 without detailed design; a design section that no phase of the plan
   implements; a phase without tests or without a "done when" condition that can be checked.
 - A decision the implementer would have to make alone, although it is the user's to make.

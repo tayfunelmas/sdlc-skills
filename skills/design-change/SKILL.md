@@ -49,7 +49,7 @@ All are optional and may come in any order.
 ## Procedure
 
 Paths are relative to this skill's directory. Open these files with the file-reading tool;
-the shell may not be allowed to reach them. Read these four files first; they hold the rules
+the shell may not be allowed to reach them. Read these five files first; they hold the rules
 that all design skills share:
 
 - [../sdlc-method/workspace.md](../sdlc-method/workspace.md): the layout, the task, the
@@ -58,6 +58,9 @@ that all design skills share:
   layers, what belongs at each level, the writing standard;
 - [../sdlc-method/stops.md](../sdlc-method/stops.md): the loop of a level, the closing message,
   replies and approval;
+- [../sdlc-method/qualities.md](../sdlc-method/qualities.md): what a design is checked for
+  besides meeting its goals, how the qualities work together, and when existing code calls
+  for a refactoring;
 - [../sdlc-method/templates/design-doc.md](../sdlc-method/templates/design-doc.md): the
   skeleton of the document.
 
@@ -86,28 +89,37 @@ proposed design doc of the task (workspace.md, section 5). Read its status block
 - Find the realistic ways to solve the problem. Look at how the codebase solves similar
   problems, which components could be reused or extended, and which technologies are already
   in use. Read the playbooks that match (workspace.md, section 6).
+- Search for code that already does part of what the solution needs, and check the code the
+  change touches for the signs of qualities.md, section 5.
 - Check each candidate for feasibility, in the code and in the documentation of the
   technology: can it do what is needed, and what does it cost in complexity, operation and
   migration?
-- Choose the recommendation. Prefer the simplest approach that meets the goals, and reuse
-  before adding. Do not design for scenarios that the boundaries exclude.
+- Choose the recommendation: the plainest candidate that meets the goals, unless it fails the
+  question of a quality of qualities.md, sections 2 and 3, in a case you can name; then the
+  plainest one that does not. Where two qualities ask for different candidates, follow its
+  section 4. Do not design for scenarios that the boundaries exclude.
 
 **Write** section 3 and extend section 1. Size the level to the task (documents.md,
 section 8).
 
 - **3.1 Approach:** what changes, and why this way, in a few paragraphs.
-- **3.2 Components:** one row per component, with one sentence of responsibility. Under the
-  table, say in a few lines what passes between the components: calls, messages, shared data.
+- **3.2 Components:** one row per component, with one sentence of responsibility, and
+  whether it is new, changed, reused as it is, or consolidated from code paths that exist
+  today. Under the table, say in a few lines what passes between the components: calls,
+  messages, shared data.
 - **3.3 Technologies:** down to the specific product, each with its reason.
 - **3.4 Alternatives considered:** the realistic ones, usually one or two. For each: the idea,
-  its trade-offs, its feasibility, why it is not the recommendation, and when it would be the
-  better choice. Do not invent an alternative to fill the section.
+  its trade-offs in terms of the qualities, its feasibility, why it is not the
+  recommendation, and when it would be the better choice. When the recommendation is not the
+  plainest of the candidates, the plainest one is listed here, with the goal or the quality
+  it fails. Do not invent an alternative to fill the section.
 - **3.5 Feasibility and risks:** what could make the approach fail, and what you checked.
 - **1. Summary:** add the approach in two or three sentences.
 - **5. Boundaries:** record assumptions you confirmed. Propose non-goals and accepted risks as
   open questions.
 - **9. Open questions:** a choice between alternatives that is the user's to make becomes a
-  question with a recommendation.
+  question with a recommendation. So does each refactoring of existing code that the research
+  calls for (qualities.md, section 5).
 
 Stay at this level. It names the components and what each is responsible for, not how they
 work inside: no algorithms, no schemas, no field lists, no class names. When you need a detail
@@ -117,6 +129,9 @@ to judge feasibility, check it, and keep it for level 3.
 
 - A reader of sections 1 to 3 can say what will be built, from which parts, with which
   technologies, and why not another way.
+- Each component of 3.2 has one responsibility, and no two of them do the same work. Each
+  component, technology and mechanism is needed by a goal of section 2 or by the question of
+  a quality; what is not is removed, or proposed as deferred (qualities.md, section 2).
 - Section 3 fits on about two screens.
 - Sections 1 and 2 are unchanged, apart from the addition to the summary and corrections that
   a decision required.
@@ -130,9 +145,10 @@ Set level 2 to "Written, awaiting approval" and stop with the closing message.
 to describe the behaviour exactly: the flows it joins, the data it reads and writes, the ways
 it can fail, and every consumer of a contract it changes. Read the playbooks that match.
 
-**Write** section 4, one subsection per component of 3.2 that is new or changes, in an order a
-reader can follow. When the components only make sense together, start with a subsection that
-walks through the flow from end to end. Size the level to the task (documents.md, section 8).
+**Write** section 4, one subsection per component of 3.2 that is new, changed or consolidated,
+in an order a reader can follow. When the components only make sense together, start with a
+subsection that walks through the flow from end to end. Size the level to the task
+(documents.md, section 8).
 
 Each subsection opens with two or three sentences on what it covers, then describes what
 applies:
@@ -142,8 +158,14 @@ applies:
   the states with the first and the final ones, and the transitions with what triggers them;
 - its interfaces as a caller sees them: the operations, what goes in and comes out, the
   errors;
-- what happens on failure, and where it matters: retries, concurrency, security;
-- what it leaves to other components.
+- what happens on failure, and the answer to the question of each quality of qualities.md,
+  section 3, whose trigger holds for this component;
+- what it shares with other components, which of them owns the shared part, and what it
+  leaves to them.
+
+For a refactoring, the subsection describes the structure after it and states that the
+behaviour does not change. One that this closer reading of the code calls for is an open
+question (qualities.md, section 5).
 
 Explain an algorithm so that the reader can follow it without code: the steps, and one worked
 example.
@@ -163,10 +185,12 @@ and belong in the implementation plan.
 
 **Check, then stop:**
 
-- Every new or changed component of 3.2 has its subsection and links to it.
+- Every new, changed or consolidated component of 3.2 has its subsection and links to it.
 - A reader who does not know the implementation could explain the algorithms, the flows and
   the behaviour of the interfaces from section 4 alone.
 - Every failure leaves the data in a state that section 4 names.
+- No rule or computation is described in two components, and each component can be tested
+  without the others.
 - The level is no longer than the task needs.
 - Section 4 names no implementing class, and no exact column type or method signature.
 - Every term beyond standard vocabulary is explained.

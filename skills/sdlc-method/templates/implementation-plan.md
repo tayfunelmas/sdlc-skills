@@ -53,6 +53,9 @@ Kinds of phase
   transfer objects, interfaces and abstract classes, API and JSON schemas, written as real
   code with no logic. A change that touches no contract has no such phase, and section 2 says
   so.
+- Refactoring: existing code reshaped with no change of behaviour. Comes before the
+  components that build on it, with the two exceptions of sdlc-method/qualities.md,
+  section 6.
 - Component: one component built in depth behind its contracts.
 - Integration: components joined into the larger structure. Comes after its components.
 - Verification: a run, not code, for example a validation on a local stack.
