@@ -1,6 +1,6 @@
 ---
 name: close-work
-description: "Close a task: bring its documents to their final state (design doc reworded or incorporated, test and operations notes moved, plan deleted), then after your go-ahead commit, push, create or update the pull requests and write the changelog entry. Run it again after later changes to update the pull requests and the changelog."
+description: "Close a task: bring its documents to their final state (design doc reworded or incorporated, test and operations notes moved, plan left uncommitted), then after your go-ahead commit, push, create or update the pull requests and write the changelog entry. Run it again after later changes to update the pull requests and the changelog."
 argument-hint: "[plan | design doc | task key] [instructions, e.g. \"changelog only\"]"
 disable-model-invocation: true
 ---
@@ -39,17 +39,18 @@ Documents:
 - Deployment and operations notes: moved from the plan into the current-state documents. The
   test documentation is already in the design doc and moves with it.
 - Other documents the change affects, including agent instruction files.
-- The plan: deleted.
 
 Git and tracker, only after the user's go-ahead:
 
-- Commits in every repository of the task: the staged changes and the document changes. When
-  the plan was never committed, there are two commits, so that git history keeps the plan: the
-  work with the plan, then the closing changes.
+- Commits in every repository of the task: the staged changes and the document changes, never
+  the plan.
 - A push of each task branch. It never force-pushes or rewrites history.
 - A pull request per repository: created, or updated when one exists and its title or
   description no longer matches. Pull requests of the same task link to each other.
 - The changelog entry of the task in the tracker.
+
+Not written: the plan. It stays on disk, uncommitted and out of the pull requests, for the
+user to copy, move or delete.
 
 ## Stops
 
@@ -62,7 +63,8 @@ Git and tracker, only after the user's go-ahead:
 ## Running it again
 
 On a task that is already closed, or one that never had a plan or a design doc, it skips the
-document part and does the git and tracker part.
+document part and does the git and tracker part. A plan left from an earlier run stays
+untouched and uncommitted.
 
 ## Next
 
@@ -92,7 +94,7 @@ Note the git state of each repository (git.md, section 2).
 |---|---|
 | A plan with phases that are not "Done", a plan without an implementation review, or a proposed design doc without a plan | Say what is open, ask whether to close anyway, and stop. |
 | A plan that is implemented and reviewed, and a proposed design doc | The whole run: steps 2 to 10. |
-| No plan, and no proposed design doc | The documents are final, or the task never had any. Skip to step 5. |
+| No proposed design doc, with or without a plan left from an earlier run | The documents are final, or the task never had any. Skip to step 5. |
 
 The instructions of the invocation narrow the run: "documents only" ends after step 4,
 "changelog only" does step 9 alone, "no changelog" leaves step 9 out.
@@ -107,12 +109,18 @@ Unless the invocation says it, ask and stop, with the question put as
 - **Incorporate it** into the existing documents of the system, and remove it. This fits a
   change to something that already has its documents, such as a fix or an extension.
 
-### 3. Keep the plan for git history
+### 3. Keep the plan out of git
 
-Look whether the plan was ever committed (`git log --oneline -- <plan>`). When it was not,
-the first commit of step 7 has to contain it, so stage the plan and the proposed design doc
-now, as they are, before you change them. Say that you did. These two files are the only
-thing this skill stages before the go-ahead.
+The plan is never committed and never part of a pull request: when the work is closed, it is
+the one file left uncommitted, and the user decides what happens to it. Look whether it is
+already in git (`git ls-files -- <plan>`, `git diff --cached --name-only -- <plan>`, and
+`git log --oneline <base>..HEAD -- <plan>`):
+
+- **Untracked:** leave it as it is.
+- **Staged:** it will be unstaged at step 7 and left on disk.
+- **Committed on the task branch:** it would reach the pull request. Say so in the message of
+  step 6 and recommend removing it from the branch in the closing commit, keeping the file on
+  disk. Do it only with the go-ahead.
 
 ### 4. Bring the documents to their final state
 
@@ -150,7 +158,8 @@ The design doc must have no open questions. When it has, stop and ask.
   name with and without the extension, in documents, READMEs,
   indexes, instruction files, code comments and scripts. Change each one to the new name; for
   a doc that was incorporated, to the document that now holds the content, or remove the
-  reference. Do the same for the deleted plan.
+  reference. Do the same for the plan: no committed file refers to it, because it will not be
+  in the pull request.
 - Check what you write about the code against the code.
 - Treat a proposed product design doc of the task the same way, by the same choice, among
   the product documents. Its prototype and handoff sections shrink to where the screens live
@@ -162,23 +171,21 @@ The design doc must have no open questions. When it has, stop and ask.
   agrees.
 - Move what must outlive the plan and is not in a document yet. Name still-open items of the
   plan, such as deferred work or known unrelated failures, in the message of step 6.
-- Delete the plan.
+- Leave the plan where it is, unchanged.
 
 Leave all of these changes unstaged. Delete and rename files with plain file operations, not
-with `git rm` or `git mv`: the staged area has to stay as it is until the go-ahead, because
-the first commit is made from it.
+with `git rm` or `git mv`: nothing is staged before the go-ahead.
 
 ### 5. Prepare the git part
 
 Per repository of the task, work out:
 
-- **The commits.** When step 3 staged the plan: commit 1 is everything staged now, which is
-  the work with the plan; commit 2 is the closing changes of step 4. Otherwise there is one
-  commit: the staged changes together with the closing changes. A repository with nothing to
-  commit gets no commit.
+- **The commits.** One commit: the staged changes together with the closing changes, without
+  the plan. A repository with nothing to commit gets no commit.
 - **The commit messages,** in the repository's convention (git.md, section 1).
 - **Changes that are neither staged nor made by this run.** List them. They are not included
-  unless the user says so.
+  unless the user says so. The plan is not listed among them; the message names it as the
+  file left uncommitted.
 - **The pull request:** whether one exists for the task branch, and the title it will get
   (references/pull-requests.md).
 
@@ -189,7 +196,8 @@ Draft the changelog entry (references/changelog.md), unless the run leaves the c
 Show, per repository: what each commit will contain, as a short list of files or areas; the
 commit messages; the changes that will be left out; the pull request title, and whether the
 pull request is created or updated. Then show the changelog entry, the references changed to
-the renamed or removed documents, the content map if a doc was incorporated, and any text proposed for instruction files.
+the renamed or removed documents, the content map if a doc was incorporated, any text proposed for
+instruction files, and the plan: its path, and that it stays uncommitted and out of the pull requests.
 
 Ask for the go-ahead, and stop. A go-ahead covers what this message shows. When the user
 changes something, show the affected part again before you act.
@@ -198,7 +206,8 @@ changes something, show the affected part again before you act.
 
 After the go-ahead, per repository:
 
-1. Make the commits of step 5. For the closing commit, stage the closing changes by path.
+1. Unstage the plan when it is staged (`git restore --staged <plan>`). Make the commit of
+   step 5: the staged changes, and the closing changes staged by path. Never stage the plan.
 2. Push the task branch with a normal push, setting the upstream when the branch is new on
    the remote.
 
@@ -221,6 +230,8 @@ so.
 - The commits per repository, and what was pushed.
 - The pull requests with their links, titles and whether they were created or updated.
 - The changelog entry as it was written, or why it was not.
-- What was left out or skipped: uncommitted changes, repositories without a remote, a tracker
-  that could not be reached.
+- The plan: its path, left uncommitted and out of the pull requests, for the user to copy,
+  move or delete.
+- What was left out or skipped: other uncommitted changes, repositories without a remote, a
+  tracker that could not be reached.
 - What is left for the user: reviews, merging, and manual checks the plan named.

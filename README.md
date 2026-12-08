@@ -73,7 +73,8 @@ skill carries the method.
   system it changes already has design docs. It also holds the boundaries, the decisions with
   their reasons, the open questions, and the test documentation.
 - **The implementation plan** holds level 4, the phases and the progress notes. It lives in a
-  `plans/` directory beside the design docs and is deleted when the work is closed.
+  `plans/` directory beside the design docs. Closing the work leaves it uncommitted, for you
+  to keep or delete.
 
 A feature that users work with can start one step earlier, with a **product design doc**:
 what users see and do, in levels of its own, and a prototype in the product's frontend. The
@@ -263,12 +264,13 @@ yours to run.
 
 The skill first asks what becomes of the proposed design doc: reworded as a current design, or
 incorporated into the existing documents and removed. It brings the documents to their final
-state and deletes the plan.
+state and leaves the plan alone.
 
 Then it stops and shows, per repository, what will be committed, the commit messages and the
 pull request titles. After your go-ahead it commits, pushes, creates or updates the pull
-requests, and writes the changelog entry of the task in the tracker. When the plan was never
-committed, it makes two commits, so that git history keeps the plan.
+requests, and writes the changelog entry of the task in the tracker. The plan is never
+committed and never part of a pull request: it stays on disk as the one uncommitted file, and
+you copy, move or delete it.
 
 Run `/close-work` again when later changes, for example after review comments, need to reach
 the pull requests and the changelog. It also works for a task that never had a plan.

@@ -6,7 +6,7 @@ code. It lives in the design doc, in two parts:
 - section 6 holds the short layer: the strategy, the main tests, and what is not covered;
 - Appendix A holds the full list: every integration and component test with its setup and its
   scenario.
-It stays in the design doc when the implementation plan is deleted.
+It stays in the design doc when the implementation plan is gone.
 
 How to fill it
 - One row per test. A parameterized test gets one row that names its cases.

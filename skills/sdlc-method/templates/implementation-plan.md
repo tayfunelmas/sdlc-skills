@@ -3,7 +3,7 @@ SKELETON OF AN IMPLEMENTATION PLAN
 
 Holds level 4 of a design (the implementation-ready detail), the phases, and the progress
 notes. It is a temporary document: the closing step moves what must outlive it into the design
-doc and then deletes it.
+doc and leaves it uncommitted for the user to keep or delete.
 
 File: plans/<task key>-<short-name>.md. The plans directory sits in the repository the same
 way the directory of the design docs does. When a task spans several repositories, one of
@@ -21,8 +21,8 @@ How to fill it
 
 # Implementation plan: <title of the design>
 
-> Level 4 of [<design doc title>](<relative path to the design doc>). Temporary: deleted when
-> the work is closed.
+> Level 4 of [<design doc title>](<relative path to the design doc>). Temporary: not committed
+> when the work is closed.
 
 ## Status
 
