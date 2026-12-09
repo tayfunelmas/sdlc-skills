@@ -278,9 +278,9 @@ the pull requests and the changelog. It also works for a task that never had a p
 ### During a task
 
 - **`/update-from-main`** merges the base branch into the task branch of every repository,
-  resolves conflicts, including clashing migration versions and test identifiers, adapts the
-  work and its documents, stages the result, and waits for your confirmation before it
-  commits the merge.
+  and refuses when any of them has uncommitted changes. It resolves conflicts, including
+  clashing migration versions and test identifiers, adapts the work and its documents, stages
+  the result, and waits for your confirmation before it commits the merge.
 - **A new session** needs no briefing. Type the next command; the next section explains how
   the skill finds out where the work stands.
 

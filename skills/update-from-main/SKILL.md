@@ -34,8 +34,9 @@ task, and checks whether the current work must change because of what came in.
 
 ## Stops
 
-- Before merging, when a working tree has uncommitted changes. It asks; it never stashes,
-  resets or discards.
+- Before merging anything, when any repository of the task has uncommitted or untracked
+  changes or an operation in progress. It refuses and names them, so that the only changes
+  it stages are its own; it never stashes, resets or discards.
 - Before committing, with a report per repository: what came in, each conflict and its
   resolution, what was adapted and why, and the checks that were run.
 - When adapting the work would change the design or the scope of the task. It describes the
@@ -69,8 +70,11 @@ base branch can be merged directly in each worktree.
 ### 2. Check each repository and learn the current work
 
 - The working tree is clean (`git status --porcelain` is empty), and no merge, rebase or
-  cherry-pick is in progress. When a repository is not clean, stop and ask how to go on. Do
-  not stash, reset or discard: a stash is shared with other worktrees and sessions.
+  cherry-pick is in progress. Check every repository before merging any. When one is not
+  clean, refuse: merge nothing, list each such repository with its changes, and ask the user
+  to commit or remove them and invoke the skill again. Otherwise the user's changes would be
+  staged and committed with the merge. Do not stash, reset or discard: a stash is shared with
+  other worktrees and sessions.
 - Do not fetch or pull, and do not touch the main checkouts. Merge the local base branch as
   it is. For the user's information, report when the local base branch is behind its remote
   (`git rev-list --count <base>..origin/<base>`, with the refs that are already there).
