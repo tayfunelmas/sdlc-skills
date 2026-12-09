@@ -13,7 +13,7 @@ How to fill it
 - The part above section 1 is the short layer: where the work stands and what comes next. A
   session reads it first.
 - Sections 1 to 5 are written once, when the plan is made. Sections "Phases", "Progress notes",
-  6, 7 and 8 change during implementation.
+  6, 7 and 8 change during implementation, and section 9 with each review.
 - A small task keeps the same sections with a few lines each. It may have only two phases:
   contracts, then the change.
 - The task title in the status block is a few words, not the whole description.
@@ -89,6 +89,7 @@ moves to section 6. "None." between phases. -->
 | The contracts to review before any logic exists | [2. Contracts](#2-contracts) |
 | What one phase builds | Its section under [3. Phases in detail](#3-phases-in-detail) |
 | How to try it and how it ships | [4](#4-testing-on-a-local-stack) and [5](#5-deployment-and-rollout) |
+| What earlier reviews found and how it was fixed | [9. Review findings](#9-review-findings) |
 
 ## 1. Overview
 
@@ -194,3 +195,17 @@ question is removed from here and becomes a row in section 6. "None." when there
 - **Why it matters:** <what the answer changes>
 - **Options:** <a>, <b>
 - **Recommendation:** <option, with the reason>
+
+## 9. Review findings
+
+<!-- Written by each review of the implementation, so that a later review knows what was
+found and how it was fixed. One subsection per review, the newest last. Every finding is
+listed, not only the fixed ones. Numbers F1, F2, ... continue across reviews and are never
+reused. Statuses: "Fixed", "Question", "Declined", "Below the bar", and "Gone" for a finding that
+later changes removed. "None." before the first review. -->
+
+### <YYYY-MM-DD>: phases <A-B>, bar <severity>, <N> rounds
+
+| # | Severity | Place | What is wrong, and its scenario | Status | Fix, or the reason it was not fixed |
+|---|---|---|---|---|---|
+| F1 | <severity> | `<file:line>` or <document section> | <what is wrong>; <scenario> | Fixed | <what changed, and the test that covers it> |

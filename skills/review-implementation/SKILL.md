@@ -31,7 +31,8 @@ All are optional and may come in any order.
 
 ## Reads
 
-- The design doc and the plan, with the boundaries the design records.
+- The design doc and the plan, with the boundaries the design records and the findings of
+  earlier reviews in section 9 of the plan.
 - The changes of the selected phases in every repository: committed on the task branch,
   staged and unstaged.
 - The tests and the test documentation.
@@ -41,6 +42,8 @@ All are optional and may come in any order.
 - Fixes for findings at or above the bar: code, a test that fails without the fix, and the
   documents the fix affects.
 - A finding that needs the user's decision becomes a question, not a fix.
+- Every finding in section 9 of the plan: the fixed ones with their fixes, and those turned
+  into questions, declined or left below the bar. A later review builds on that record.
 - The review result in the plan's status: date, bar and scope.
 - Staged changes only with `stage`. It always asks before committing.
 
@@ -74,7 +77,7 @@ Find the layout and the task, then the plan and the design doc (workspace.md, se
 
 | What exists | Do |
 |---|---|
-| This session already reviewed, or the invocation names the findings file of an earlier review, and the reply holds answers or asks for a fix | Apply them, run the checks for what changed, and stop. |
+| This session already reviewed, or the invocation names the findings file of an earlier review or a finding of section 9 of the plan, and the reply holds answers or asks for a fix | Apply them, update their rows in section 9 of the plan, run the checks for what changed, and stop. |
 | A plan, and `phases=` in the invocation | Review those phases. |
 | A plan, and no `phases=` | Review every phase that is "Done". When some phases are not done, say which ones the review leaves out. |
 | No plan and no design doc | Review against the intent in the invocation. Restate it first: what the change is meant to do, and which decisions are settled. When it is too thin to measure code against, ask, and stop. |
@@ -84,8 +87,9 @@ Find the layout and the task, then the plan and the design doc (workspace.md, se
 - Note the git state of each repository (git.md, section 2). Work out what is under review:
   the changes of the task against the base branch, whether committed, staged or unstaged.
 - Start a findings file in the session's scratch directory, not in a repository: one line per
-  finding with its number, severity, place, summary and status. Bring it up to date after
-  every round. A long review outlives its context, and this file is what survives.
+  finding with its number, severity, place, summary and status. Number the findings on from
+  the last one in section 9 of the plan. Bring the file up to date after every round. A long
+  review outlives its context, and this file is what survives.
 - Read section 7 of the plan, the known unrelated failures. They are not findings.
 
 ### 3. Fix the reference
@@ -94,6 +98,10 @@ Find the layout and the task, then the plan and the design doc (workspace.md, se
 
 - section 5 (boundaries) and section 8 (decisions) of the design doc first. What they settle
   is not reopened;
+- section 9 of the plan, the findings of earlier reviews. Do not raise one again as new. A
+  recorded fix that no longer holds is a finding under its old number; so is a finding left
+  below an earlier bar that is at or above this one. A declined finding is not raised again.
+  Check that each earlier finding that was not fixed still exists in the code;
 - the design sections the phases implement, the contracts in section 2 of the plan, and
   section 6 of the plan, where the implementation recorded what it found and changed.
 
@@ -189,9 +197,16 @@ section 7 of the plan with its evidence.
 
 - When the review covered the whole work: set the plan to "Reviewed, bar <severity>" with
   the date, and the Implementation row of the design doc to "Reviewed".
-- When it covered selected phases: add a row to section 6 of the plan: the phases, the bar,
-  and the numbers of findings fixed and open.
+- Add a subsection for this review to section 9 of the plan, which you create when an older
+  plan lacks it (templates/implementation-plan.md), with every finding of the findings file:
+  its severity, place, what is wrong and its scenario, its status, and the fix with its test
+  or the reason it was not fixed. Set the status of earlier findings that this review fixed,
+  or found gone from the code. Without a plan, the closing message is the only record; say
+  so.
 - With `stage` in the invocation, stage the fixes by path (git.md, section 1). Do not commit without asking (git.md, section 1).
 
-Then stop with the closing message of review.md, section 8. Add what is left for a person:
-the manual checks the plan names, and reading the diff of the fixes.
+Then stop with the closing message of review.md, section 8. Under questions, declined and
+below the bar, list the earlier findings of section 9 that are still not fixed beside the new
+ones, each with its number and the date of its review, so that the user can ask for any of
+them to be fixed. Add what is left for a person: the manual checks the plan names, and
+reading the diff of the fixes.

@@ -230,9 +230,13 @@ The closing message explains how the component works and in which order to read 
 ```
 
 The skill reviews the code and the documents against the design. It fixes findings at or
-above the bar, each with a test that fails without the fix, and lists the rest. It runs two
-rounds by default: one full review, then one check of its own fixes. It does not start
-another full review on its own; that is a new invocation and your decision.
+above the bar, each with a test that fails without the fix, and lists the rest. It records
+every finding, and the fix of each fixed one, in section 9 of the plan, so that a later review
+does not raise them again and checks that the fixes still hold. Its closing message lists the
+earlier findings that are still not fixed beside the new ones, so that you can ask for any of
+them to be fixed, for example "fix F4". It runs two rounds by default: one full review, then
+one check of its own fixes. It does not start another full review on its own; that is a new
+invocation and your decision.
 
 ### 5 and 6 in one go, for a simple change
 
