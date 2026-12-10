@@ -120,7 +120,11 @@ A reviewer who wrote the work reads what was meant, not what is there.
 3. **Questions for you:** each put so that it can be decided from the chat alone
    ([stops.md](stops.md), section 3).
 4. **Declined:** each with its reason.
-5. **Below the bar:** one line each, not fixed. The user can ask for any of them to be fixed.
+5. **Below the bar:** one line each, not fixed. Mark the simple ones, those inside the design
+   and within the constraints the user set for the session, so that the user can answer "fix
+   the simple ones". Simple means: a document fix (such as an inconsistency), a test fix, or a
+   code fix small enough to need no review of its own. The user can ask for any of them to be
+   fixed.
 6. **Checks:** the commands and their results, and what was not run.
 7. **What changed where:** the document sections and the files, and the state in git.
 8. **Next:** the next command.
