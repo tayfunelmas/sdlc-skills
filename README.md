@@ -102,9 +102,10 @@ application's domain nor the system's history.
 /implement-plan              every phase, then the review         stops only for
                              one sub-agent per phase              your decisions
 /close-work                  documents final                      stop
-                             commit, push, pull requests, changelog
+                             commit, merge main, push, pull requests,
+                             changelog
 
-at any time:  /update-from-main        at the end of a session:  /retro
+work committed:  /update-from-main      at the end of a session:  /retro
 ```
 
 Every skill ends its turn at a stop with the same kind of closing message: what was written,
@@ -271,8 +272,10 @@ incorporated into the existing documents and removed. It brings the documents to
 state and leaves the plan alone.
 
 Then it stops and shows, per repository, what will be committed, the commit messages and the
-pull request titles. After your go-ahead it commits, pushes, creates or updates the pull
-requests, and writes the changelog entry of the task in the tracker. The plan is never
+pull request titles. After your go-ahead it commits, then merges the base branch in the way
+`/update-from-main` does: it resolves conflicts, adapts the work where the incoming changes
+require it, and waits for your confirmation of the merge. Then it pushes, creates or updates
+the pull requests, and writes the changelog entry of the task in the tracker. The plan is never
 committed and never part of a pull request: it stays on disk as the one uncommitted file, and
 you copy, move or delete it.
 
@@ -282,7 +285,7 @@ the pull requests and the changelog. It also works for a task that never had a p
 ### During a task
 
 - **`/update-from-main`** merges the base branch into the task branch of every repository,
-  and refuses when any of them has uncommitted changes. It resolves conflicts, including
+  and refuses when any of them has uncommitted changes other than the plan. It resolves conflicts, including
   clashing migration versions and test identifiers, adapts the work and its documents, stages
   the result, and waits for your confirmation before it commits the merge.
 - **A new session** needs no briefing. Type the next command; the next section explains how
@@ -486,7 +489,7 @@ may come in any order.
 | `/implement-phase [plan] [phase=N] [stage] [instructions]` | Implements one phase; resumes from the plan's progress notes. |
 | `/review-implementation [phases=A-B] [bar=…] [rounds=N] [stage]` | Reviews code and documents; fixes at or above the bar with tests. |
 | `/implement-plan [plan] [stage] [bar=…] [rounds=N] [instructions]` | Implements every phase, then reviews, each in a sub-agent; asks you only what it cannot decide inside the design. |
-| `/close-work [instructions]` | Finalizes the documents, then commits, pushes, handles pull requests and the changelog after your go-ahead. |
+| `/close-work [instructions]` | Finalizes the documents, then commits, merges the base branch in, pushes, handles pull requests and the changelog after your go-ahead. |
 
 **Existing code and documents**
 

@@ -35,7 +35,7 @@ task, and checks whether the current work must change because of what came in.
 ## Stops
 
 - Before merging anything, when any repository of the task has uncommitted or untracked
-  changes or an operation in progress. It refuses and names them, so that the only changes
+  changes other than the plan, or an operation in progress. It refuses and names them, so that the only changes
   it stages are its own; it never stashes, resets or discards.
 - Before committing, with a report per repository: what came in, each conflict and its
   resolution, what was adapted and why, and the checks that were run.
@@ -70,7 +70,8 @@ base branch can be merged directly in each worktree.
 ### 2. Check each repository and learn the current work
 
 - The working tree is clean (`git status --porcelain` is empty), and no merge, rebase or
-  cherry-pick is in progress. Check every repository before merging any. When one is not
+  cherry-pick is in progress. The task's plan is the one exception: the skills write it as
+  they go, and it is often untracked. Check every repository before merging any. When one is not
   clean, refuse: merge nothing, list each such repository with its changes, and ask the user
   to commit or remove them and invoke the skill again. Otherwise the user's changes would be
   staged and committed with the merge. Do not stash, reset or discard: a stash is shared with
@@ -97,6 +98,8 @@ conflict is for, and which incoming changes matter to it. Take it from:
 
 Run `git merge --no-ff --no-commit <base>` in each repository with incoming commits. The
 merge stays uncommitted even when it is clean, so that the user confirms every merge commit.
+When git refuses to merge because of the plan, stop and report it; do not move or stash the
+plan.
 
 **Conflicts git reports.** Resolve each by understanding both sides: read the incoming
 commits that touched the file, the branch's commits that touched it, and what the design doc
@@ -159,8 +162,8 @@ moved. Report failures with their output, and fix those the merge caused.
 ### 5. Stage, report and wait
 
 1. In each repository, look at `git status` and stage the merge result and your changes. Look
-   at untracked files first, and leave out secrets, local environment files, build output and
-   scratch files.
+   at untracked files first, and leave out secrets, local environment files, build output,
+   scratch files and an untracked plan.
 2. Make sure no conflict markers are left: `git diff --cached --check`, and a search for
    `<<<<<<<` and `>>>>>>>`.
 3. Report, per repository:

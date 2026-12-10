@@ -1,6 +1,6 @@
 ---
 name: close-work
-description: "Close a task: bring its documents to their final state (design doc reworded or incorporated, test and operations notes moved, plan left uncommitted), then after your go-ahead commit, push, create or update the pull requests and write the changelog entry. Run it again after later changes to update the pull requests and the changelog."
+description: "Close a task: bring its documents to their final state (design doc reworded or incorporated, test and operations notes moved, plan left uncommitted), then after your go-ahead commit, merge the base branch in as update-from-main does, push, create or update the pull requests and write the changelog entry. Run it again after later changes to update the pull requests and the changelog."
 argument-hint: "[plan | design doc | task key] [instructions, e.g. \"changelog only\"]"
 disable-model-invocation: true
 ---
@@ -44,6 +44,9 @@ Git and tracker, only after the user's go-ahead:
 
 - Commits in every repository of the task: the staged changes and the document changes, never
   the plan.
+- After those commits, a merge of the local base branch into each task branch, done as
+  `update-from-main` does it: conflicts resolved, and the work and its documents adapted where
+  the incoming changes require it. Committed only after its own confirmation.
 - A push of each task branch. It never force-pushes or rewrites history.
 - A pull request per repository: created, or updated when one exists and its title or
   description no longer matches. Pull requests of the same task link to each other.
@@ -58,6 +61,9 @@ user to copy, move or delete.
 - Before any git action. It shows, per repository, what will be committed, the commit message
   and the pull request title, and waits. Unstaged or untracked changes are listed and never
   included without being asked.
+- After merging the base branch and before committing the merge, with the report of
+  `update-from-main`, and wherever that skill stops. Without incoming commits there is no
+  merge and no stop.
 - At the end, with the pull request links and the changelog text.
 
 ## Running it again
@@ -95,6 +101,7 @@ Note the git state of each repository (git.md, section 2).
 | A plan with phases that are not "Done", a plan without an implementation review, or a proposed design doc without a plan | Say what is open, ask whether to close anyway, and stop. |
 | A plan that is implemented and reviewed, and a proposed design doc | The whole run: steps 2 to 10. |
 | No proposed design doc, with or without a plan left from an earlier run | The documents are final, or the task never had any. Skip to step 5. |
+| A merge of the base branch in progress, left by an earlier run at step 7 | Report it as step 5 of `update-from-main` does, and commit it after confirmation (step 7, item 2); then go on with item 3. |
 
 The instructions of the invocation narrow the run: "documents only" ends after step 4,
 "changelog only" does step 9 alone, "no changelog" leaves step 9 out.
@@ -195,21 +202,33 @@ Draft the changelog entry (references/changelog.md), unless the run leaves the c
 
 Show, per repository: what each commit will contain, as a short list of files or areas; the
 commit messages; the changes that will be left out; the pull request title, and whether the
-pull request is created or updated. Then show the changelog entry, the references changed to
+pull request is created or updated; and how many commits of the base branch will be merged
+in after the commit. Then show the changelog entry, the references changed to
 the renamed or removed documents, the content map if a doc was incorporated, any text proposed for
 instruction files, and the plan: its path, and that it stays uncommitted and out of the pull requests.
 
 Ask for the go-ahead, and stop. A go-ahead covers what this message shows. When the user
 changes something, show the affected part again before you act.
 
-### 7. Commit and push
+### 7. Commit, merge the base branch, and push
 
-After the go-ahead, per repository:
+After the go-ahead:
 
-1. Unstage the plan when it is staged (`git restore --staged <plan>`). Make the commit of
-   step 5: the staged changes, and the closing changes staged by path. Never stage the plan.
-2. Push the task branch with a normal push, setting the upstream when the branch is new on
-   the remote.
+1. In each repository, unstage the plan when it is staged (`git restore --staged <plan>`).
+   Make the commit of step 5: the staged changes, and the closing changes staged by path.
+   Never stage the plan.
+2. Bring in the base branch, so that the pull requests are checked against the current base
+   branch and the work fits what came in. Open
+   [../update-from-main/SKILL.md](../update-from-main/SKILL.md) with the file-reading tool and
+   follow its procedure. Give it as arguments the design doc in its final place, or the
+   documents that took its content, and the plan. The documents are final now, so two of its
+   rules change: an adapted document keeps the form step 4 gave it, and the plan stays
+   unchanged, with the merge report and the merge commit recording what was adapted. Its
+   stops are stops of this run; once the user confirms its report, commit the merges as its
+   step 6 says. When it refuses because changes left out at step 6 are still in a working
+   tree, push without the merge and say so in the closing message.
+3. In each repository, push the task branch with a normal push, setting the upstream when the
+   branch is new on the remote.
 
 Never amend, never force-push, never rewrite history. When a push is rejected or the branch
 has diverged, stop and report it. A repository without a remote is committed and not pushed;
@@ -227,7 +246,8 @@ so.
 
 ### 10. The closing message
 
-- The commits per repository, and what was pushed.
+- The commits per repository, what the merge of the base branch brought in and changed, or
+  why there was none, and what was pushed.
 - The pull requests with their links, titles and whether they were created or updated.
 - The changelog entry as it was written, or why it was not.
 - The plan: its path, left uncommitted and out of the pull requests, for the user to copy,
