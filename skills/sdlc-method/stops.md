@@ -53,9 +53,10 @@ write:
 
 - the situation: what the work found or what forces the choice, in plain terms or terms the
   question explains;
-- the options, each with what it means in practice: what changes, what it costs, what it
-  rules out;
-- your recommendation, its reason, and what the user gives up by taking it.
+- the options as a list, one item per option: what it means in practice, then *Gives:* what it
+  achieves and *Gives up:* what it costs or rules out. Every option has both, so that the user
+  can set the options side by side;
+- your recommendation and its reason, stated in terms of those gives and gives up.
 
 Keep it to what is needed to decide: a few sentences, or a few bullets, per question, longer
 only when the consequences are. Link the document's section for the detail instead of copying

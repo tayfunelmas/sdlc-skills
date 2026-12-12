@@ -211,7 +211,9 @@ row in section 8. "None." when there are none. -->
 ### Q1. <The question>
 
 - **Why it matters:** <what the answer changes>
-- **Options:** <a>, <b>
+- **Options:**
+  - **(a) <option>.** <what it means>. *Gives:* <...>. *Gives up:* <...>.
+  - **(b) <option>.** <what it means>. *Gives:* <...>. *Gives up:* <...>.
 - **Recommendation:** <option, with the reason>
 
 ## 10. Glossary

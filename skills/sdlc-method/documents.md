@@ -102,7 +102,8 @@ the writer: detail can only be judged by someone who holds the level above it.
 ## 6. Decisions and open questions
 
 - An **open question** has a number that is never reused, the reason it matters, the options,
-  and a recommendation with its reason. Ask what neither the code nor the documents can
+  each with what it gives and what it gives up ([stops.md](stops.md), section 3), and a
+  recommendation with its reason. Ask what neither the code nor the documents can
   answer and what would change the design. Do not ask what the code can tell you. When one
   option closes a gap the work found, inside the task and within what the current phase can
   absorb, recommend it over deferring; recommend deferring only when the gap needs a design
