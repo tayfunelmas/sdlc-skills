@@ -48,8 +48,9 @@ the shell may not be allowed to reach them. Read these first:
 
 - [../sdlc-method/existing-work.md](../sdlc-method/existing-work.md): document only, and what
   the code can and cannot tell you;
-- [../sdlc-method/documents.md](../sdlc-method/documents.md): the layers and the writing
-  standard, for the corrections.
+- [../sdlc-method/documents.md](../sdlc-method/documents.md): the layers, for the
+  corrections;
+- [../sdlc-method/writing.md](../sdlc-method/writing.md): how the corrections are written.
 
 ### 1. Find out which run this is
 

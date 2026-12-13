@@ -49,6 +49,8 @@ the shell may not be allowed to reach them. Read these first:
   check what you write;
 - [../sdlc-method/templates/test-documentation.md](../sdlc-method/templates/test-documentation.md):
   the skeleton of section 6 and Appendix A;
+- [../sdlc-method/writing.md](../sdlc-method/writing.md): how the text is written, for a
+  reader who comes from other work;
 - [../sdlc-method/workspace.md](../sdlc-method/workspace.md), section 4: the repository's own
   rules, which say how its tests are organized and run.
 

@@ -7,7 +7,8 @@ level, you stop, and you wait.
 ## 1. The loop of a level
 
 1. **Research** the code and the existing documents for this level.
-2. **Write** this level's sections, and nothing of the next level.
+2. **Write** this level's sections, and nothing of the next level. Read them back as the
+   reader before you go on ([writing.md](writing.md), section 7).
 3. **List** the open questions and decisions, each with a recommendation.
 4. **Stop** with a closing message.
 
@@ -73,8 +74,8 @@ an approval of the level.
 **A question from the user, or a sign that something was not understood.** Answer in the chat.
 Explain from one level up, use a concrete scenario, and use the terms of the document. Then
 ask yourself whether the document caused the question. If a passage was unclear or a term was
-not explained, correct that passage, without making it more detailed, and say what you
-changed.
+not explained, correct that passage, without adding detail that belongs to a deeper level,
+and say what you changed.
 
 **An approval.** Only a clear statement about the level counts: "level 2 approved",
 "approved", "go on to level 3". A reply that only answers questions, or a vague one, does not

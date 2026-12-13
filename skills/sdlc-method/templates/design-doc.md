@@ -85,8 +85,10 @@ A current design has no level table once it is complete. Its status table reads:
 
 ## 1. Summary
 
-<!-- At most ten lines. Level 1 writes the problem in two or three sentences. Level 2 adds the
-approach in two or three sentences. Later levels add nothing here. -->
+<!-- Two short paragraphs in plain words, for a reader who comes from other work: no ID, code
+name or number that the summary does not explain. Level 1 writes the problem: what goes wrong
+or is missing, for whom, and why it matters. Level 2 adds the approach: what changes, and how
+that solves the problem. Later levels add nothing here. -->
 
 ## 2. Problem
 
@@ -122,7 +124,8 @@ section 5. -->
 
 ## 3. Solution overview
 
-<!-- Level 2. Short. Each component links down to its section in 4. -->
+<!-- Level 2. Short in scope, not in wording: the approach and its parts, explained in full,
+without their detail. Each component links down to its section in 4. -->
 
 ### 3.1 Approach
 

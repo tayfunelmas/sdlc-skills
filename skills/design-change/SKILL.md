@@ -55,7 +55,9 @@ that all design skills share:
 - [../sdlc-method/workspace.md](../sdlc-method/workspace.md): the layout, the task, the
   repository's own rules, where documents live, playbooks;
 - [../sdlc-method/documents.md](../sdlc-method/documents.md): the kinds of document, the
-  layers, what belongs at each level, the writing standard;
+  layers, what belongs at each level;
+- [../sdlc-method/writing.md](../sdlc-method/writing.md): how the text is written, for a
+  reader who comes from other work;
 - [../sdlc-method/stops.md](../sdlc-method/stops.md): the loop of a level, the closing message,
   replies and approval;
 - [../sdlc-method/qualities.md](../sdlc-method/qualities.md): what a design is checked for

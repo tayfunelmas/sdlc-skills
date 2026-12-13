@@ -61,8 +61,10 @@ the shell may not be allowed to reach them. Read these first:
 
 - [../sdlc-method/workspace.md](../sdlc-method/workspace.md): the layout, the task, the
   tracker, the repository's own rules, where documents live, playbooks;
-- [../sdlc-method/documents.md](../sdlc-method/documents.md): the layers, the writing
-  standard, decisions, open questions and boundaries;
+- [../sdlc-method/documents.md](../sdlc-method/documents.md): the layers, decisions, open
+  questions and boundaries;
+- [../sdlc-method/writing.md](../sdlc-method/writing.md): how the text is written, for a
+  reader who comes from other work;
 - [../sdlc-method/stops.md](../sdlc-method/stops.md): the loop of a level, the closing message,
   replies and approval;
 - [../sdlc-method/templates/product-design.md](../sdlc-method/templates/product-design.md):

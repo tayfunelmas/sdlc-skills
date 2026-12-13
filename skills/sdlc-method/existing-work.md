@@ -1,9 +1,9 @@
 # Existing code and documents
 
 Rules for the skills that bring existing work to the standard of new work:
-`document-component`, `restructure-design-doc`, `refresh-design-doc` and `document-tests`.
-Their purpose is the user's understanding of a system that was built before this method, or
-without it.
+`document-component`, `restructure-design-doc`, `refresh-design-doc`,
+`clarify-design-doc` and `document-tests`. Their purpose is the user's understanding of a
+system that was built before this method, or without it.
 
 ## 1. Document, do not change
 

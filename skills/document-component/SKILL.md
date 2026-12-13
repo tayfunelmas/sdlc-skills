@@ -49,8 +49,9 @@ the shell may not be allowed to reach them. Read these first:
 
 - [../sdlc-method/existing-work.md](../sdlc-method/existing-work.md): document only, what is
   inferred, and how the levels apply to a current design;
-- [../sdlc-method/documents.md](../sdlc-method/documents.md): the layers and the writing
-  standard;
+- [../sdlc-method/documents.md](../sdlc-method/documents.md): the layers;
+- [../sdlc-method/writing.md](../sdlc-method/writing.md): how the text is written, for a
+  reader who comes from other work;
 - [../sdlc-method/stops.md](../sdlc-method/stops.md): the loop of a level, the closing message,
   replies and approval;
 - [../sdlc-method/workspace.md](../sdlc-method/workspace.md): the layout, the repository's own

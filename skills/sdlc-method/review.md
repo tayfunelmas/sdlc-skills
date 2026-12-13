@@ -5,14 +5,17 @@ and they drift into hardening against scenarios that will not happen. Two rules 
 a place to stop: a finding needs a realistic scenario and a severity, and the design's
 recorded boundaries are not reopened.
 
-## 1. Two kinds of issue
+## 1. Kinds of issue
 
 - **Correctness:** bugs, defects, security issues, blockers for implementation or release, and
   inconsistencies with the design or across the code.
 - **Completeness:** gaps between the implementation and the design, and missing parts of the
   design.
+- **Readability:** a passage of a document that its reader cannot follow
+  ([writing.md](writing.md)). Its scenario is the reader: someone who comes from other work
+  reads this passage and cannot tell what it means, or misreads it.
 
-An idea for an improvement is neither. It is not a finding.
+An idea for an improvement is none of these. It is not a finding.
 
 A gap in a quality of [qualities.md](qualities.md) is a finding when it has a scenario, and
 an idea when it has none. "The rule is in A and in B, and a change to one gives two different
@@ -64,7 +67,7 @@ Section 5 of the design doc records non-goals, assumptions, accepted risks and d
 One line of identification, then three short parts:
 
 ```
-F<n> · <severity> · <correctness | completeness> · <file:line or document section>
+F<n> · <severity> · <correctness | completeness | readability> · <file:line or document section>
 What is wrong: ...
 Scenario: <input and state> leads to <wrong outcome>
 Fix: <what to change, and whether in the code or in the document>

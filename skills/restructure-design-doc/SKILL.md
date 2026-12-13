@@ -42,7 +42,8 @@ the code is the job of `refresh-design-doc`.
 
 ## Next
 
-`/refresh-design-doc`, to check the restructured document against the code.
+`/refresh-design-doc`, to check the restructured document against the code. Then
+`/clarify-design-doc`, when the moved text is still hard to follow.
 
 ## Procedure
 
@@ -52,7 +53,9 @@ the shell may not be allowed to reach them. Read these first:
 - [../sdlc-method/existing-work.md](../sdlc-method/existing-work.md): document only, and how
   the levels apply to a current design;
 - [../sdlc-method/documents.md](../sdlc-method/documents.md): kinds of document, what belongs
-  at each level, the layers and the writing standard;
+  at each level, the layers;
+- [../sdlc-method/writing.md](../sdlc-method/writing.md): the writing standard, as far as
+  moving the content needs it;
 - [../sdlc-method/stops.md](../sdlc-method/stops.md): the closing message, replies and
   approval;
 - [../sdlc-method/templates/design-doc.md](../sdlc-method/templates/design-doc.md): the

@@ -79,8 +79,8 @@ Design doc row: a link to the technical design doc, once start-work has created 
 
 ## 1. Summary
 
-<!-- At most ten lines. Level 1: who needs what, and why, in two or three sentences. Level 2
-adds the product approach in two or three sentences. -->
+<!-- Two short paragraphs in plain words, for a reader who comes from other work. Level 1:
+who needs what, and why. Level 2 adds the product approach. -->
 
 ## 2. Users and requirements
 

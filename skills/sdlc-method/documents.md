@@ -63,41 +63,16 @@ the writer: detail can only be judged by someone who holds the level above it.
 - **Every section can be the last one read.** After any section the reader holds a picture
   that is less detailed, not wrong.
 - **No detail without a path to it.** Each section of level 3 is linked from the overview in
-  section 3. A detail section opens with two or three sentences that say what it covers.
-- **Keep the top short.** The summary has at most ten lines. The solution overview fits on
-  about two screens.
+  section 3. A detail section opens by saying what it covers and why it matters.
+- **Keep the top short by its scope.** The summary covers only the problem and the approach,
+  in two short paragraphs. The solution overview fits on about two screens. When the top
+  does not fit, move detail down a level; do not compress the sentences.
 
 ## 5. Writing for a human reader
 
-- Write every document in English: the design doc, the plan, the test documentation, the
-  review notes, and any file a skill keeps for its own use. This holds whatever language the
-  user, the tracker issue, the code comments or the source documents use. Quote text in
-  another language only where its exact words matter, and add a translation. A passage in
-  another language in the source material never changes the language of the document.
-- Explain the nontrivial parts in full sentences. Lists and tables are for things that are
-  lists and tables.
-- Explain every concept, term, abbreviation, technology and algorithm that goes beyond
-  standard computer science vocabulary, where it first appears or in the glossary.
-- Assume the reader knows neither the application's domain nor the system's history. Link to a
-  specific section of another document instead of repeating it.
-- Use one word for one thing, across every document of the task. Once a term is in the
-  glossary, do not vary it, and do not use it for a second thing in another document.
-- Prefer a concrete scenario to an abstract statement: this input, in this state, leads to
-  this outcome. A claim such as "fast", "scalable" or "secure" names the mechanism behind it
-  and a limit or a way to check it, or it is left out.
-- Examples are made up. A document holds no credentials, tokens, personal or customer data,
-  and no payloads copied from production: it is committed and read widely.
-- Show a flow with more than a few steps as a numbered list or a diagram. Draw a diagram as
-  text in the document, in Mermaid unless the repository uses another format, so that it is
-  reviewed in the same diff as the prose. Give it one sentence on what it shows, use the
-  names the text uses, and draw flows that differ, such as a failure path, as separate
-  diagrams rather than one dense one.
-- Write the latest state only. The document has no edit history, no "as discussed" and no
-  reference to a conversation. What was decided, and why, goes into section 8.
-- Separate what you verified from what you infer. A statement about existing code carries a
-  link to that code, or it is labelled as an assumption. Name code in another repository by
-  the repository's name and the path in it, or link to it on its host: a relative path across
-  repositories breaks once the document is published.
+Every document is written by the standard in [writing.md](writing.md): for a reader who comes
+from other work, with the reasoning written out in full sentences, and read back as that
+reader before you stop.
 
 ## 6. Decisions and open questions
 
@@ -139,8 +114,9 @@ Take it from the repository's instruction files when they state it; otherwise as
 A one-line fix and a new subsystem go through the same levels and use the same sections. Only
 the length differs. Do not skip a level because the task is small.
 
-The size of a level follows the decisions the user has to make, not the skeleton. Every line
-costs the reader attention, so write what is needed to understand and decide, and stop.
+The size of a level follows the decisions the user has to make, not the skeleton. Write what
+the reader needs to understand and decide, and stop. A small task has fewer topics, not denser
+sentences: each topic that is written is explained in full.
 
 - For a fix that changes a few lines of code, a level is a few lines to a short paragraph per
   section, and the whole design doc stays near a hundred lines.

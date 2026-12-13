@@ -85,8 +85,10 @@ the shell may not be allowed to reach them. Read these first:
   tracker, the repository's own rules, where documents live;
 - [../sdlc-method/git.md](../sdlc-method/git.md): the git rules. This skill is the exception
   they name, within the limits below;
-- [../sdlc-method/documents.md](../sdlc-method/documents.md): the kinds of document, the
-  layers and the writing standard.
+- [../sdlc-method/documents.md](../sdlc-method/documents.md): the kinds of document and
+  the layers;
+- [../sdlc-method/writing.md](../sdlc-method/writing.md): how the text is written, for a
+  reader who comes from other work.
 
 Read [references/pull-requests.md](references/pull-requests.md) when you reach step 8, and
 [references/changelog.md](references/changelog.md) when you reach step 9.

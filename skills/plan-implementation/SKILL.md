@@ -54,8 +54,10 @@ the shell may not be allowed to reach them. Read these five files first:
 
 - [../sdlc-method/workspace.md](../sdlc-method/workspace.md): the layout, the task, the
   repository's own rules, where documents live, playbooks;
-- [../sdlc-method/documents.md](../sdlc-method/documents.md): the layers and the writing
-  standard, which apply to the plan as they do to the design doc;
+- [../sdlc-method/documents.md](../sdlc-method/documents.md): the layers, which apply to
+  the plan as they do to the design doc;
+- [../sdlc-method/writing.md](../sdlc-method/writing.md): how the text is written, in the
+  plan as in the design doc;
 - [../sdlc-method/stops.md](../sdlc-method/stops.md): the closing message, replies and
   approval;
 - [../sdlc-method/qualities.md](../sdlc-method/qualities.md): the qualities, which at this

@@ -57,7 +57,8 @@ done
 grep -rnE '/Users/|/home/' README.md skills/ scripts/ | grep -v '/Users/you/'
 # Scripts
 bash -n scripts/link-skills.sh skills/close-work/scripts/collect_changes.sh
-python3 -m py_compile skills/retro/scripts/session_skeleton.py && find skills -name __pycache__ -exec rm -rf {} +
+python3 -m py_compile skills/retro/scripts/session_skeleton.py \
+  skills/clarify-design-doc/scripts/compare_details.py && find skills -name __pycache__ -exec rm -rf {} +
 ```
 
 Check that every relative link in a file you changed points to a file that exists.

@@ -68,7 +68,7 @@ the shell may not be allowed to reach them. Read these first:
   check of the earlier phases.
 
 What you add to the plan or the design doc follows the writing standard of
-[../sdlc-method/documents.md](../sdlc-method/documents.md), section 5.
+[../sdlc-method/writing.md](../sdlc-method/writing.md).
 
 ### 1. Find out which run this is
 

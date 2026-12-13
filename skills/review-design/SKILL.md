@@ -55,7 +55,9 @@ the shell may not be allowed to reach them. Read these first:
 - [../sdlc-method/review.md](../sdlc-method/review.md): what counts as a finding, the bar, the
   boundaries, fixing, rounds, and the closing message;
 - [../sdlc-method/documents.md](../sdlc-method/documents.md): the standard the documents are
-  measured against: kinds, levels, layers, writing;
+  measured against: kinds, levels, layers;
+- [../sdlc-method/writing.md](../sdlc-method/writing.md): the writing standard they are
+  measured against;
 - [../sdlc-method/qualities.md](../sdlc-method/qualities.md): the qualities a design is
   checked for;
 - [../sdlc-method/workspace.md](../sdlc-method/workspace.md): the layout, the task, where
@@ -125,6 +127,8 @@ defect.
   level 3.
 - A term beyond standard vocabulary is not explained, or the text assumes knowledge of the
   domain or of the system's history.
+- A passage that a reader who comes from other work cannot follow: steps of the reasoning
+  left out, note-form sentences, an ID or code name used before its meaning (writing.md).
 - Proposed and current design are mixed.
 - Someone who does not know the existing system could not follow the plan.
 
@@ -149,6 +153,12 @@ readability findings.
 Check each lead yourself. Give each finding a severity and write it in the finding format
 (review.md, sections 2 to 4). Drop what falls under a boundary, and what is only an idea for
 an improvement.
+
+A passage that is hard to follow but not wrong is a readability finding of severity low, not
+an idea for an improvement. List each one below the bar and mark it simple: its fix rewrites
+the passage by writing.md and keeps the content, so the user can have it fixed with the other
+simple ones. A passage that leaves the reader with a wrong picture is rated like any other
+finding that misleads.
 
 ### 6. Fix at or above the bar
 

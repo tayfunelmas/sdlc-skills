@@ -27,6 +27,7 @@ skill carries the method.
 |---|---|
 | Detail arrives before understanding. The agent writes low-level design while you are still absorbing the approach. | One level of detail at a time, with a stop. |
 | Documents cannot be read in layers. Each round rewrites every section with more detail. | Detail goes into new sections. Earlier sections stay short and link down. |
+| Documents read like notes: every sentence is correct, but too compressed to follow without the writer's context. | Every document is written for a reader who comes from other work, with the reasoning written out in full sentences, and read back as that reader before each stop. |
 | Code arrives as one piece. | Contracts first, then one component per phase, then integration. |
 | The solution works but is hard to live with: logic written twice, a component with two jobs. | Every design is checked for a fixed set of qualities, and refactoring gets phases of its own. |
 | Reviews do not converge. Every review finds something more. | A finding needs a realistic scenario and a severity, and the design's recorded boundaries are not reopened. |
@@ -81,8 +82,9 @@ what users see and do, in levels of its own, and a prototype in the product's fr
 design doc then takes the approved product design as given.
 
 Both open with a status block and short sections that point to the deeper ones, so a reader
-can stop at the depth they need. Both are written for a reader who knows neither the
-application's domain nor the system's history.
+can stop at the depth they need. Both are written for a reader who comes from other work and
+knows neither the application's domain nor the system's history: in full sentences, with the
+reasoning written out, and with every name explained before it is used.
 
 ## The lifecycle at a glance
 
@@ -365,6 +367,22 @@ implemented design are mixed. After your decisions it writes the layered documen
 per stop, in a draft beside the original, and replaces the original after the last approval.
 It moves content; it does not check it against the code.
 
+### Make a design doc easier to follow
+
+```
+/clarify-design-doc docs/design/ingestion.md
+/clarify-design-doc docs/design/ingestion.md 2 4.3 "the cases in 2.2 are hard to follow"
+```
+
+The skill rewrites the language of a document that is correct but hard to follow: compressed
+sentences, steps of the reasoning left out, IDs and names used without their meaning. It
+keeps the sections, the content and the level of detail. It first rewrites the summary and one
+section and stops, so that you can judge the style; after "sample approved" it rewrites the
+rest. A bundled script compares the headings, links, code names, IDs and numbers of the two
+versions, so that a detail that disappeared is found. The document must have no uncommitted
+changes when the skill starts, so that the diff shows only the rewrite. It changes no facts:
+statements that look wrong are reported, for `/refresh-design-doc`.
+
 ### Bring a design doc back in line with the code
 
 ```
@@ -498,6 +516,7 @@ may come in any order.
 | `/document-component <path or name>` | Writes a current-state design doc from the code, level by level. |
 | `/restructure-design-doc <doc> [more docs]` | Rewrites design docs into the layered structure without losing content. |
 | `/refresh-design-doc <doc>` | Reports where a design doc and the code disagree, and corrects the doc after you confirm. |
+| `/clarify-design-doc <doc> [sections] [notes]` | Rewrites the language of a design doc so that it can be followed, without changing its content or its detail. |
 | `/document-tests <tests or module> [design doc]` | Writes the test documentation into the design doc. |
 
 **UI text**
@@ -653,7 +672,8 @@ A skill works out by itself which of two layouts it is in.
 skills/
   design-product/  start-work/  design-change/  plan-implementation/  review-design/
   implement-phase/  implement-plan/  review-implementation/  close-work/
-  document-component/  restructure-design-doc/  refresh-design-doc/  document-tests/
+  document-component/  restructure-design-doc/  refresh-design-doc/  clarify-design-doc/
+  document-tests/
   review-ui-text/  write-ui-text/
   retro/  update-from-main/
   sdlc-method/       rules shared by the skills, and the document skeletons
@@ -668,7 +688,8 @@ it reads and writes, where it stops, and what comes next. The second part is the
 | Shared file | Holds |
 |---|---|
 | `sdlc-method/workspace.md` | Finding the layout, the task, the tracker issue and the documents |
-| `sdlc-method/documents.md` | Kinds of document, levels, layers, writing standard, size |
+| `sdlc-method/documents.md` | Kinds of document, levels, layers, size |
+| `sdlc-method/writing.md` | How the documents are written: for a reader who comes from other work, with the reasoning written out |
 | `sdlc-method/stops.md` | The loop of a level, the closing message, approval |
 | `sdlc-method/git.md` | What an agent may do in git |
 | `sdlc-method/implementing.md` | Rules for changing code |
