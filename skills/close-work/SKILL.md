@@ -1,6 +1,6 @@
 ---
 name: close-work
-description: "Close a task: bring its documents to their final state (design doc reworded or incorporated, test and operations notes moved, plan left uncommitted), then after your go-ahead commit, merge the base branch in as update-from-main does, push, create or update the pull requests and write the changelog entry. Run it again after later changes to update the pull requests and the changelog."
+description: "Close a task: bring its documents to their final state (design doc reworded or incorporated, test and operations notes moved, plan left uncommitted), then after your go-ahead commit, merge the base branch in as update-from-main does, push, create or update the pull requests and write the changelog entry, also into the parent story, task and epic. Run it again after later changes to update the pull requests and the changelog."
 argument-hint: "[plan | design doc | task key] [instructions, e.g. \"changelog only\"]"
 disable-model-invocation: true
 ---
@@ -50,7 +50,8 @@ Git and tracker, only after the user's go-ahead:
 - A push of each task branch. It never force-pushes or rewrites history.
 - A pull request per repository: created, or updated when one exists and its title or
   description no longer matches. Pull requests of the same task link to each other.
-- The changelog entry of the task in the tracker.
+- The changelog entry of the task in the tracker, merged into the changelog of its parent
+  issues and epic.
 
 Not written: the plan. It stays on disk, uncommitted and out of the pull requests, for the
 user to copy, move or delete.
@@ -205,7 +206,8 @@ Draft the changelog entry (references/changelog.md), unless the run leaves the c
 Show, per repository: what each commit will contain, as a short list of files or areas; the
 commit messages; the changes that will be left out; the pull request title, and whether the
 pull request is created or updated; and how many commits of the base branch will be merged
-in after the commit. Then show the changelog entry, the references changed to
+in after the commit. Then show the changelog entry and the parent issues it will be added
+to, the references changed to
 the renamed or removed documents, the content map if a doc was incorporated, any text proposed for
 instruction files, and the plan: its path, and that it stays uncommitted and out of the pull requests.
 
@@ -243,15 +245,16 @@ or the description of an existing one only when it no longer matches the changes
 
 ### 9. Write the changelog entry
 
-Follow references/changelog.md. Skip this step when the task has no tracker issue, and say
-so.
+Follow references/changelog.md: the entry of the task, then its merge into the parent issues
+and the epic. Skip this step when the task has no tracker issue, and say so.
 
 ### 10. The closing message
 
 - The commits per repository, what the merge of the base branch brought in and changed, or
   why there was none, and what was pushed.
 - The pull requests with their links, titles and whether they were created or updated.
-- The changelog entry as it was written, or why it was not.
+- The changelog entry as it was written, the parent issues it was added to, or why it was
+  not.
 - The plan: its path, left uncommitted and out of the pull requests, for the user to copy,
   move or delete.
 - What was left out or skipped: other uncommitted changes, repositories without a remote, a

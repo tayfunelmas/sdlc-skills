@@ -277,7 +277,8 @@ Then it stops and shows, per repository, what will be committed, the commit mess
 pull request titles. After your go-ahead it commits, then merges the base branch in the way
 `/update-from-main` does: it resolves conflicts, adapts the work where the incoming changes
 require it, and waits for your confirmation of the merge. Then it pushes, creates or updates
-the pull requests, and writes the changelog entry of the task in the tracker. The plan is never
+the pull requests, and writes the changelog entry of the task in the tracker, merging it into
+the changelog of the parent issues and the epic. The plan is never
 committed and never part of a pull request: it stays on disk as the one uncommitted file, and
 you copy, move or delete it.
 

@@ -15,7 +15,8 @@ repository's instruction files may name another field, or another place for rele
 - When the tracker cannot be reached, report that and stop this step. Never write an entry
   for an issue you have not read.
 
-Change nothing else on the issue: no status, no comments, no links, no assignee.
+Change nothing else on the issue: no status, no comments, no links, no assignee. The same
+holds for the parent issues below.
 
 ## Collect the changes
 
@@ -92,3 +93,26 @@ Text nodes must not be empty, and each line is its own paragraph.
 
 Read the field back afterwards to confirm the write. When the write returned an error or an
 unclear result, read the field before you try again, so that you never write twice blindly.
+
+## Parent issues
+
+The changelog of a parent issue tells the story of all its children, so after the entry of
+the task is written, add it to each issue above the task: the parent of a subtask (a story or
+a task), and the epic of that parent, or of the task itself when it is not a subtask. Take
+them from the issue's parent field or epic link, one level at a time, and stop where there is
+no further parent. Use the same field as for the task.
+
+Several children write to the same field, so never replace what is there:
+
+- **The field is empty:** write the entry of the task.
+- **The field has content:** read it again just before you write, because another child may
+  have changed it. Keep all of it, including text from other children and text a person added
+  by hand. Add what the task contributes. When an earlier run of this task already put its
+  entry there, recognise it by its content and update it in place, so that nothing appears
+  twice. Put the addition under the area prefix it belongs to when the text already has one,
+  and join overlapping statements instead of repeating them.
+- **When the merge would remove or contradict something,** show both versions and ask.
+
+Do not collect the changes of sibling tasks; their own runs add theirs. A parent that cannot
+be read or written is skipped, and the closing message says so. Confirm each write by reading
+the field back, as above.
