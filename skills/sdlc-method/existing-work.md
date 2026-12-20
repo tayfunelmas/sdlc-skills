@@ -61,8 +61,8 @@ where the skeleton speaks of a problem to solve:
 - Section 11, the code map, is the one place that names classes, files and paths. The
   sections above it describe behaviour and link to the code where a statement needs proof.
 - While the document is being written, its status holds the level table with levels 1 to 3.
-  When level 3 is approved, the level table is replaced by the row "Checked against the code"
-  with the date.
+  When level 3 is approved, the level table is removed. The status gets no "Checked against
+  the code" row and no review date: a date suggests that nothing is left to find.
 - A current design is named after its component, without a task key.
 
 ## 5. One level at a time

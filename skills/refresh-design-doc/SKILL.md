@@ -27,8 +27,8 @@ the document says, not how it is structured; use `restructure-design-doc` for th
 - A drift report in the closing message. Each checked statement is one of: matches the code;
   differs from the code; describes something the code does not have; missing, because the
   code has behaviour the document does not mention; could not be checked.
-- After the user confirms: the corrected document, with the date it was checked in its
-  status.
+- After the user confirms: the corrected document. It carries no review date and no review
+  history: a date suggests that nothing is left to find.
 - After the user confirms: corrected code comments. A comment that states what the code does
   not do is changed to what the code does. This is the only change to a source file: the
   diff holds comment lines only.
@@ -135,7 +135,8 @@ After the user confirms, with their answers applied:
   comment standard from its instruction files. Change no code, and no comment that a tool
   reads: a lint or type directive, a build tag, a pragma, an example that is run as a test.
   Check the diff of each source file: only comment lines may differ. Stage nothing.
-- When the document has a status table, set "Checked against the code" to today's date.
+- Add no "Checked against the code" row or review date, and remove one the document already
+  has. Review history stays only where it records findings that are still open.
 
 In the closing message, list the sections and the comments that changed, the possible bugs
 that are still open, and what could not be checked.
