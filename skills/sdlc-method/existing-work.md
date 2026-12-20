@@ -7,7 +7,8 @@ system that was built before this method, or without it.
 
 ## 1. Document, do not change
 
-- Write documents only. Change no code, no test and no configuration.
+- Write documents only. Change no code, no test and no configuration, and no code comment
+  unless the skill says so.
 - When you find a bug, a test that cannot fail, or a place where the code and a document
   disagree, report it in the closing message under "Noticed, not changed": the place as a
   link, what is wrong, and the scenario in which it matters. Do not fix it, also not when the

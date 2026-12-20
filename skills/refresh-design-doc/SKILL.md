@@ -1,6 +1,6 @@
 ---
 name: refresh-design-doc
-description: "Check a current-state design doc against the code claim by claim, report where they disagree, and update the doc after you confirm. Documents only: it never changes code."
+description: "Check a current-state design doc against the code claim by claim, report where they disagree, and update the doc after you confirm. Also corrects code comments that state what the code does not do; changes no code."
 argument-hint: "<design doc> [code scope] [notes | answers | \"update the doc\"]"
 disable-model-invocation: true
 ---
@@ -20,7 +20,7 @@ the document says, not how it is structured; use `restructure-design-doc` for th
 ## Reads
 
 - The design doc.
-- The code and tests it describes.
+- The code and tests it describes, and the comments in them. A comment is a document too.
 
 ## Writes
 
@@ -29,7 +29,11 @@ the document says, not how it is structured; use `restructure-design-doc` for th
   code has behaviour the document does not mention; could not be checked.
 - After the user confirms: the corrected document, with the date it was checked in its
   status.
-- No code changes. Where the code looks wrong and the document right, it reports a bug.
+- After the user confirms: corrected code comments. A comment that states what the code does
+  not do is changed to what the code does. This is the only change to a source file: the
+  diff holds comment lines only.
+- No other code changes. Where the code looks wrong and the document or a comment right, it
+  reports a bug.
 - Nothing is staged or committed.
 
 ## Stops
@@ -47,7 +51,7 @@ Paths are relative to this skill's directory. Open these files with the file-rea
 the shell may not be allowed to reach them. Read these first:
 
 - [../sdlc-method/existing-work.md](../sdlc-method/existing-work.md): document only, and what
-  the code can and cannot tell you;
+  the code can and cannot tell you (this skill also corrects comments, as step 6 says);
 - [../sdlc-method/documents.md](../sdlc-method/documents.md): the layers, for the
   corrections;
 - [../sdlc-method/writing.md](../sdlc-method/writing.md): how the corrections are written.
@@ -84,6 +88,9 @@ listed test. Check it against the code and sort it:
 Statements about reasons, non-goals and accepted risks cannot be checked against code. They
 count as "could not check" and stay as they are.
 
+While you read the code, also note each comment that states behaviour the code does not have.
+Do not hunt for comments beyond the code you read for the document.
+
 ### 4. Check what the document leaves out
 
 Go through the entry points of the code scope: public functions and classes, endpoints,
@@ -97,17 +104,18 @@ Give the numbers first: how many statements were checked, and how many fell into
 Then list every item that is not a match, each with a number, the document section, the code
 as a link, and what differs.
 
-For each "differs" and each "not in the code", say which side you take to be right:
+For each "differs", each "not in the code" and each wrong comment, say which side you take
+to be right:
 
 - Usually the code is right, because a current design describes what is. The document will
   change.
 - Sometimes the document states the intent and the code looks like a mistake against it.
   Report this as a possible bug, with the scenario in which it matters. Do not correct the
-  document to match a bug, and do not fix the code.
+  document or the comment to match a bug, and do not fix the code.
 - When you cannot tell, ask.
 
-Say what you will change in the document when the user confirms, and stop. Change nothing
-yet.
+Say what you will change in the document and in the comments when the user confirms, and
+stop. Change nothing yet.
 
 When about a third or more of the statements differ, say that the document is too far from
 the code to patch, and recommend writing it anew with `/document-component`.
@@ -123,7 +131,11 @@ After the user confirms, with their answers applied:
 - Remove what the code does not have, unless the user says it is planned. Planned work goes
   into the boundaries as deferred, or into a proposed design doc.
 - Leave items the user called a bug as they are.
+- Correct each wrong comment where it stands, to what the code does, in the repository's
+  comment standard from its instruction files. Change no code, and no comment that a tool
+  reads: a lint or type directive, a build tag, a pragma, an example that is run as a test.
+  Check the diff of each source file: only comment lines may differ. Stage nothing.
 - When the document has a status table, set "Checked against the code" to today's date.
 
-In the closing message, list the sections that changed, the possible bugs that are still
-open, and what could not be checked.
+In the closing message, list the sections and the comments that changed, the possible bugs
+that are still open, and what could not be checked.

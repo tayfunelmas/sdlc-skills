@@ -337,8 +337,9 @@ document clearly disagree, the skill says so and asks before it writes.
 ## Existing code and documents
 
 These skills bring work that was built before the method to the same standard. They write
-documents only. When they find a bug, or a place where code and a document disagree, they
-report it and do not fix it.
+documents only, except that `/refresh-design-doc` also corrects code comments that are wrong.
+When they find a bug, or a place where code and a document disagree, they report it and do
+not fix it.
 
 Code shows what a system does, not why. Reasons, non-goals and accepted risks that the agent
 concluded by itself are marked "(inferred)" in the document and asked as open questions. Your
@@ -392,7 +393,8 @@ statements that look wrong are reported, for `/refresh-design-doc`.
 
 The skill checks the document statement by statement and reports the drift: what differs,
 what the code does not have, and what the document leaves out. Where the code looks like the
-mistake, it reports a possible bug. After you confirm, it corrects the document.
+mistake, it reports a possible bug. After you confirm, it corrects the document, and the code
+comments that state what the code does not do. It changes nothing else in the code.
 
 ### Document the tests
 
@@ -516,7 +518,7 @@ may come in any order.
 |---|---|
 | `/document-component <path or name>` | Writes a current-state design doc from the code, level by level. |
 | `/restructure-design-doc <doc> [more docs]` | Rewrites design docs into the layered structure without losing content. |
-| `/refresh-design-doc <doc>` | Reports where a design doc and the code disagree, and corrects the doc after you confirm. |
+| `/refresh-design-doc <doc>` | Reports where a design doc and the code disagree, and corrects the doc and wrong code comments after you confirm. |
 | `/clarify-design-doc <doc> [sections] [notes]` | Rewrites the language of a design doc so that it can be followed, without changing its content or its detail. |
 | `/document-tests <tests or module> [design doc]` | Writes the test documentation into the design doc. |
 
