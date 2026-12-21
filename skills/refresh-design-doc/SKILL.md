@@ -33,7 +33,7 @@ the document says, not how it is structured; use `restructure-design-doc` for th
   not do is changed to what the code does. This is the only change to a source file: the
   diff holds comment lines only.
 - No other code changes. Where the code looks wrong and the document or a comment right, it
-  reports a bug.
+  lists a possible bug in a code-issues list.
 - Nothing is staged or committed.
 
 ## Stops
@@ -110,9 +110,16 @@ to be right:
 - Usually the code is right, because a current design describes what is. The document will
   change.
 - Sometimes the document states the intent and the code looks like a mistake against it.
-  Report this as a possible bug, with the scenario in which it matters. Do not correct the
-  document or the comment to match a bug, and do not fix the code.
+  Report this as a possible bug in a code-issues list (file and line, issue, scenario,
+  severity), and do not fix the code. Correct the document and the comment to what the code
+  does, unless the user says the document states the intent: a current design describes what
+  is, and the bugs are revisited together.
 - When you cannot tell, ask.
+
+Put every item that needs the user's answer into one numbered list of open questions, each
+with its options and a recommendation, and make it cover every reported possible bug or say
+that an item is not a question. After the answers, the closing message names what is still
+open, or that nothing is.
 
 Say what you will change in the document and in the comments when the user confirms, and
 stop. Change nothing yet.
@@ -130,7 +137,8 @@ After the user confirms, with their answers applied:
   a main behaviour, a subsection in the detailed design, a row in the code map.
 - Remove what the code does not have, unless the user says it is planned. Planned work goes
   into the boundaries as deferred, or into a proposed design doc.
-- Leave items the user called a bug as they are.
+- Keep items the user called a bug in the code-issues list; the document still describes
+  the code.
 - Correct each wrong comment where it stands, to what the code does, in the repository's
   comment standard from its instruction files. Change no code, and no comment that a tool
   reads: a lint or type directive, a build tag, a pragma, an example that is run as a test.
