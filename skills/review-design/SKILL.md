@@ -129,7 +129,8 @@ defect.
   domain or of the system's history.
 - A passage that a reader who comes from other work cannot follow: steps of the reasoning
   left out, note-form sentences, an ID or code name used before its meaning (writing.md).
-- Proposed and current design are mixed.
+- Proposed and current design are mixed, and the document does not name the parts that are
+  implemented.
 - Someone who does not know the existing system could not follow the plan.
 
 Use the focus of the invocation to decide where to look first, not to leave the rest out.

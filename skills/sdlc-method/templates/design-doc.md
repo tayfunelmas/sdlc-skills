@@ -67,9 +67,11 @@ recorded here with its date.
 Design review: "Not done", or "Done, bar <severity>" with its date.
 Implementation: "Not started", "In progress, see the plan", "Done", "Reviewed".
 
-A current design has no level table once it is complete. Its status table reads:
+A current design has levels 1 to 3 only, and no level table once it is complete. Its status
+table reads:
 | Document | Current design |
-| Checked against the code | <YYYY-MM-DD> |
+It has no "Checked against the code" row and no review date (sdlc-method/existing-work.md,
+section 4).
 -->
 
 ## How to read this document

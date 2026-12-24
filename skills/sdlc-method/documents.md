@@ -16,11 +16,18 @@ holds a correct picture.
 The test documentation is part of the design doc: section 6 and Appendix A, from
 [templates/test-documentation.md](templates/test-documentation.md).
 
-A task may also leave documents that outlive it, such as a guide, a catalogue or a runbook.
-When it leaves more than one on a subject, plan them as a set: one entry document that is read
-first and explains the approach, how the others fit together and who reads which; one naming
-pattern and folder for all of them; and their shared terms defined once, in the entry
-document, and used the same way in each.
+A task may also leave documents that outlive it, such as a guide, a catalogue, a reference or
+a runbook. When it leaves more than one on a subject, plan them as a set: one entry document
+that is read first and explains the approach, how the others fit together and who reads
+which; one naming pattern and folder for all of them; and their shared terms defined in full
+in the entry document and used the same way in each, which still explains a term in a few
+words where it first uses it ([writing.md](writing.md), section 4). Such a document keeps its
+own form, written for its own reader; it is not cast into the design-doc skeleton.
+
+Each fact has one home: the document whose subject it is. Another document that needs the
+fact keeps its own view of it, a sentence in its own terms, and links to the home for the
+detail; it does not repeat the detail. A document written for another reader, such as a
+contract for an outside party, keeps every rule that reader must follow.
 
 Each document also holds the state of the work in its status block: which level is approved,
 which phase comes next. A skill reads the status first and writes it last.
@@ -39,6 +46,8 @@ trust: the reader cannot tell what exists.
 - In a proposed design, section 2 may describe how the system works today, because that is
   part of the problem analysis. Say "today" there. Sections 3 and 4 describe the system after
   the change.
+- An older proposal that was implemented in part may stay a proposed design when it says so
+  and names the parts that are implemented.
 - A current design describes what is. It has no "will", no phases, and no history of how the
   system got there.
 
@@ -51,8 +60,9 @@ trust: the reader cannot tell what exists.
 | 3. Detailed design | 4, the approach of 6 | How it works: algorithms, logic, data and control flows, behaviour of interfaces, failure handling | The classes that will implement it; exact types and constraints |
 | 4. Implementation-ready design | The plan | Classes, methods, fields, tables with types and constraints, tests by name, local testing, deployment, rollout | |
 
-A level is finished and approved before the next one is written. The reason is the reader, not
-the writer: detail can only be judged by someone who holds the level above it.
+A level is finished and approved before the next one is written, unless two levels share a
+stop ([stops.md](stops.md), section 5). The reason is the reader, not the writer: detail can
+only be judged by someone who holds the level above it.
 
 ## 4. Layering
 

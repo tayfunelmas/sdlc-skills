@@ -365,9 +365,13 @@ the component level by level.
 
 The skill takes stock of the content and stops with a new outline, a map of where every piece
 goes, the list of leftover plan material it would remove, and the places where proposed and
-implemented design are mixed. After your decisions it writes the layered document one level
-per stop, in a draft beside the original, and replaces the original after the last approval.
-It moves content; it does not check it against the code.
+implemented design are mixed. After your decisions it writes the layered document in a draft
+beside the original: levels 1 and 2 with one stop, then level 3, and it replaces the original
+after the last approval. Detail that another document holds is cut to a sentence with a link,
+after the skill has looked for each cut sentence there; a fact that the other document lacks
+is added to it after the last approval. A guide, a catalogue, a reference or a runbook keeps
+its own form and is only tidied. The skill moves content; it does not check it against the
+code.
 
 ### Make a design doc easier to follow
 
@@ -383,7 +387,8 @@ section and stops, so that you can judge the style; after "sample approved" it r
 rest. A bundled script compares the headings, links, code names, IDs and numbers of the two
 versions, so that a detail that disappeared is found. The document must have no uncommitted
 changes when the skill starts, so that the diff shows only the rewrite. It changes no facts:
-statements that look wrong are reported, for `/refresh-design-doc`.
+statements that look wrong are reported, for `/refresh-design-doc`, which then checks them
+and the facts the rewrite added from outside the document.
 
 ### Bring a design doc back in line with the code
 
@@ -393,8 +398,11 @@ statements that look wrong are reported, for `/refresh-design-doc`.
 
 The skill checks the document statement by statement and reports the drift: what differs,
 what the code does not have, and what the document leaves out. Where the code looks like the
-mistake, it reports a possible bug. After you confirm, it corrects the document, and the code
-comments that state what the code does not do. It changes nothing else in the code.
+mistake, it lists a possible bug and does not investigate it further. After you confirm, it
+corrects the document, and the code comments that state what the code does not do. It changes
+nothing else in the code, and no file whose bytes matter at run time, such as an applied
+migration. The one exception is a plain SQL comment in an applied migration, when you accept
+the checksum repair that the change needs.
 
 ### Document the tests
 

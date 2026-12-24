@@ -13,6 +13,11 @@ system that was built before this method, or without it.
   disagree, report it in the closing message under "Noticed, not changed": the place as a
   link, what is wrong, and the scenario in which it matters. Do not fix it, also not when the
   fix is one character. The user decides what happens to it.
+- Do not edit a file whose bytes matter at run time, even where the change is only a comment
+  or a link: bundled data checked by a checksum, repeatable migrations, and schema comments
+  (such as `COMMENT ON`) in migrations that have been applied. List such a file for the user
+  instead. Plain SQL comments (`--`) in an applied migration may be corrected only when the
+  user accepts that the migration tool's checksums be repaired afterwards.
 - Stage nothing and commit nothing.
 
 ## 2. What the code can tell you, and what it cannot
@@ -42,8 +47,9 @@ for you, their reports are leads: check the key statements yourself.
 
 ## 4. The levels of a current design
 
-A current design uses the design-doc skeleton and the same three levels. The headings change
-where the skeleton speaks of a problem to solve:
+A current design uses the design-doc skeleton and the same three levels, and has no level 4:
+material of an implementation plan is removed, with the user's approval, or becomes deferred
+work in section 5. The headings change where the skeleton speaks of a problem to solve:
 
 | Level | Section of the skeleton | In a current design |
 |---|---|---|
@@ -71,6 +77,10 @@ A skill that writes or rewrites a design doc works as the design skills do: one 
 stop, the user's approval, then the next level ([stops.md](stops.md)). The user rebuilds their
 picture of the existing system level by level, which is the point of the exercise. Writing
 the whole document in one run would recreate the document nobody can review.
+
+A restructure writes levels 1 and 2 in one run with one stop, and level 3 after it. It moves
+content that exists, and the purpose of a built component and its overview as built are short
+and are judged together; level 3 is where the content is long enough to need its own review.
 
 The size rule of [documents.md](documents.md), section 8, holds here too: the document of a
 small component is short.

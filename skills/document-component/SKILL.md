@@ -158,7 +158,7 @@ Also write:
 
 When level 3 is approved:
 
-- Replace the level table by the row "Checked against the code" with today's date.
+- Remove the level table. The document carries no "Checked against the code" row and no date.
 - Statements still marked "(inferred)" stay marked, and their questions stay in section 9.
   Name them in the closing message; the document is honest about what nobody has confirmed.
 - Name `/document-tests` as the next step.

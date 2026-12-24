@@ -139,7 +139,7 @@ The design doc must have no open questions. When it has, stop and ask.
 **When the doc is reworded as a current design:**
 
 - The first line becomes the "Current design" line, and the status table becomes the one of a
-  current design, with today's date as the date it was checked against the code.
+  current design: no level table, no "Checked against the code" row and no date.
 - Reword the document to describe what is. Remove "will", the phases, and every reference to
   the plan, the task's steps or the history of the work. The document must stand alone.
 - Section 2 becomes "Purpose and requirements": what the component is for and what it must
@@ -169,7 +169,9 @@ The design doc must have no open questions. When it has, stop and ask.
   indexes, instruction files, code comments and scripts. Change each one to the new name; for
   a doc that was incorporated, to the document that now holds the content, or remove the
   reference. Do the same for the plan: no committed file refers to it, because it will not be
-  in the pull request.
+  in the pull request. Do not edit a file whose bytes matter at run time, such as an applied
+  migration ([existing-work.md](../sdlc-method/existing-work.md), section 1); list the
+  reference in the message of step 6 instead.
 - Check what you write about the code against the code.
 - Treat a proposed product design doc of the task the same way, by the same choice, among
   the product documents. Its prototype and handoff sections shrink to where the screens live

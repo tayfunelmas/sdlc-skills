@@ -92,6 +92,11 @@ reader does not have to rebuild the chain of cause and effect.
   computer science vocabulary, where it first appears or in the glossary.
 - Use one word for one thing, across every document of the task. Once a term is in the
   glossary, do not vary it, and do not use it for a second thing in another document.
+- When the documents or the code already use a term with more than one meaning, do not
+  silently pick one. Qualify the term at each use ("the notification lease", not "the
+  lease"), or define it once with each of its meanings. Record every meaning in the glossary,
+  and explain the term where a document first uses it, even when a linked document explains
+  it too.
 - Prefer the plain word to the technical one when both are exact.
 
 ## 5. Lists, tables and diagrams
@@ -113,6 +118,9 @@ reader does not have to rebuild the chain of cause and effect.
 
 - Write the latest state only. The document has no edit history, no "as discussed" and no
   reference to a conversation. What was decided, and why, goes into the decisions section.
+- Say nothing about how the document was produced: no "the old document", "the original
+  text", "after the restructure", and no name of a skill, step or stop. Give the reason
+  itself, or "Not recorded."
 - Separate what you verified from what you infer. A statement about existing code carries a
   link to that code, or it is labelled as an assumption. Name code in another repository by
   the repository's name and the path in it, or link to it on its host: a relative path across

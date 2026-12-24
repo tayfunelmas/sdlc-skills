@@ -20,7 +20,8 @@ skill, every changed line means what the line before it meant.
 ## Arguments
 
 - **Design doc** (required on the first run): its path. A product design doc is rewritten in
-  the same way.
+  the same way. A guide, a catalogue, a reference or a runbook is rewritten for its own
+  reader.
 - **Sections:** rewrite only these, for example `2 3` or `4.2`. By default, the whole
   document.
 - **Notes:** what you find hard to follow in the document, or who else will read it.
@@ -51,8 +52,9 @@ skill, every changed line means what the line before it meant.
 
 ## Next
 
-`/refresh-design-doc`, when the document is a current design whose content may be out of
-date.
+`/refresh-design-doc` with this skill's closing message, for a current design: it checks the
+facts this rewrite added from outside the document against the code, and settles the
+"Noticed, not changed" items.
 
 ## Procedure
 
@@ -124,7 +126,9 @@ Then rewrite the section by [writing.md](../sdlc-method/writing.md):
   section at level 2 stays at level 2, only clearer. A statement you believe is wrong is
   rewritten with its meaning unchanged, and reported under "Noticed, not changed".
 - **Leave alone** the status block, the placeholders of sections that are not written yet,
-  and the comments of the skeleton.
+  and the comments of the skeleton. In a catalogue, leave alone the lists of code pointers:
+  where each entry lives in the code, its classes, methods, lines and tests. Rewrite the prose
+  around them: what each entry is, why it exists, and its rules.
 
 ### 4. Check the section
 

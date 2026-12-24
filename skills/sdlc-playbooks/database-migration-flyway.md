@@ -5,7 +5,7 @@
 | Use when | A change adds or alters tables, columns, indexes or constraints in a project that manages its database schema with Flyway. |
 | Do not use when | The change only reads or writes data through tables that exist. For another migration tool the design preferences still hold; the procedure does not. |
 | Status | Draft |
-| Last changed | 2026-11-30 |
+| Last changed | 2026-12-24 |
 
 Flyway applies versioned SQL files in the order of their version numbers and records each
 applied file with a checksum. The examples assume PostgreSQL.
@@ -20,6 +20,8 @@ applied file with a checksum. The examples assume PostgreSQL.
   them, including scripts and services that come later.
 - **A released migration is never edited.** Once a migration has run in a shared environment,
   Flyway compares its checksum on every start. A correction is a new migration.
+  The one exception is a wrong `--` comment, when the user accepts that the checksums are
+  repaired afterwards (`flyway repair`) in every environment that ran the migration.
 - **A migration that is not released yet is edited in place.** Do not follow it with fix-up
   migrations. Nobody has applied it, and a chain of corrections only adds noise. Which of the
   two cases holds is boundary B1 of the design.

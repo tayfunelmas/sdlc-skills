@@ -108,7 +108,9 @@ that the change affects but that this skill does not write, such as the plan, is
 
 For a small task you may propose that two adjacent levels share one stop. Propose it when the
 change stays inside one component, changes no contract and leaves no design decision open.
-Say why you think so. The user decides; never combine levels on your own.
+Say why you think so. The user decides; never combine levels on your own. The one exception
+is a restructure, which always writes levels 1 and 2 with one stop
+([existing-work.md](existing-work.md), section 5).
 
 When the user agrees, write both levels as separate sections, each at its own level of detail,
 and stop once.

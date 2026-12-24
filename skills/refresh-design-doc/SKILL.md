@@ -14,7 +14,8 @@ the document says, not how it is structured; use `restructure-design-doc` for th
 
 - **Design doc** (required on the first run): its path.
 - **Code scope:** the paths to check against, when the document does not make them clear.
-- **Notes:** changes you already know about.
+- **Notes:** changes you already know about, or the closing message of
+  `clarify-design-doc`, to check only what that rewrite added.
 - On a later run: **answers** by number, or the confirmation to **update the doc**.
 
 ## Reads
@@ -61,10 +62,13 @@ the shell may not be allowed to reach them. Read these first:
 | State | Do |
 |---|---|
 | A document, and no report from this session | Check it and report: steps 2 to 5. |
+| A document that `clarify-design-doc` rewrote, with its closing message | Check only the facts it added from outside the document and its "Noticed, not changed" items: steps 3 and 5 for those. |
 | The report of this session, and a reply with answers or the confirmation | Correct the document: step 6. |
 
-This skill is for a current design. When the document is a proposed design, say so and stop:
-a proposal is not expected to match the code.
+This skill is for a current design, and for a guide, catalogue, reference or runbook that
+describes the system as built. When the document is a proposed design, say so and stop: a proposal is
+not expected to match the code. When it is a proposal that names the parts already
+implemented, check those parts only, and leave the proposed parts as they are.
 
 ### 2. Fix the scope of the code
 
@@ -111,9 +115,9 @@ to be right:
   change.
 - Sometimes the document states the intent and the code looks like a mistake against it.
   Report this as a possible bug in a code-issues list (file and line, issue, scenario,
-  severity), and do not fix the code. Correct the document and the comment to what the code
-  does, unless the user says the document states the intent: a current design describes what
-  is, and the bugs are revisited together.
+  severity), and do not investigate it further or fix the code. Correct the document and the
+  comment to what the code does, unless the user says the document states the intent: a
+  current design describes what is, and the bugs are revisited together.
 - When you cannot tell, ask.
 
 Put every item that needs the user's answer into one numbered list of open questions, each
@@ -124,8 +128,9 @@ open, or that nothing is.
 Say what you will change in the document and in the comments when the user confirms, and
 stop. Change nothing yet.
 
-When about a third or more of the statements differ, say that the document is too far from
-the code to patch, and recommend writing it anew with `/document-component`.
+When a full check of a design doc finds that about a third or more of the statements differ,
+say that the document is too far from the code to patch, and recommend writing it anew with
+`/document-component`.
 
 ### 6. Correct the document
 
@@ -142,7 +147,9 @@ After the user confirms, with their answers applied:
 - Correct each wrong comment where it stands, to what the code does, in the repository's
   comment standard from its instruction files. Change no code, and no comment that a tool
   reads: a lint or type directive, a build tag, a pragma, an example that is run as a test.
-  Check the diff of each source file: only comment lines may differ. Stage nothing.
+  Do not edit a file whose bytes matter at run time (existing-work.md, section 1); list its
+  wrong comment instead. Check the diff of each source file: only comment lines may differ.
+  Stage nothing.
 - Add no "Checked against the code" row or review date, and remove one the document already
   has. Review history stays only where it records findings that are still open.
 
