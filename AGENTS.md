@@ -13,6 +13,9 @@ the agent works one level of detail at a time and stops for the user's approval.
 - `skills/sdlc-playbooks/`: playbooks about public technologies, with an index. Not a skill.
 - `scripts/link-skills.sh`: links the skills into `~/.claude/skills/` and keeps the links in
   step with the checkout.
+- `tests/run_scenarios.py`: runs skills in scratch repositories and checks that they stop and
+  leave alone what they should. `tests/base/` is the scratch repository, and `tests/states/`
+  holds the files that put it into a given state of a task.
 
 ## Rules for changing the skills
 
@@ -54,21 +57,31 @@ for f in skills/*/SKILL.md; do
   [ "$(wc -l < "$f")" -lt 500 ] || echo "too long: $f"
 done
 # Company or machine-specific content
-grep -rnE '/Users/|/home/' README.md skills/ scripts/ | grep -v '/Users/you/'
+grep -rnE '/Users/|/home/' README.md skills/ scripts/ tests/ | grep -v '/Users/you/'
 # Scripts
 bash -n scripts/link-skills.sh skills/close-work/scripts/collect_changes.sh
 python3 -m py_compile skills/retro/scripts/session_skeleton.py \
-  skills/clarify-design-doc/scripts/compare_details.py && find skills -name __pycache__ -exec rm -rf {} +
+  skills/clarify-design-doc/scripts/compare_details.py \
+  tests/run_scenarios.py tests/gh_stand_in.py \
+  && find skills tests -name __pycache__ -exec rm -rf {} +
 ```
 
 Check that every relative link in a file you changed points to a file that exists.
 
-**Behaviour** is checked by running the skill. Make a scratch repository outside this
-checkout, link every entry of `skills/` into its `.claude/skills/`, and start the skill in a
-fresh session there, for example `claude -p '/start-work "<a small problem>"'`. A fresh session
-also tests that the skill learns its state from the documents. A personal skill in
-`~/.claude/skills/` with the same name hides the project-level link; test such a skill under a
-temporary name. To test `retro`, point `SDLC_SKILLS_DIR` at a scratch copy of this repository.
+**Behaviour** is checked by running the skill. `tests/run_scenarios.py` does this for the rules
+that hold the method together: where a skill stops, what counts as an approval, and that nothing
+is committed. Run it, or the scenarios a change touches (`--list` names them), when you changed a
+stop, an approval, a git rule or how work is reviewed. Each run costs tokens, so ask the user
+first. A run that fails once may be chance; run it again before you change a skill for it. When a
+skill broke such a rule in real use, add a scenario that fails without the fix.
+
+For anything else, make a scratch repository outside this checkout, link every entry of
+`skills/` into its `.claude/skills/`, and start the skill in a fresh session there, for
+example `claude -p '/start-work "<a small problem>"'`. A fresh session also tests that the
+skill learns its state from the documents. A personal skill in `~/.claude/skills/` with the
+same name hides the project-level link, unless the session is started with
+`--setting-sources project`. To test `retro`, point `SDLC_SKILLS_DIR` at a scratch copy of
+this repository.
 
 ## Git
 

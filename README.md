@@ -713,6 +713,10 @@ skills/
   sdlc-playbooks/    playbooks about public technologies, with an index
 scripts/
   link-skills.sh     links the skills into ~/.claude/skills and keeps the links in step
+tests/
+  run_scenarios.py   runs skills in scratch repositories and checks where they stop; costs tokens
+  gh_stand_in.py     takes the place of the gh command, so that no run reaches a real host
+  base/  states/     the scratch repository, and the states of a task it can be put into
 ```
 
 Each skill is a directory with a `SKILL.md`. Its first part is the contract: arguments, what
