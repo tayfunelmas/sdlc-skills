@@ -704,6 +704,7 @@ it reads and writes, where it stops, and what comes next. The second part is the
 | `sdlc-method/stops.md` | The loop of a level, the closing message, approval |
 | `sdlc-method/git.md` | What an agent may do in git |
 | `sdlc-method/implementing.md` | Rules for changing code |
+| `sdlc-method/coding-behavior.md` | General coding behaviour: think first, keep it simple, change only what is needed, verify against a goal |
 | `sdlc-method/qualities.md` | What a design is checked for besides its goals, and how refactoring is kept apart |
 | `sdlc-method/review.md` | What counts as a finding, severity, the bar, rounds |
 | `sdlc-method/existing-work.md` | Rules for documenting existing code |

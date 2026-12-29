@@ -4,12 +4,14 @@ Rules for every skill that changes code. The repository's own rules come first
 ([workspace.md](workspace.md), section 4): its comment standard, its names, its check and test
 commands.
 
+Read [coding-behavior.md](coding-behavior.md) together with this file. It says how to write
+code in general; this file says how to do it within the method. Where the two differ, this
+file wins: section 2 below decides what to ask and what to settle yourself.
+
 ## 1. Build what the plan and the design say
 
-- Build what the phase or the fix calls for, and nothing more: no extra features, no
-  flexibility for cases nobody asked for, no check or fallback for a state that cannot occur,
-  no cleanup of code you did not need to touch.
-- Match the code around you, also where you would write it differently.
+- Build what the phase or the fix calls for, and nothing more (coding-behavior.md, sections 2
+  and 3).
 - Before you write a helper, search for one that exists and use it. When the phase would
   repeat logic that exists elsewhere and the plan does not say how to share it, ask; a
   refactoring is a phase of its own ([qualities.md](qualities.md), section 6).
