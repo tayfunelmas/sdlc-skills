@@ -205,8 +205,8 @@ to rebuild their picture of the work, so explain; do not list files.
 8. **Questions for you:** the ones nothing depended on, each in the form of stops.md,
    section 3.
 9. **Noticed, not touched:** leave this out when there is nothing.
-10. **Left for you:** the manual checks the plan names, reading the diff, and the design
-    review when it has not run.
+10. **Left for you:** the steps of the change that the review could not run, reading the
+    diff, and the design review when it has not run.
 11. **Next:** answer the questions, if any; then `/close-work`.
 
 When the user answers the questions of the final report, pass the answers to a follow-up run,

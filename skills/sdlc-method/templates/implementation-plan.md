@@ -160,7 +160,7 @@ and methods, named exactly. Configuration and build changes. -->
 ## 4. Testing on a local stack
 
 <!-- How to start the stack, what to configure, and the steps that show the change working end
-to end. -->
+to end, each with what to expect. The review of the implementation carries them out. -->
 
 ## 5. Deployment and rollout
 

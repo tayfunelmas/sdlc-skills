@@ -106,6 +106,9 @@ reasoning written out, and with every name explained before it is used.
 /close-work                  documents final                      stop
                              commit, merge main, push, pull requests,
                              changelog
+/review-implementation comments
+                             when comments come back on the pull  stop
+                             requests; then /close-work again
 
 work committed:  /update-from-main      at the end of a session:  /retro
 ```
@@ -232,14 +235,16 @@ The closing message explains how the component works and in which order to read 
 /review-implementation phases=1-3 bar=high
 ```
 
-The skill reviews the code and the documents against the design. It fixes findings at or
-above the bar, each with a test that fails without the fix, and lists the rest. It records
-every finding, and the fix of each fixed one, in section 9 of the plan, so that a later review
-does not raise them again and checks that the fixes still hold. Its closing message lists the
-earlier findings that are still not fixed beside the new ones, so that you can ask for any of
-them to be fixed, for example "fix F4". It runs two rounds by default: one full review, then
-one check of its own fixes. It does not start another full review on its own; that is a new
-invocation and your decision.
+The skill reviews the code and the documents against the design, and for the whole work it
+also runs the change by the steps in section 4 of the plan, because tests can pass while the
+change does not work. What it cannot run is left for you. It fixes findings at or above the
+bar, each with a test that fails without the fix, and lists the rest. It records every
+finding, and the fix of each fixed one, in section 9 of the plan, so that a later review
+does not raise them again and checks that the fixes still hold. Its closing message lists
+the earlier findings that are still not fixed beside the new ones, so that you can ask for
+any of them to be fixed, for example "fix F4". It runs two rounds by default: one full
+review, then one check of its own fixes. It does not start another full review on its own;
+that is a new invocation and your decision.
 
 ### 5 and 6 in one go, for a simple change
 
@@ -282,8 +287,25 @@ the changelog of the parent issues and the epic. The plan is never
 committed and never part of a pull request: it stays on disk as the one uncommitted file, and
 you copy, move or delete it.
 
-Run `/close-work` again when later changes, for example after review comments, need to reach
-the pull requests and the changelog. It also works for a task that never had a plan.
+Run `/close-work` again when later changes need to reach the pull requests and the changelog.
+It also works for a task that never had a plan.
+
+### 8. When comments come back
+
+```
+/review-implementation comments
+```
+
+The skill reads the comments and the failed checks on the task's pull requests. It treats each
+one as a lead: it checks it in the code and against the design, then fixes a confirmed defect at
+or above the bar, declines what the design settled, with the reason, or asks you. A wish for an
+improvement is your decision. The closing message shows the outcome of every comment, with a
+drafted reply unless the comment waits for your decision.
+
+Nothing is posted until you say which replies to post. A reply that says something is fixed
+waits until the fix is pushed, so run `/close-work` first, then say "post the replies", or
+in a new session `/review-implementation comments post the replies`. The skill never
+resolves a thread, requests a review or merges.
 
 ### During a task
 
@@ -516,7 +538,7 @@ may come in any order.
 | `/plan-implementation [design doc] [repository for the plan]` | Writes level 4 as an implementation plan with phases. Revises a plan. |
 | `/review-design [bar=…] [focus]` | Reviews the design doc and the plan; fixes at or above the bar. |
 | `/implement-phase [plan] [phase=N] [stage] [instructions]` | Implements one phase; resumes from the plan's progress notes. |
-| `/review-implementation [phases=A-B] [bar=…] [rounds=N] [stage]` | Reviews code and documents; fixes at or above the bar with tests. |
+| `/review-implementation [phases=A-B or comments] [bar=…] [rounds=N] [stage]` | Reviews code and documents, and runs the change; fixes at or above the bar with tests. With `comments`, handles what came back on the pull requests. |
 | `/implement-plan [plan] [stage] [bar=…] [rounds=N] [instructions]` | Implements every phase, then reviews, each in a sub-agent; asks you only what it cannot decide inside the design. |
 | `/close-work [instructions]` | Finalizes the documents, then commits, merges the base branch in, pushes, handles pull requests and the changelog after your go-ahead. |
 
@@ -562,7 +584,7 @@ scripts/link-skills.sh --dry-run   # see what would change
 scripts/link-skills.sh
 ```
 
-The script links every entry of `skills/` into `~/.claude/skills/`: seventeen skills and the
+The script links every entry of `skills/` into `~/.claude/skills/`: eighteen skills and the
 two shared folders, `sdlc-method` and `sdlc-playbooks`. The shared folders are not skills. The
 skills read their common rules, the document skeletons and the playbooks from them, so they
 must be linked too. A change to a file in the checkout takes effect without running the script

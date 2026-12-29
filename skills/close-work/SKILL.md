@@ -75,7 +75,8 @@ untouched and uncommitted.
 
 ## Next
 
-Nothing. Run `/close-work` again when later changes need to reach the pull requests.
+`/review-implementation comments`, when comments or failed checks come back on the pull
+requests. Run `/close-work` again when later changes need to reach them.
 
 ## Procedure
 

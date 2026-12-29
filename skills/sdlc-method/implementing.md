@@ -33,7 +33,8 @@ file wins: section 2 below decides what to ask and what to settle yourself.
 ## 3. Tests
 
 - Tests come with the change, under the names the plan gives them.
-- For a defect, write the test that shows it first and see it fail. Then fix, and see it
+- For a defect, write the test that shows it first and see it fail because of the defect, not
+  because of a mistake in its setup. Then fix the code without changing that test, and see it
   pass. A test that was never seen failing proves little.
 - Test behaviour, not the mock. Do not weaken an assertion, skip a test or accept a changed
   snapshot unread to get a green run.

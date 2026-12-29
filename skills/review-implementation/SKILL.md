@@ -1,7 +1,7 @@
 ---
 name: review-implementation
-description: "Review implemented code together with its design doc and plan, for the whole work or for selected phases, capped by a severity bar and by the boundaries the design records. Fixes findings at or above the bar, each with a test, and lists the rest."
-argument-hint: "[plan | design doc] [phases=A-B] [bar=low|medium|high|critical] [rounds=N] [stage] [focus | intent]"
+description: "Review implemented code together with its design doc and plan, for the whole work or for selected phases, capped by a severity bar and by the boundaries the design records. Fixes findings at or above the bar, each with a test, and lists the rest. Also handles the comments and failed checks of the task's pull requests."
+argument-hint: "[plan | design doc] [phases=A-B | comments] [bar=low|medium|high|critical] [rounds=N] [stage] [focus | intent]"
 disable-model-invocation: true
 ---
 
@@ -17,6 +17,8 @@ All are optional and may come in any order.
 
 - **Plan or design doc:** its path. Without one, the documents of the current task are used.
 - **`phases=A-B`:** the phases to review. The default is every implemented phase.
+- **`comments`:** review what came back on the open pull requests of the task, the comments and
+  the failed checks, instead of the whole work.
 - **`bar=`** the lowest severity that gets fixed: `low`, `medium`, `high` or `critical`. The
   default is `medium`.
 - **`rounds=N`:** the most review rounds to run. The default is 2: one full review, then one
@@ -27,7 +29,8 @@ All are optional and may come in any order.
 - **Intent:** for a change that has no design doc, what it is meant to do and which decisions
   are settled. The review measures the code against that.
 - On a later run: **answers** to the review's questions, or a request to fix a finding that
-  was left below the bar, for example "fix F4".
+  was left below the bar, for example "fix F4". After a run with `comments`: which of the
+  drafted replies to post.
 
 ## Reads
 
@@ -36,6 +39,8 @@ All are optional and may come in any order.
 - The changes of the selected phases in every repository: committed on the task branch,
   staged and unstaged.
 - The tests and the test documentation.
+- The running change, by the steps of section 4 of the plan, where the session can run them.
+- With `comments`: the open pull requests of the task, their comments and their failed checks.
 
 ## Writes
 
@@ -46,16 +51,19 @@ All are optional and may come in any order.
   into questions, declined or left below the bar. A later review builds on that record.
 - The review result in the plan's status: date, bar and scope.
 - Staged changes only with `stage`. It always asks before committing.
+- With `comments`: replies on the pull requests, only after the user's go-ahead.
 
 ## Stops
 
 After the last round. The closing message lists every finding with its scenario and severity:
 fixed, turned into a question, declined with its reason, or below the bar and left alone. It
-also reports the checks that were run and their results.
+also reports the checks that were run and their results. With `comments`, it also shows the
+outcome of each comment and the drafted reply, and nothing is posted before the user agrees.
 
 ## Next
 
-`/close-work`. After a review of selected phases: the next `/implement-phase`.
+`/close-work`, also after `comments`, to commit and push the fixes. After a review of selected
+phases: the next `/implement-phase`.
 
 ## Procedure
 
@@ -78,6 +86,8 @@ Find the layout and the task, then the plan and the design doc (workspace.md, se
 | What exists | Do |
 |---|---|
 | This session already reviewed, or the invocation names the findings file of an earlier review or a finding of section 9 of the plan, and the reply holds answers or asks for a fix | Apply them, update their rows in section 9 of the plan, run the checks for what changed, and stop. |
+| The user asks to post the replies that were drafted, also together with `comments` | Follow section 5 of [references/pull-request-comments.md](references/pull-request-comments.md), and stop. |
+| `comments` in the invocation | Do step 2, then follow sections 1 to 4 of that file, which says where it departs from the steps below. |
 | A plan, and `phases=` in the invocation | Review those phases. |
 | A plan, and no `phases=` | Review every phase that is "Done". When some phases are not done, say which ones the review leaves out. |
 | No plan and no design doc | Review against the intent in the invocation. Restate it first: what the change is meant to do, and which decisions are settled. When it is too thin to measure code against, ask, and stop. |
@@ -143,13 +153,21 @@ What to look for, most important first:
    in step with the code.
 8. **The repository's rules,** from its instruction files.
 
+**Run the change.** Tests can pass while the change does not work once it is started. When the
+review covers the whole work, carry out the steps of section 4 of the plan, within
+implementing.md, section 5, and try the one or two existing flows closest to the change. Compare
+a screen with the approved product design when the task has one. Change nothing while it runs:
+what goes wrong is a lead for step 5. Leave out steps that a verification phase already carried
+out on this code. A step you cannot do, for example because it needs an account or a person's
+judgement, is left for the user; say why. Without a plan, run what the intent says the change
+does.
+
 For a large change, share the reading among sub-agents (review.md, section 7). Cut the work
 along the components of the plan, and add slices that cut across them: one that follows each
 contract from provider to consumer, and one that maps the tests the design lists to the test
 code.
 
-A small change needs none of this apparatus: read it, check it against the design, and
-report.
+A small change needs no sub-agents: read it, run it, check it against the design, and report.
 
 ### 5. Verify, rate and sort
 
@@ -162,7 +180,7 @@ file up to date.
 
 Fix in order of severity, by review.md, section 5, and implementing.md.
 
-- Write the test that shows the defect first and see it fail; then fix and see it pass.
+- Write the test that shows the defect before the fix (implementing.md, section 3).
 - Change the documents the fix affects in the same step, including section 6 and Appendix A
   of the design doc when tests change.
 - Run builds and tests one at a time.
@@ -187,8 +205,10 @@ section 4):
 
 - for a review of the whole work, the full check and test run that the instruction files
   name, in every repository of the task;
-- for a review of selected phases, the checks of the areas those phases and your fixes
-  touched.
+- for a review of selected phases or of comments, the checks of the areas those phases and
+  your fixes touched.
+
+Repeat the steps of "Run the change" that a fix touches.
 
 A failure your fixes caused is yours to fix. A failure that exists without the change goes to
 section 7 of the plan with its evidence.
@@ -208,5 +228,5 @@ section 7 of the plan with its evidence.
 Then stop with the closing message of review.md, section 8. Under questions, declined and
 below the bar, list the earlier findings of section 9 that are still not fixed beside the new
 ones, each with its number and the date of its review, so that the user can ask for any of
-them to be fixed. Add what is left for a person: the manual checks the plan names, and
-reading the diff of the fixes.
+them to be fixed. Under checks, say what you ran of the change itself and what you saw. Add
+what is left for a person: the steps you could not run, and reading the diff of the fixes.
