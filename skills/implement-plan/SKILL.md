@@ -182,7 +182,8 @@ When it ends, handle its questions by step 4. Answers that need a change go to o
 applies them and does not review again. Its own questions go through step 4 once more. Do not
 start another full review; that is the user's decision (review.md, section 6).
 
-Findings below the bar are not fixed. They go to the final report, and the user decides.
+Findings that the review left below the bar are not fixed. They go to the final report, and the
+user decides.
 
 ### 6. The final report
 

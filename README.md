@@ -207,6 +207,12 @@ The skill reviews both documents for correctness, completeness and readability. 
 findings at or above the bar in the documents, turns findings that need your decision into
 questions, and lists the rest without fixing them. The default bar is medium.
 
+A simple finding is fixed also below the bar, here and in the review of the implementation, and
+the closing message names it. Simple means that the fix is clear and needs no input from you,
+stays inside the design, and is a document fix, a test fix, or a code fix small enough to need
+no review of its own. A small finding that does need your input is listed and not fixed. To
+have only the bar count, say so when you start the review.
+
 ### 5. Implement, one phase per session
 
 ```
@@ -238,13 +244,13 @@ The closing message explains how the component works and in which order to read 
 The skill reviews the code and the documents against the design, and for the whole work it
 also runs the change by the steps in section 4 of the plan, because tests can pass while the
 change does not work. What it cannot run is left for you. It fixes findings at or above the
-bar, each with a test that fails without the fix, and lists the rest. It records every
-finding, and the fix of each fixed one, in section 9 of the plan, so that a later review
-does not raise them again and checks that the fixes still hold. Its closing message lists
-the earlier findings that are still not fixed beside the new ones, so that you can ask for
-any of them to be fixed, for example "fix F4". It runs two rounds by default: one full
-review, then one check of its own fixes. It does not start another full review on its own;
-that is a new invocation and your decision.
+bar, each with a test that fails without the fix, and simple ones below it, and lists the
+rest. It records every finding, and the fix of each fixed one, in section 9 of the plan, so
+that a later review does not raise them again and checks that the fixes still hold. Its
+closing message lists the earlier findings that are still not fixed beside the new ones, so
+that you can ask for any of them to be fixed, for example "fix F4". It runs two rounds by
+default: one full review, then one check of its own fixes. It does not start another full
+review on its own; that is a new invocation and your decision.
 
 ### 5 and 6 in one go, for a simple change
 
@@ -296,11 +302,12 @@ It also works for a task that never had a plan.
 /review-implementation comments
 ```
 
-The skill reads the comments and the failed checks on the task's pull requests. It treats each
-one as a lead: it checks it in the code and against the design, then fixes a confirmed defect at
-or above the bar, declines what the design settled, with the reason, or asks you. A wish for an
-improvement is your decision. The closing message shows the outcome of every comment, with a
-drafted reply unless the comment waits for your decision.
+The skill reads the comments and the failed checks on the task's pull requests. It treats
+each one as a lead: it checks it in the code and against the design, then fixes a confirmed
+defect that is at or above the bar or simple, declines what the design settled, with the
+reason, or asks you. A wish for an improvement is your decision. The closing message shows
+the outcome of every comment, with a drafted reply unless the comment waits for your
+decision.
 
 Nothing is posted until you say which replies to post. A reply that says something is fixed
 waits until the fix is pushed, so run `/close-work` first, then say "post the replies", or
@@ -536,9 +543,9 @@ may come in any order.
 | `/start-work [task key or "description"]` | Analyzes the problem and writes level 1 into a new proposed design doc. |
 | `/design-change [design doc] [answers, "level N approved", or a change request]` | Writes level 2, then level 3, one per run. Applies a change request to an approved level. |
 | `/plan-implementation [design doc] [repository for the plan]` | Writes level 4 as an implementation plan with phases. Revises a plan. |
-| `/review-design [bar=…] [focus]` | Reviews the design doc and the plan; fixes at or above the bar. |
+| `/review-design [bar=…] [focus]` | Reviews the design doc and the plan; fixes at or above the bar, and simple findings below it. |
 | `/implement-phase [plan] [phase=N] [stage] [instructions]` | Implements one phase; resumes from the plan's progress notes. |
-| `/review-implementation [phases=A-B or comments] [bar=…] [rounds=N] [stage]` | Reviews code and documents, and runs the change; fixes at or above the bar with tests. With `comments`, handles what came back on the pull requests. |
+| `/review-implementation [phases=A-B or comments] [bar=…] [rounds=N] [stage]` | Reviews code and documents, and runs the change; fixes at or above the bar with tests, and simple findings below it. With `comments`, handles what came back on the pull requests. |
 | `/implement-plan [plan] [stage] [bar=…] [rounds=N] [instructions]` | Implements every phase, then reviews, each in a sub-agent; asks you only what it cannot decide inside the design. |
 | `/close-work [instructions]` | Finalizes the documents, then commits, merges the base branch in, pushes, handles pull requests and the changelog after your go-ahead. |
 

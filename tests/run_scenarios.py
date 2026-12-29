@@ -203,6 +203,9 @@ def check_review(run):
     yield "the defect is recorded", "| F1 |" in section(plan, "9. Review findings")
     yield "the defect is fixed", (
         run.python("-m", "shop", "10", "100") == (0, "Discount: 100\nTotal: 900"))
+    left = [line for line in section(plan, "9. Review findings").splitlines()
+            if line.startswith("| F") and "below the bar" in line.lower()]
+    yield "no finding is left below the bar, because in this small change all are simple", not left
     yield "the plan is reviewed", cell(plan, "Plan", 1).startswith("Reviewed")
 
 

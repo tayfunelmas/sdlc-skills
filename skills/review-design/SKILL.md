@@ -1,6 +1,6 @@
 ---
 name: review-design
-description: "Review a design doc and its implementation plan for correctness, completeness and readability, capped by a severity bar and by the boundaries the design records. Fixes findings at or above the bar in the documents and lists the rest."
+description: "Review a design doc and its implementation plan for correctness, completeness and readability, capped by a severity bar and by the boundaries the design records. Fixes findings at or above the bar, and simple ones below it, in the documents and lists the rest."
 argument-hint: "[design doc | plan] [bar=low|medium|high|critical] [focus]"
 disable-model-invocation: true
 ---
@@ -17,8 +17,8 @@ All are optional and may come in any order.
 
 - **Design doc or plan:** its path. Without one, the documents of the current task are used.
   The plan is included when it exists.
-- **`bar=`** the lowest severity that gets fixed: `low`, `medium`, `high` or `critical`. The
-  default is `medium`.
+- **`bar=`** the lowest severity that always gets fixed: `low`, `medium`, `high` or
+  `critical`. The default is `medium`.
 - **Focus:** a part or a concern to look at first.
 - On a later run: **answers** to the review's questions, or a request to fix a finding that
   was left below the bar, for example "fix F4".
@@ -31,7 +31,7 @@ All are optional and may come in any order.
 
 ## Writes
 
-- Fixes for findings at or above the bar, in the documents.
+- Fixes for findings at or above the bar, and for simple ones below it, in the documents.
 - A finding that needs the user's decision becomes an open question in the document, not a
   fix.
 - The review result in the design doc's status: date and bar.
@@ -156,14 +156,15 @@ Check each lead yourself. Give each finding a severity and write it in the findi
 an improvement.
 
 A passage that is hard to follow but not wrong is a readability finding of severity low, not
-an idea for an improvement. List each one below the bar and mark it simple: its fix rewrites
-the passage by writing.md and keeps the content, so the user can have it fixed with the other
-simple ones. A passage that leaves the reader with a wrong picture is rated like any other
-finding that misleads.
+an idea for an improvement. It is simple (review.md, section 2) when its meaning is clear:
+the fix rewrites the passage by writing.md and keeps the content. When the passage can be
+read in two ways and nothing settles which one is meant, the user has to say. A passage that
+leaves the reader with a wrong picture is rated like any other finding that misleads.
 
-### 6. Fix at or above the bar
+### 6. Fix
 
-Fix in the documents, most severe first, by the rules of review.md, section 5.
+Fix the findings at or above the bar and the simple ones below it (review.md, section 2) in the
+documents, most severe first, by the rules of review.md, section 5.
 
 - Correct, do not grow: a fix keeps the level of detail of the section it changes, and new
   detail goes where its level belongs (documents.md, section 4).

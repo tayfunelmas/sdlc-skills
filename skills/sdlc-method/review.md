@@ -41,11 +41,26 @@ suspicion is not a finding, and the report of a sub-agent is a lead, not evidenc
 | Medium | A realistic but less common scenario gives a wrong result or fails; code and design disagree in a way that would mislead the next reader; a main behaviour has no test; the change implements a rule or computation a second time. |
 | Low | Anything else that is real: an unclear name, a small inconsistency, harm that is unlikely and small. |
 
-**The bar.** The bar is the lowest severity that gets fixed. The default is medium; the user
-can set another when starting a review. Fix findings at or above the bar. List the findings
-below it, and do not fix them, also not when one sits next to a line you are changing anyway.
-The list below the bar holds real findings only: each still has its scenario, in one line. An
-observation that is not a defect does not belong on it.
+**The bar.** The bar is the lowest severity that always gets fixed. The default is medium;
+the user can set another when starting a review. Fix findings at or above the bar, and the
+simple ones below it, as the next paragraph says. List the others below the bar, and do not
+fix them, also not when one sits next to a line you are changing anyway. The list below the
+bar holds real findings only: each still has its scenario, in one line. An observation that
+is not a defect does not belong on it.
+
+**Simple findings.** A finding is simple when all of these hold:
+
+- the fix is clear: the design, the code or the documents show what is right, and there is
+  nothing for the user to choose or to confirm. When two documents disagree and nothing says
+  which one is right, the fix is not clear, however small it is;
+- it stays inside the design and within the constraints the user set for the session;
+- it is a document fix (such as an inconsistency), a test fix, or a code fix small enough to
+  need no review of its own.
+
+The review of a design and the review of an implementation fix a simple finding whatever its
+severity, because asking about it would cost the user more than the fix. When in doubt, it is
+not simple: below the bar it is listed, with what the user would have to decide. Every other
+use of this file fixes only at or above the bar.
 
 Finding nothing at or above the bar is a valid result. Say so, and do not lower your
 standards for what counts in order to have something to report.
@@ -77,8 +92,8 @@ Fix: <what to change, and whether in the code or in the document>
 
 - A fix is the smallest change that removes the finding. It is not a redesign and not an
   occasion for other improvements, and it guards against the scenario of the finding only.
-- A fix in code comes with a test that fails without it, and with the document changes the
-  fix makes necessary.
+- A fix in code comes with a test that fails without it, unless it changes no behaviour, such
+  as a better name, and with the document changes the fix makes necessary.
 - **When code and design disagree,** the design is the reference: change the code. When you
   think the design is the wrong side, that is a question to the user, not a fix. A plain
   factual slip in a document, such as a wrong name, is corrected directly.
@@ -119,15 +134,13 @@ A reviewer who wrote the work reads what was meant, not what is there.
 1. **Result:** what was reviewed, at which bar, in how many rounds, and how many findings
    were fixed, turned into questions, declined, and left below the bar. When nothing was
    found at or above the bar, say that plainly.
-2. **Fixed:** each finding in the format of section 4, with what was changed.
+2. **Fixed:** each finding in the format of section 4, with what was changed. Then the simple
+   findings that were below the bar, one line each with what was changed.
 3. **Questions for you:** each put so that it can be decided from the chat alone
    ([stops.md](stops.md), section 3).
 4. **Declined:** each with its reason.
-5. **Below the bar:** one line each, not fixed. Mark the simple ones, those inside the design
-   and within the constraints the user set for the session, so that the user can answer "fix
-   the simple ones". Simple means: a document fix (such as an inconsistency), a test fix, or a
-   code fix small enough to need no review of its own. The user can ask for any of them to be
-   fixed.
+5. **Below the bar:** one line each, not fixed, with what a fix would take or what the user
+   would have to decide. The user can ask for any of them to be fixed.
 6. **Checks:** the commands and their results, and what was not run.
 7. **What changed where:** the document sections and the files, and the state in git.
 8. **Next:** the next command.

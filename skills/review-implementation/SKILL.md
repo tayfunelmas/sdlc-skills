@@ -1,6 +1,6 @@
 ---
 name: review-implementation
-description: "Review implemented code together with its design doc and plan, for the whole work or for selected phases, capped by a severity bar and by the boundaries the design records. Fixes findings at or above the bar, each with a test, and lists the rest. Also handles the comments and failed checks of the task's pull requests."
+description: "Review implemented code together with its design doc and plan, for the whole work or for selected phases, capped by a severity bar and by the boundaries the design records. Fixes findings at or above the bar, each with a test, and simple ones below it, and lists the rest. Also handles the comments and failed checks of the task's pull requests."
 argument-hint: "[plan | design doc] [phases=A-B | comments] [bar=low|medium|high|critical] [rounds=N] [stage] [focus | intent]"
 disable-model-invocation: true
 ---
@@ -8,8 +8,8 @@ disable-model-invocation: true
 # Review implementation
 
 The last step of the implementation phase. It reviews the code and the documents together,
-against what the design set out to do, and it ends: it fixes what matters, lists the rest,
-and stops.
+against what the design set out to do, and it ends: it fixes what matters or is simple,
+lists the rest, and stops.
 
 ## Arguments
 
@@ -19,8 +19,8 @@ All are optional and may come in any order.
 - **`phases=A-B`:** the phases to review. The default is every implemented phase.
 - **`comments`:** review what came back on the open pull requests of the task, the comments and
   the failed checks, instead of the whole work.
-- **`bar=`** the lowest severity that gets fixed: `low`, `medium`, `high` or `critical`. The
-  default is `medium`.
+- **`bar=`** the lowest severity that always gets fixed: `low`, `medium`, `high` or
+  `critical`. The default is `medium`.
 - **`rounds=N`:** the most review rounds to run. The default is 2: one full review, then one
   check of the fixes.
 - **`stage`:** stage the fixes when the review is done. Without it they stay unstaged, apart
@@ -44,8 +44,8 @@ All are optional and may come in any order.
 
 ## Writes
 
-- Fixes for findings at or above the bar: code, a test that fails without the fix, and the
-  documents the fix affects.
+- Fixes for findings at or above the bar, and for simple ones below it: code, a test that fails
+  without the fix, and the documents the fix affects.
 - A finding that needs the user's decision becomes a question, not a fix.
 - Every finding in section 9 of the plan: the fixed ones with their fixes, and those turned
   into questions, declined or left below the bar. A later review builds on that record.
@@ -110,8 +110,8 @@ Find the layout and the task, then the plan and the design doc (workspace.md, se
   is not reopened;
 - section 9 of the plan, the findings of earlier reviews. Do not raise one again as new. A
   recorded fix that no longer holds is a finding under its old number; so is a finding left
-  below an earlier bar that is at or above this one. A declined finding is not raised again.
-  Check that each earlier finding that was not fixed still exists in the code;
+  below an earlier bar that is simple, or at or above this one. A declined finding is not
+  raised again. Check that each earlier finding that was not fixed still exists in the code;
 - the design sections the phases implement, the contracts in section 2 of the plan, and
   section 6 of the plan, where the implementation recorded what it found and changed.
 
@@ -176,9 +176,10 @@ finding format (review.md, sections 2 to 4). Drop what falls under a boundary or
 decision, and what is only an idea for an improvement. Remove duplicates. Bring the findings
 file up to date.
 
-### 6. Fix at or above the bar
+### 6. Fix
 
-Fix in order of severity, by review.md, section 5, and implementing.md.
+Fix the findings at or above the bar and the simple ones below it (review.md, section 2), in
+order of severity, by review.md, section 5, and implementing.md.
 
 - Write the test that shows the defect before the fix (implementing.md, section 3).
 - Change the documents the fix affects in the same step, including section 6 and Appendix A

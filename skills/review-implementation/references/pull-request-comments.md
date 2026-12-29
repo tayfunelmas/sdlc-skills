@@ -40,7 +40,7 @@ description of the pull request is the intent.
 
 | The comment | Outcome |
 |---|---|
-| Names a defect or a gap, and you can confirm it | A finding, with a scenario and a severity of your own (review.md, section 2). Fixed at or above the bar, listed below it. |
+| Names a defect or a gap, and you can confirm it | A finding, with a scenario and a severity of your own (review.md, section 2). Fixed when it is at or above the bar or simple, listed otherwise. |
 | Names a defect, and the code shows that it is none | Declined, with the evidence. |
 | Asks for what a boundary or a decision of the design rules out | Declined, with the reason the design gives. When the comment shows something the decision did not consider, it is a question to the user. |
 | Asks for an improvement, or states a preference | A question to the user, with your recommendation. It is not a finding, but a person asked for it, so do not drop it and do not build it on your own. Put several small ones into one question. |
@@ -63,8 +63,8 @@ One reply per comment that waits for an answer, in the language of the comment:
 - Say what changed and where, or why nothing changes. A few sentences, without thanks or praise.
 - Claim only what is true when it is posted. A reply that says something is fixed waits until
   the fix is pushed.
-- A comment that became a question to the user, or a finding below the bar, gets its reply after
-  the user decides.
+- A comment that became a question to the user, or a finding left below the bar, gets its
+  reply after the user decides.
 
 ## 4. Record and stop
 
