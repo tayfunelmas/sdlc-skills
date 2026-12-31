@@ -68,7 +68,8 @@ One reply per comment that waits for an answer, in the language of the comment:
 
 ## 4. Record and stop
 
-Record the outcomes as step 9 of the skill says, the declined comments too, with the link of
+Record the outcomes as step 9 of the skill says, and close the entry of the fixes as it says.
+Record the declined comments too, with the link of
 the comment in the "Place" column. An improvement or a preference that waits for the user is
 an open question in section 8 of the plan, not a finding. The heading of the subsection says
 "pull request comments" in place of the phases. The review did not cover the whole work, so

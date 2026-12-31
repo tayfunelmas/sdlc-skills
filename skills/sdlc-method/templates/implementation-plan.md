@@ -69,16 +69,30 @@ Whether a phase is unstaged, staged or committed is read from git, not recorded 
 
 ## Progress notes
 
-<!-- Only for the phase in progress. Rewritten at every checkpoint, so that a fresh or
-compacted session can continue from here alone. Emptied when the phase is done; what lasts
-moves to section 6. "None." between phases. -->
+<!-- One entry about the latest work, by sdlc-method/git.md, section 3: "In progress" while it
+is being done, "Last work" when it is done, or "None.". Rewritten before each piece of work and
+at every checkpoint, so that a run that is cut off leaves behind what it was doing, and a fresh
+or compacted session can continue from here alone. What lasts moves to section 6. -->
 
-**Phase <N>: <name>**, step <k> of <m>, <YYYY-MM-DD>
+<!-- While work is in progress. The lines from "Earlier phases" on are for a phase; the fixes
+of a review and a change to finished work need only "Now" and "Not this work". -->
 
+**In progress:** <phase N: name, step k of m | fixes of the review of phases A-B | the answer
+or request being applied>, <YYYY-MM-DD>
+
+- **Now:** <what is being done at this moment>
+- **Not this work:** <unstaged files that are not part of it, per repository, or "none">
+- **Earlier phases:** <checked, not checked yet, or none to check>
 - **Done:** <what is finished and verified>
 - **Next:** <the next step>
 - **Remaining:** <the steps after that>
 - **Waiting for you:** <questions or reviews, or "nothing">
+
+<!-- Between pieces of work: -->
+
+**Last work:** <phase N, or the fixes of the review of phases A-B>, <YYYY-MM-DD>
+
+- **Not this work:** <the same list>
 
 ## How to read this plan
 
@@ -199,10 +213,11 @@ question is removed from here and becomes a row in section 6. "None." when there
 ## 9. Review findings
 
 <!-- Written by each review of the implementation, so that a later review knows what was
-found and how it was fixed. One subsection per review, the newest last. Every finding is
-listed, not only the fixed ones. Numbers F1, F2, ... continue across reviews and are never
-reused. Statuses: "Fixed", "Question", "Declined", "Below the bar", and "Gone" for a finding that
-later changes removed. "None." before the first review. -->
+found and how it was fixed. One subsection per review, the newest last, written before the
+first fix. Every finding is listed, not only the fixed ones. Numbers F1, F2, ... continue
+across reviews and are never reused. Statuses: "To fix", "Fixed", "Question", "Declined",
+"Below the bar", and "Gone" for a finding that later changes removed. "None." before the first
+review. -->
 
 ### <YYYY-MM-DD>: phases <A-B>, bar <severity>, <N> rounds
 

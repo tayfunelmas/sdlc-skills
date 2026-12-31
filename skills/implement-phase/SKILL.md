@@ -1,7 +1,7 @@
 ---
 name: implement-phase
-description: "Implement the next phase of an implementation plan in this session: check the workspace, review the earlier phases, build and test the phase, and update the plan, the design doc and the test documentation. Resumes from the plan's progress notes. Commits only after the user confirms at the end; stages only when told."
-argument-hint: "[plan] [phase=N] [stage] [special instructions for this phase]"
+description: "Implement the next phase of an implementation plan in this session: check the workspace, review the earlier phases, build and test the phase, and update the plan, the design doc and the test documentation. Resumes from the plan's progress notes. Stages the earlier work when it starts a phase and leaves its own changes unstaged. Commits only after the user confirms at the end."
+argument-hint: "[plan] [phase=N] [special instructions for this phase]"
 disable-model-invocation: true
 ---
 
@@ -18,8 +18,6 @@ All are optional and may come in any order.
 - **Plan:** its path. Without one, the plan of the current task is used.
 - **`phase=N`:** the phase to implement. The default is the next one in the plan. A phase in
   progress is resumed from the plan's progress notes.
-- **`stage`:** stage this phase's changes when the phase is done. Without it the changes stay
-  unstaged, so that the user can see them apart from earlier phases that are already staged.
 - **"Plan approved":** the approval of the plan, when it has not been recorded yet.
 - **Special instructions** for this phase: anything else in the invocation.
 
@@ -33,12 +31,12 @@ All are optional and may come in any order.
 ## Writes
 
 - The code and tests of this phase, and nothing beyond it.
-- In the plan: the phase state, progress notes at every checkpoint, discoveries and changes
-  of plan.
+- In the plan: the phase state, progress notes from the start of the phase, discoveries and
+  changes of plan.
 - In the design doc: corrections that the discoveries require, and the tests of this phase in
   section 6 and Appendix A.
-- Staged changes only with `stage`. It commits only when the user confirms at the end of the
-  phase.
+- Staged: the work before this phase, when the phase starts. This phase's changes stay
+  unstaged. It commits only when the user confirms at the end of the phase.
 
 ## Stops
 
@@ -47,7 +45,9 @@ All are optional and may come in any order.
 - At a checkpoint inside a long phase, after the progress notes are written. The user
   compacts the context and says "continue".
 - At once, without implementing, when a repository the phase needs is missing from the task
-  directory, or when an earlier phase has a problem that needs the user's decision.
+  directory, when an earlier phase has a problem that needs the user's decision, or when the
+  fixes of a review are half done.
+- After finishing a change to finished work that was cut off.
 
 ## Next
 
@@ -80,7 +80,9 @@ phase table and its progress notes.
 | "Written, awaiting approval", and the invocation says "plan approved" | Record the approval in the plan and in level 4 of the design doc, then go on. |
 | "Written, awaiting approval", otherwise | Say that the plan needs approval first, and stop. |
 | Level 4 is "Out of date" in the design doc | Say that `/plan-implementation` has to revise the plan first, and stop. |
-| A phase is "In progress" | Resume it from the progress notes: step 2, then step 6. |
+| The progress notes say "In progress" for the fixes of a review (git.md, section 3) | Say that they are half done and that `/review-implementation` finishes them, and stop. |
+| The progress notes say "In progress" for a change to finished work | Finish it by the entry, run the checks for it, close the entry, and stop, so that the user sees it before a phase stages it. |
+| A phase is "In progress", in the phase table or in the progress notes | Resume it from the progress notes: steps 2 to 9, without staging in step 3, and without step 5 when the notes say the earlier phases are checked. |
 | No phase is in progress | Start the phase named with `phase=N`, or else the first phase that is "Not started": steps 2 to 9. |
 | Every phase is "Done" | Say so, name `/review-implementation`, and stop. |
 
@@ -94,10 +96,30 @@ review has not run, go on, and say so in the closing message; the order is the u
 - Note the git state of each repository (git.md, section 2).
 - The changes of every phase marked "Done" are really there: committed, staged or unstaged.
   When the plan says a phase is done and its code is missing, stop and say so.
-- Changes you find that belong neither to an earlier phase nor to a phase in progress are the
-  user's. Leave them alone. When they are in files this phase has to change, ask first.
+- The files that the progress notes list as "Not this work" are the user's. Leave them alone.
+  When this phase has to change one, ask first. When the notes say "None.", the same holds for
+  an unstaged change that belongs to no earlier phase.
+- Uncommitted code that does the work of a phase marked "Not started", and that neither the
+  plan nor a design doc accounts for, as it does for a prototype, may be what a run that was
+  cut off left behind. Ask before you go on.
 
-### 3. Read what the phase needs
+### 3. Start or resume the phase
+
+This comes before any further reading or any change to code, so that a run that is cut off
+leaves a plan that says what was going on.
+
+1. For a phase you start, not one you resume: stage the latest work (git.md, sections 1
+   and 3).
+2. Write the "In progress" entry of this phase in the progress notes, or bring it up to date,
+   keeping the "Not this work" list of an entry of this phase.
+3. Set the phase to "In progress" and the plan to "In implementation". In the design doc, set
+   the Implementation row to "In progress, see the plan".
+
+Write the notes **before** each piece of work, not only after it: what you are about to do. A
+piece is the check of the earlier phases, a step, or the
+whole of a phase without steps.
+
+### 4. Read what the phase needs
 
 - The phase's section in the plan, the contracts in section 2 of the plan, and the design
   sections the phase implements.
@@ -105,21 +127,22 @@ review has not run, go on, and say so in the closing message; the order is the u
 - The code the phase changes or calls.
 - The playbooks that match (workspace.md, section 6).
 
-### 4. Check the earlier phases
+### 5. Check the earlier phases
 
 Before building on earlier work, read the changes of the phases this one builds on, once.
 Look for defects and for mismatches with the design, by the rules of review.md, with the bar
 at medium.
 
 - Fix a finding at or above the bar when the fix is clear, and record it in section 6 of the
-  plan. Keep these fixes apart from the phase's own work in your closing message.
+  plan. Keep these fixes apart from the phase's own work in your closing message. They stay
+  unstaged, because the user has not seen them.
 - A finding that needs a decision is a question to the user. When this phase cannot be built
   correctly without the answer, stop here.
 
 This is a short check, not the implementation review: one pass, and no second round. Phase 1
 has nothing to check.
 
-### 5. Decide whether to split the phase into steps
+### 6. Build the phase
 
 A phase that is small enough to build and verify in one go has no steps.
 
@@ -128,11 +151,6 @@ own: when it ends, the code builds and the tests of the finished steps pass. Wri
 into the phase's section of the plan, and mark the steps after which you will stop for a
 checkpoint. Plan a checkpoint after each step, unless the steps are small enough to do two or
 three in a row.
-
-Then set the phase to "In progress" and the plan to "In implementation". In the design doc,
-set the Implementation row to "In progress, see the plan".
-
-### 6. Build the phase
 
 Follow implementing.md throughout. What the phase is depends on its kind.
 
@@ -162,7 +180,8 @@ While you work, keep the documents true (implementing.md, section 7).
 When you reach a step that ends in a checkpoint:
 
 1. Bring the code to a state that builds, with the tests of the finished steps passing.
-2. Rewrite the progress notes of the plan: what is done and verified, the next step, the
+2. Rewrite the progress notes of the plan, keeping "Not this work" and whether the earlier
+   phases are checked: what is done and verified, the next step, the
    remaining steps, and what is waiting for the user. Write them for a session that knows
    nothing of this one.
 3. Stop with a short message: which step is done, which is next, and that the user can
@@ -178,17 +197,16 @@ When you resume, trust the progress notes and git over what you remember.
 1. Run the "done when" conditions of the phase, and the repository's checks for what changed.
    The phase is done only when they hold. When they do not and you cannot make them hold,
    leave the phase "In progress", write progress notes, and say what is in the way.
-2. In the plan: set the phase to "Done" with the date, set "Next" in the status, empty the
-   progress notes to "None.", and make sure what lasts is in section 6.
+2. In the plan, in this order, so that a run cut off in between is resumed: make sure what
+   lasts is in section 6; turn the progress notes into the "Last work" entry (git.md,
+   section 3); then set the phase to "Done" with the date, and "Next" in the status.
 3. After the last phase: set the plan to "Implemented" and the Implementation row of the
    design doc to "Done".
-4. With `stage` in the invocation, stage this run's changes by path (git.md, section 1).
-   Without it, stage nothing.
-5. Always ask before committing. Offer to: propose a commit message (git.md, section 1) and ask whether to
-   commit. When earlier phases' changes are staged and this phase's are unstaged, warn that
-   a plain commit takes only the staged part, and name which files belong to which phase, so
-   that the user can pick what to commit. Commit only after the user confirms, and only the
-   files they chose.
+4. Always ask before committing. Offer to: propose a commit message (git.md, section 1) and ask whether to
+   commit. When earlier phases' changes are staged, warn that a plain commit takes only that
+   part and not this phase, and name which files belong to which phase, so that the user can
+   pick what to commit. Commit only after the user confirms, and only the files they chose.
+   After a commit that holds this phase, set the progress notes to "None.".
 
 ### 9. The closing message
 
@@ -199,16 +217,16 @@ do not list files.
 2. **How it works:** a few sentences on how the part works inside and how it meets its
    contracts, with links to the design sections it implements.
 3. **How to read the changes:** the files in reading order, usually the contracts and
-   interfaces, then the core logic, then the wiring, then the tests. Say how to see the diff:
-   unstaged or staged.
+   interfaces, then the core logic, then the wiring, then the tests. Say how to see them:
+   `git diff` for the changed files of this phase, `git status` for its new ones.
 4. **Checks:** the commands and their results, and what was not run.
-5. **Earlier phases:** what the check in step 4 found and what you fixed.
+5. **Earlier phases:** what the check in step 5 found and what you fixed.
 6. **Discoveries and decisions:** what changed in the plan and in the design doc.
 7. **Waiting for you:** questions, each put so that it can be decided from the chat alone
    ([stops.md](../sdlc-method/stops.md), section 3).
 8. **Noticed, not touched:** leave this out when there is nothing.
-9. **Git:** what is staged and what is not; nothing is committed. Propose the commit message
-   and ask whether to commit (step 8).
+9. **Git:** what this run staged when it started, and what is unstaged; nothing is committed.
+   Propose the commit message and ask whether to commit (step 8).
 10. **Next:** the next command.
 
 After a contracts phase, say that this is the stop for reviewing the contracts, and that

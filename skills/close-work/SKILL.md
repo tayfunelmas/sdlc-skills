@@ -42,8 +42,8 @@ Documents:
 
 Git and tracker, only after the user's go-ahead:
 
-- Commits in every repository of the task: the staged changes and the document changes, never
-  the plan.
+- Commits in every repository of the task: the staged changes, the unstaged files you confirm,
+  such as the latest work, and the document changes, never the plan.
 - After those commits, a merge of the local base branch into each task branch, done as
   `update-from-main` does it: conflicts resolved, and the work and its documents adapted where
   the incoming changes require it. Committed only after its own confirmation.
@@ -53,15 +53,16 @@ Git and tracker, only after the user's go-ahead:
 - The changelog entry of the task in the tracker, merged into the changelog of its parent
   issues and epic.
 
-Not written: the plan. It stays on disk, uncommitted and out of the pull requests, for the
-user to copy, move or delete.
+The plan stays on disk, uncommitted and out of the pull requests, for the user to copy, move
+or delete. Only its progress notes change: they record the closing documents while these are
+written, and after the commit they no longer list the latest work.
 
 ## Stops
 
 - To ask what becomes of the proposed design doc.
 - Before any git action. It shows, per repository, what will be committed, the commit message
-  and the pull request title, and waits. Unstaged or untracked changes are listed and never
-  included without being asked.
+  and the pull request title, and waits. It warns about every unstaged or untracked file, says
+  where it comes from or asks, and stages only what you confirm.
 - After merging the base branch and before committing the merge, with the report of
   `update-from-main`, and wherever that skill stops. Without incoming commits there is no
   merge and no stop.
@@ -98,11 +99,14 @@ Read [references/pull-requests.md](references/pull-requests.md) when you reach s
 ### 1. Find out which run this is
 
 Find the layout and the task, then the plan and the design doc (workspace.md, section 5).
-Note the git state of each repository (git.md, section 2).
+Note the git state of each repository (git.md, section 2), and the record of the latest work
+(git.md, section 3): the progress notes of the plan, or, without a plan, section 6.3 of the
+product design doc. Note it now, because step 4 rewrites that document.
 
 | What exists | Do |
 |---|---|
-| A plan with phases that are not "Done", a plan without an implementation review, or a proposed design doc without a plan | Say what is open, ask whether to close anyway, and stop. |
+| The progress notes say "In progress" for the closing documents | An earlier run was cut off at step 4: finish it, then go on with step 5. |
+| A plan with phases that are not "Done", a record of the latest work that says "In progress", a plan without an implementation review, or a proposed design doc without a plan | Say what is open, ask whether to close anyway, and stop. |
 | A plan that is implemented and reviewed, and a proposed design doc | The whole run: steps 2 to 10. |
 | No proposed design doc, with or without a plan left from an earlier run | The documents are final, or the task never had any. Skip to step 5. |
 | A merge of the base branch in progress, left by an earlier run at step 7 | Report it as step 5 of `update-from-main` does, and commit it after confirmation (step 7, item 2); then go on with item 3. |
@@ -136,6 +140,10 @@ already in git (`git ls-files -- <plan>`, `git diff --cached --name-only -- <pla
 ### 4. Bring the documents to their final state
 
 The design doc must have no open questions. When it has, stop and ask.
+
+When there is a plan, record the changes of this step in its progress notes as a change to
+finished work, an "In progress" entry for the closing documents that becomes "Last work" at
+the end of the step (git.md, section 3).
 
 **When the doc is reworded as a current design:**
 
@@ -184,7 +192,7 @@ The design doc must have no open questions. When it has, stop and ask.
   agrees.
 - Move what must outlive the plan and is not in a document yet. Name still-open items of the
   plan, such as deferred work or known unrelated failures, in the message of step 6.
-- Leave the plan where it is, unchanged.
+- Leave the plan where it is, and change only its progress notes.
 
 Leave all of these changes unstaged. Delete and rename files with plain file operations, not
 with `git rm` or `git mv`: nothing is staged before the go-ahead.
@@ -193,12 +201,24 @@ with `git rm` or `git mv`: nothing is staged before the go-ahead.
 
 Per repository of the task, work out:
 
-- **The commits.** One commit: the staged changes together with the closing changes, without
-  the plan. A repository with nothing to commit gets no commit.
+- **The commits.** One commit: the staged changes, the latest work and the closing changes,
+  without the plan. The latest work is every unstaged or untracked file that the "Last work"
+  entry noted in step 1, or the closing entry of a run that was cut off, does not list under
+  "Not this work": no later step has staged it. A repository with nothing to commit gets no
+  commit.
 - **The commit messages,** in the repository's convention (git.md, section 1).
-- **Changes that are neither staged nor made by this run.** List them. They are not included
-  unless the user says so. The plan is not listed among them; the message names it as the
-  file left uncommitted.
+- **Unstaged files.** Warn about every unstaged or untracked file of the task's repositories,
+  the plan aside, in groups by where it comes from, and say what you propose for each group:
+  - the latest work and the closing changes of this run: include them;
+  - half done, when the record says "In progress": the files it does not list under "Not this
+    work"; finish the work first; recommend against including them;
+  - unknown, those listed under "Not this work", and all of them when the record says "None.":
+    say what you can tell from the content, ask where the files come from, and recommend
+    staging those that do the work of the task, such as work done before the record was kept.
+
+  Name the secrets, local environment files, build output and scratch files among them, and
+  propose to leave them out. With many files, give a count per folder, and name one by one
+  only those of unknown origin.
 - **The pull request:** whether one exists for the task branch, and the title it will get
   (references/pull-requests.md).
 
@@ -207,6 +227,7 @@ Draft the changelog entry (references/changelog.md), unless the run leaves the c
 ### 6. Stop before any git action
 
 Show, per repository: what each commit will contain, as a short list of files or areas; the
+unstaged files by group, with what you propose and your questions about them; the
 commit messages; the changes that will be left out; the pull request title, and whether the
 pull request is created or updated; and how many commits of the base branch will be merged
 in after the commit. Then show the changelog entry and the parent issues it will be added
@@ -214,7 +235,8 @@ to, the references changed to
 the renamed or removed documents, the content map if a doc was incorporated, any text proposed for
 instruction files, and the plan: its path, and that it stays uncommitted and out of the pull requests.
 
-Ask for the go-ahead, and stop. A go-ahead covers what this message shows. When the user
+Ask for the go-ahead, and stop. A go-ahead covers what this message shows: it includes what you
+proposed to include, and nothing you asked about without an answer. When the user
 changes something, show the affected part again before you act.
 
 ### 7. Commit, merge the base branch, and push
@@ -222,8 +244,11 @@ changes something, show the affected part again before you act.
 After the go-ahead:
 
 1. In each repository, unstage the plan when it is staged (`git restore --staged <plan>`).
-   Make the commit of step 5: the staged changes, and the closing changes staged by path.
-   Never stage the plan.
+   Make the commit of step 5: the staged changes, and the unstaged files the user confirmed,
+   staged by path, a renamed or removed document under its old path too. Look at `git status`
+   before you commit, so that no document is committed under both names. Never stage the plan.
+   After the commits, set a "Last work" entry in the progress notes to "None.", so that a later
+   run does not take newer edits for the latest work.
 2. Bring in the base branch, so that the pull requests are checked against the current base
    branch and the work fits what came in. Open
    [../update-from-main/SKILL.md](../update-from-main/SKILL.md) with the file-reading tool and

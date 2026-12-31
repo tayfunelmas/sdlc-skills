@@ -144,9 +144,12 @@ plan then says so in one line and names the contracts that stay as they are. Poi
 in the closing message, so that the user confirms it with the plan.
 
 **Work that is already partly implemented.** Map the existing changes to the phases. Mark a
-phase "Done" only when its code exists and you checked its "done when" conditions. Otherwise
-mark it "In progress" and write what remains into the progress notes. Say in the closing
-message how you worked out the state.
+phase "Done" only when its code exists and you checked its "done when" conditions. At most one
+phase is "In progress": the first unfinished one that has code. Write what remains of it into
+the progress notes, and list under "Not this work" the unstaged files that hold none of the
+task's work ([git.md](../sdlc-method/git.md), section 3). Note in the sections of later phases
+what already exists for them. Say in the closing message how you
+worked out the state.
 
 ### 5. Write the plan
 
@@ -154,7 +157,7 @@ Copy the skeleton and fill it. Size the plan to the task (documents.md, section 
 of a small fix is short, and sections that do not apply say so in one line.
 
 - **Status, Phases, Progress notes:** the short layer. Progress notes are "None." in a new
-  plan.
+  plan, unless work is already partly implemented.
 - **1. Overview:** what gets built, where, in what order, and why in that order.
 - **2. Contracts:** exact and complete: names, types, constraints, required fields, error
   cases. The user decides contracts. Where the design leaves a name, a type or a constraint

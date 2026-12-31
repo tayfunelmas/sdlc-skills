@@ -55,8 +55,8 @@ skill carries the method.
 - **The documents hold the state.** They record which level is approved and which phase is
   next. A new session learns where the work stands from the documents, not from an earlier
   conversation.
-- **You control git.** The agent does not commit, and stages only when you tell it to. The
-  one exception is `/close-work`, after your go-ahead.
+- **You control git.** The agent commits only after you confirm.
+  It stages by one fixed rule: [what is staged](#what-is-staged).
 
 ### Four levels
 
@@ -134,7 +134,8 @@ For a feature that users see and work with, decide what the product does before 
 designed. The skill writes a product design doc one level per stop: the users and their
 requirements, then the concepts users work with and the flows through them, then each screen.
 Then it builds a prototype in the product's own frontend, with its components and
-conventions, one slice per stop. Only the data is fake, behind one sample-data boundary.
+conventions, one slice per stop. Only the data is fake, behind one sample-data boundary. The
+latest slice stays unstaged until the next one starts.
 
 Give feedback on the prototype in plain words or as a screenshot. When it is right, reply
 "level 4 approved". The skill writes what the technical design has to provide, and
@@ -217,8 +218,7 @@ have only the bar count, say so when you start the review.
 
 ```
 /implement-phase
-/implement-phase stage
-/implement-phase phase=3 stage Use the staging database snapshot for the migration test.
+/implement-phase phase=3 Use the staging database snapshot for the migration test.
 ```
 
 Start a new session for each phase. The skill checks the workspace, takes a short look at the
@@ -226,13 +226,33 @@ earlier phases, builds and tests the phase, and updates the plan, the design doc
 documentation. It never commits.
 
 - **Phase 1** writes only the contracts as real code, and stops for your review.
-- **`stage`** stages the phase's changes when the phase is done. Without it they stay
-  unstaged, so you can see them apart from earlier phases that are already staged.
-- **A long phase** is split into steps with checkpoints. At a checkpoint the agent writes
-  progress notes into the plan and stops. You compact the context and say "continue".
+- **The phase is marked "In progress" first,** and the agent writes into the plan what it is
+  about to do before each piece of work. When a run is cut off, for example because your
+  credits ran out, the plan shows what was half done, and the next run resumes it.
+- **A long phase** is split into steps with checkpoints. At a checkpoint the agent stops; you
+  compact the context and say "continue".
 - **Anything else you type** is a special instruction for this phase.
 
 The closing message explains how the component works and in which order to read the changes.
+
+#### What is staged
+
+A run leaves its changes **unstaged**, so `git diff` shows the latest work, and `git status`
+its new files. The run that starts the next piece of work first stages the piece before it,
+without asking: the next phase stages the last one, the review stages the last phase before
+its first fix, the next prototype slice stages the last slice, and the handover of the
+prototype stages the final one.
+
+A phase, a prototype slice, the fixes of a review and a change from answers or feedback say so
+before they change code: the progress notes of the plan, or for a prototype the product design
+doc, read "In progress", and "Last work" once it is done. Half-done work is never staged or
+committed unless you ask, and a resumed run stages nothing.
+
+The record does not list the files of the work, which can be hundreds. Every unstaged file is
+part of the latest work, except those it lists as "Not this work": files that already held
+other changes when the work started. So an edit you make yourself after a phase is done is
+staged with that phase. The plan is never staged. `/close-work` warns about every unstaged
+file, asks where it comes from when it cannot tell, and stages what you confirm.
 
 ### 6. Review the implementation
 
@@ -256,7 +276,7 @@ review on its own; that is a new invocation and your decision.
 
 ```
 /implement-plan
-/implement-plan stage bar=high
+/implement-plan bar=high
 ```
 
 When the change is simple and you do not need to read each phase on its own, this skill does
@@ -345,9 +365,10 @@ implementation:
 
 - **the plan's own state,** from "Written, awaiting approval" to "Reviewed";
 - **the phase table,** with the state of each phase and a "Next" row;
-- **the progress notes** of the phase in progress: what is done, the next step, the remaining
-  steps, and what is waiting for you. A session that was compacted, or a new one, continues
-  from here.
+- **the progress notes,** one entry about the latest work. "In progress": what is being done,
+  and for a phase what is done, what remains and what is waiting for you. A session that was
+  compacted or cut off, or a new one, continues from here. "Last work": the latest finished
+  work, whose unstaged changes the next one stages.
 
 Decisions, open questions and discoveries go into the documents when they happen, not at the
 end. An approval is recorded only when you give it explicitly.
@@ -539,14 +560,14 @@ may come in any order.
 
 | Command | What it does |
 |---|---|
-| `/design-product [task key or "description"] [sources] [stage]` | Writes a product design doc level by level, then builds a prototype on sample data, one slice per run. |
+| `/design-product [task key or "description"] [sources]` | Writes a product design doc level by level, then builds a prototype on sample data, one slice per run. |
 | `/start-work [task key or "description"]` | Analyzes the problem and writes level 1 into a new proposed design doc. |
 | `/design-change [design doc] [answers, "level N approved", or a change request]` | Writes level 2, then level 3, one per run. Applies a change request to an approved level. |
 | `/plan-implementation [design doc] [repository for the plan]` | Writes level 4 as an implementation plan with phases. Revises a plan. |
 | `/review-design [bar=…] [focus]` | Reviews the design doc and the plan; fixes at or above the bar, and simple findings below it. |
-| `/implement-phase [plan] [phase=N] [stage] [instructions]` | Implements one phase; resumes from the plan's progress notes. |
-| `/review-implementation [phases=A-B or comments] [bar=…] [rounds=N] [stage]` | Reviews code and documents, and runs the change; fixes at or above the bar with tests, and simple findings below it. With `comments`, handles what came back on the pull requests. |
-| `/implement-plan [plan] [stage] [bar=…] [rounds=N] [instructions]` | Implements every phase, then reviews, each in a sub-agent; asks you only what it cannot decide inside the design. |
+| `/implement-phase [plan] [phase=N] [instructions]` | Implements one phase; resumes from the plan's progress notes. |
+| `/review-implementation [phases=A-B or comments] [bar=…] [rounds=N]` | Reviews code and documents, and runs the change; fixes at or above the bar with tests, and simple findings below it. With `comments`, handles what came back on the pull requests. |
+| `/implement-plan [plan] [bar=…] [rounds=N] [instructions]` | Implements every phase, then reviews, each in a sub-agent; asks you only what it cannot decide inside the design. |
 | `/close-work [instructions]` | Finalizes the documents, then commits, merges the base branch in, pushes, handles pull requests and the changelog after your go-ahead. |
 
 **Existing code and documents**

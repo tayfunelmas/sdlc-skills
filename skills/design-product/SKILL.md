@@ -1,7 +1,7 @@
 ---
 name: design-product
 description: "Design a user-facing feature before its technical design: write a proposed product design doc one level at a time (users and requirements, product model and flows, screens), then build an interactive prototype in the product's own frontend on sample data, one slice per run, meant to become the final frontend. Stops for approval after each level and slice, handles feedback on the prototype, and ends with a handoff to the technical design."
-argument-hint: "[task key | \"description\"] [product design doc | sources] [answers | \"level N approved\" | feedback] [stage]"
+argument-hint: "[task key | \"description\"] [product design doc | sources] [answers | \"level N approved\" | feedback]"
 disable-model-invocation: true
 ---
 
@@ -27,7 +27,6 @@ All are optional and may come in any order.
   the frontend application that will hold the prototype.
 - On a later run: **answers** to open questions by number, **"level N approved"**, a
   **change request**, or **feedback** on the prototype: an observation or a screenshot.
-- **`stage`:** stage the files of the slice when it is built (git.md, section 1).
 
 ## Reads
 
@@ -40,8 +39,8 @@ All are optional and may come in any order.
 
 - A new proposed product design doc, from the product-design skeleton, one level per run.
 - At level 4: the prototype in the frontend application, one slice per run, and section 6.
-- No backend code, no API contracts, no database changes. Nothing is committed, and nothing
-  is staged without `stage`.
+- No backend code, no API contracts, no database changes. Nothing is committed.
+- Staged: the slice before, when a slice starts, and the last slice at the handover. The latest slice stays unstaged.
 
 ## Stops
 
@@ -84,10 +83,14 @@ Find the layout and the task (workspace.md, sections 1 and 2), then the product 
 | A level awaiting approval | answers or questions | Handle them (stops.md, section 4), and stop. |
 | Level 1 or 2 awaiting approval | "level N approved" | Record the approval, then write the next level: step 5 or 6. |
 | Level 3 awaiting approval | "level 3 approved" | Record the approval, then start the prototype: step 7. |
-| Level 4 in progress | feedback | Handle it: step 9. |
-| Level 4 in progress | nothing else | Build the next slice: step 8. |
+| Level 3 approved, level 4 not started | nothing else | Start the prototype: step 7. |
+| Levels 1 to 3 approved, level 4 "Out of date" | nothing else | Revise the slices in 6.3, set level 4 to "In progress, slice k of m", and go on with step 8. Keep the entry under 6.3. |
+| Level 4 in progress or built, and the entry under 6.3 is "In progress" for a change from feedback | anything | Finish that change by step 9 and stop, so that the user sees it before a slice stages it. |
+| Level 4 in progress or built, awaiting approval | feedback | Handle it: step 9. |
+| Level 4 in progress | nothing else | Finish the slice that is "In progress", or else build the next one: step 8. When every slice is built, set "Built, awaiting approval" and stop. |
 | Level 4 built, awaiting approval | "level 4 approved" | Hand over: step 10. |
-| Any level approved | a change request | Apply it (stops.md, section 4). A change to levels 1 to 3 sets level 4 to "Out of date" and names the slices it affects. |
+| Level 4 built, awaiting approval | nothing else | Say that it awaits approval, and stop. |
+| Any level approved | a change request | Apply it (stops.md, section 4). A change to levels 1 to 3 sets level 4 to "Out of date" and names the slices it affects. A change to the prototype is recorded as feedback is (step 9). |
 | Level 4 approved | nothing else | Say so, name `/start-work`, and stop. |
 
 ### 2. Read the task and its sources
@@ -191,7 +194,7 @@ state of each repository (git.md, section 2).
 
 Write section 6: where the prototype runs, the sample-data boundary, and the slices. Slice 1
 is the boundary and the entry point; then one slice per screen or flow, in the order of the
-main flow.
+main flow. When section 6 exists already, revise it and keep the entry under 6.3.
 
 Build slice 1, by the rules of step 8: the sample-data boundary with its sample data, and the
 route and navigation entry that lead to the feature. Then stop: the boundary is the
@@ -217,6 +220,11 @@ Build the screens of the next slice as production code, by the frontend's own co
 - keyboard access, visible focus and labels on every control; a layout that works in every
   mode of the application shell and on a narrow screen.
 
+Before you change any code, stage the latest work by the entry under 6.3 (git.md, sections 1
+and 3), mark the slice "In progress" and level 4 "In progress, slice k of m", and write the "In
+progress" entry under 6.3 in its place. A slice that is already "In progress" was cut off: go
+on with it, stage nothing, and keep the "Not this work" list of an entry of this slice.
+
 The prototype has to be interactive enough to judge the flow. Every primary control changes
 what the user sees; a change of type changes the fields; filters combine and reset; an action
 moves the item through its states in the sample data. A button that does nothing, a repeated
@@ -235,15 +243,17 @@ heading or a placeholder layout makes the flow impossible to judge, so none is l
 the labels, the routes, the translation keys and the tests. A discovery that changes what the
 product does is an open question, not a quiet fix.
 
-Mark the slice "Built" in 6.3 and the status as "In progress, slice k of m", or "Built,
-awaiting approval" after the last slice. With `stage`, stage the slice's files by path. Stop
-with the closing message, adding: how to open the slice, the commands you ran and their
-results, and what is sample data.
+Turn the entry under 6.3 into "Last work", then mark the slice "Built" in 6.3 and the status
+as "In progress, slice k of m", or "Built, awaiting approval" after the last slice. Stop with
+the closing message, adding: how to open the slice, the commands you ran and their results,
+and what is sample data.
 
 ### 9. Handle feedback on the prototype
 
 Find the template and the state that produce what the user describes before you change
-anything. Make the smallest change that fixes it, and check it as step 8 does.
+anything. Record the feedback in the entry under 6.3 before your first edit, and stage
+nothing (git.md, section 3). Make the smallest change that fixes it, and check
+it as step 8 does.
 
 Feedback that changes what the product does, rather than how a screen does it, is a change
 request: correct the highest level it affects first (stops.md, section 4), then the
@@ -251,9 +261,11 @@ prototype. Stop with what changed.
 
 ### 10. Hand over to the technical design
 
-Record the approval of level 4. Write section 7 from section 6.2 and the screens: what the
-technical design has to provide, in product terms. Do not design the API, the schema or the
-services; that is the design doc's work, and its level 1 starts from this section.
+Finish what is "In progress" under 6.3 first. Stage the latest work and set the entry to
+"None." (git.md, sections 1 and 3). Write section 7 from section 6.2 and the screens: what
+the technical design has to provide, in product terms. Do not design the API, the schema or
+the services; that is the design doc's work, and its level 1 starts from this section. Record
+the approval of level 4 last, so that a handover that was cut off is run again.
 
 Stop with the closing message: the product decisions made, the screens built, what is sample
 data and what needs the backend, and `/start-work` with this document as the next step.

@@ -208,7 +208,15 @@ outside this boundary is meant to stay in the product. -->
 | 1 | Sample data and entry point | <route, navigation entry> | Not started |
 | 2 | <screen or flow> | <4.n> | Not started |
 
-<!-- States of a slice: "Not started", "Built" with its date. -->
+<!-- States of a slice: "Not started", "In progress", "Built" with its date. -->
+
+<!-- Below, one entry about the latest work, by sdlc-method/git.md, section 3: "In progress"
+while a slice or a change from feedback is being built, "Last work" when it is done. "None."
+before slice 1. -->
+
+**Last work:** <slice k>, <YYYY-MM-DD>
+
+- **Not this work:** <unstaged files that are not part of it, per repository, or "none">
 
 ## 7. Handoff to the technical design
 

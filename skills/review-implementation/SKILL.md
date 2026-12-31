@@ -1,7 +1,7 @@
 ---
 name: review-implementation
 description: "Review implemented code together with its design doc and plan, for the whole work or for selected phases, capped by a severity bar and by the boundaries the design records. Fixes findings at or above the bar, each with a test, and simple ones below it, and lists the rest. Also handles the comments and failed checks of the task's pull requests."
-argument-hint: "[plan | design doc] [phases=A-B | comments] [bar=low|medium|high|critical] [rounds=N] [stage] [focus | intent]"
+argument-hint: "[plan | design doc] [phases=A-B | comments] [bar=low|medium|high|critical] [rounds=N] [focus | intent]"
 disable-model-invocation: true
 ---
 
@@ -23,8 +23,6 @@ All are optional and may come in any order.
   `critical`. The default is `medium`.
 - **`rounds=N`:** the most review rounds to run. The default is 2: one full review, then one
   check of the fixes.
-- **`stage`:** stage the fixes when the review is done. Without it they stay unstaged, apart
-  from the implementation.
 - **Focus:** a part or a concern to look at first.
 - **Intent:** for a change that has no design doc, what it is meant to do and which decisions
   are settled. The review measures the code against that.
@@ -47,10 +45,12 @@ All are optional and may come in any order.
 - Fixes for findings at or above the bar, and for simple ones below it: code, a test that fails
   without the fix, and the documents the fix affects.
 - A finding that needs the user's decision becomes a question, not a fix.
-- Every finding in section 9 of the plan: the fixed ones with their fixes, and those turned
-  into questions, declined or left below the bar. A later review builds on that record.
+- Every finding in section 9 of the plan, before the first fix: the fixed ones with their
+  fixes, and those turned into questions, declined or left below the bar. A later review
+  builds on that record.
 - The review result in the plan's status: date, bar and scope.
-- Staged changes only with `stage`. It always asks before committing.
+- The entry of its fixes in the plan's progress notes, before the first one.
+- Staged: the work before the review, before the first fix. The fixes stay unstaged. It always asks before committing.
 - With `comments`: replies on the pull requests, only after the user's go-ahead.
 
 ## Stops
@@ -85,7 +85,9 @@ Find the layout and the task, then the plan and the design doc (workspace.md, se
 
 | What exists | Do |
 |---|---|
-| This session already reviewed, or the invocation names the findings file of an earlier review or a finding of section 9 of the plan, and the reply holds answers or asks for a fix | Apply them, update their rows in section 9 of the plan, run the checks for what changed, and stop. |
+| The progress notes say "In progress" for a change to finished work (git.md, section 3) | Finish it by the entry, run the checks for it, close the entry, and stop, so that the user sees it before anything stages it. |
+| The progress notes say "In progress" for the fixes of a review | A review was cut off. Do step 2, finish every finding marked "To fix" by step 6, also those outside what this run was asked for, then take the row below that fits. |
+| This session already reviewed, or the invocation names the findings file of an earlier review or a finding of section 9 of the plan, and the reply holds answers or asks for a fix | Apply them as a change to finished work (git.md, section 3), update their rows in section 9 of the plan, run the checks for what changed, and stop. |
 | The user asks to post the replies that were drafted, also together with `comments` | Follow section 5 of [references/pull-request-comments.md](references/pull-request-comments.md), and stop. |
 | `comments` in the invocation | Do step 2, then follow sections 1 to 4 of that file, which says where it departs from the steps below. |
 | A plan, and `phases=` in the invocation | Review those phases. |
@@ -109,6 +111,8 @@ Find the layout and the task, then the plan and the design doc (workspace.md, se
 - section 5 (boundaries) and section 8 (decisions) of the design doc first. What they settle
   is not reopened;
 - section 9 of the plan, the findings of earlier reviews. Do not raise one again as new. A
+  finding marked "To fix" is from a review that was cut off: take it up again, and when its
+  fix is already in the code, check its test and documents and mark it "Fixed". A
   recorded fix that no longer holds is a finding under its old number; so is a finding left
   below an earlier bar that is simple, or at or above this one. A declined finding is not
   raised again. Check that each earlier finding that was not fixed still exists in the code;
@@ -181,6 +185,17 @@ file up to date.
 Fix the findings at or above the bar and the simple ones below it (review.md, section 2), in
 order of severity, by review.md, section 5, and implementing.md.
 
+Before the first fix, so that a review that is cut off can be followed:
+
+1. Stage the latest work and write the "In progress" entry for the fixes of this review
+   (git.md, sections 1 and 3). When the notes already hold that entry, a review was cut
+   off: stage nothing and go on with it. While a phase is in progress, stage nothing: the
+   fixes go into its entry. Without a plan, stage nothing.
+2. Add the subsection of this review to section 9 of the plan, which you create when an older
+   plan lacks it (templates/implementation-plan.md), with every finding of the findings file:
+   its severity, place, what is wrong and its scenario, its status ("To fix" for the ones you
+   are about to fix), and the reason for those you will not fix.
+
 - Write the test that shows the defect before the fix (implementing.md, section 3).
 - Change the documents the fix affects in the same step, including section 6 and Appendix A
   of the design doc when tests change.
@@ -188,16 +203,16 @@ order of severity, by review.md, section 5, and implementing.md.
 - A fix that would change a contract, the design's approach or the scope is a question for
   the user, not a fix.
 
-Bring the findings file up to date after each fix.
+Bring the findings file and section 9 up to date after each fix.
 
 ### 7. Later rounds
 
 Up to the limit of `rounds=`, each later round checks the fixes of the round before it and
 nothing else (review.md, section 6). With `rounds=1` no fix is checked; say so in the closing
-message.
+message. A finding of a later round goes into section 9 as "To fix" before you fix it.
 
-To see the fixes: when the work under review is committed or staged, `git diff` shows exactly
-what the review changed. Otherwise go by the findings file.
+To see the fixes: when the work under review is committed or staged, `git diff` and the new
+files in `git status` show what the review changed. Otherwise go by the findings file.
 
 ### 8. Run the checks
 
@@ -218,13 +233,15 @@ section 7 of the plan with its evidence.
 
 - When the review covered the whole work: set the plan to "Reviewed, bar <severity>" with
   the date, and the Implementation row of the design doc to "Reviewed".
-- Add a subsection for this review to section 9 of the plan, which you create when an older
-  plan lacks it (templates/implementation-plan.md), with every finding of the findings file:
-  its severity, place, what is wrong and its scenario, its status, and the fix with its test
-  or the reason it was not fixed. Set the status of earlier findings that this review fixed,
-  or found gone from the code. Without a plan, the closing message is the only record; say
-  so.
-- With `stage` in the invocation, stage the fixes by path (git.md, section 1). Do not commit without asking (git.md, section 1).
+- Complete the subsection of this review in section 9 of the plan (step 6, or add it now when
+  nothing was fixed): every finding of the findings file, its status, and the fix with its
+  test or the reason it was not fixed. Set the status of earlier findings that this review
+  fixed, or found gone from the code. Without a plan, the closing message is the only record;
+  say so.
+- Leave the fixes unstaged. Turn an "In progress" entry for the fixes of a review into "Last
+  work" once no finding is left "To fix", whether this run or a cut-off one wrote it, also
+  when this run fixed nothing. With no such entry, keep the one there is. While a phase is in
+  progress, leave its entry. Do not commit without asking (git.md, section 1).
 
 Then stop with the closing message of review.md, section 8. Under questions, declined and
 below the bar, list the earlier findings of section 9 that are still not fixed beside the new

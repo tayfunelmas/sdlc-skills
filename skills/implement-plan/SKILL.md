@@ -1,7 +1,7 @@
 ---
 name: implement-plan
 description: "Implement every phase of an approved implementation plan in one go, then review the implementation. Each phase and the review run in a sub-agent with a fresh context, following implement-phase and review-implementation. Answers the open questions that stay inside the approved design, asks the user only the rest, and reports once at the end. Never commits; /close-work comes next."
-argument-hint: "[plan] [stage] [bar=low|medium|high|critical] [rounds=N] [special instructions for every phase]"
+argument-hint: "[plan] [bar=low|medium|high|critical] [rounds=N] [special instructions for every phase]"
 disable-model-invocation: true
 ---
 
@@ -24,8 +24,6 @@ work stands from the documents, and the review is done by eyes that did not writ
 All are optional and may come in any order.
 
 - **Plan:** its path. Without one, the plan of the current task is used.
-- **`stage`:** passed to every run. Each phase and the review stage their own changes when
-  they are done. Without it, everything stays unstaged.
 - **`bar=`, `rounds=`:** passed to the review. The defaults are those of
   `review-implementation`.
 - **"Plan approved":** the approval of the plan, when it has not been recorded yet. The first
@@ -47,8 +45,8 @@ All are optional and may come in any order.
 - Each decision the skill makes reaches section 6 of the plan through the next run, marked as
   the agent's.
 - A run log in the session's scratch directory, not in a repository.
-- Staged changes only with `stage`. Nothing is committed: `/close-work` commits, after the
-  user's go-ahead.
+- A run that starts new work stages the work before it, without asking (git.md, section 1). Nothing is
+  committed: `/close-work` commits, after the user's go-ahead.
 
 ## Stops
 
@@ -90,6 +88,7 @@ status.
 | Plan "Written, awaiting approval", otherwise | Say that the plan needs approval first, and stop. |
 | Level 4 is "Out of date" in the design doc | Say that `/plan-implementation` has to revise the plan first, and stop. |
 | This session stopped with questions, and the reply answers them | Take the answers as the user's decisions and continue the loop of step 3, or the review of step 5, where it stopped. |
+| The progress notes say "In progress" for the fixes of a review or a change being applied (git.md, section 3) | Step 2, then finish it: the review of step 5 for its fixes, a follow-up run (step 7) for a change. Then take the row that fits. |
 | A phase is not "Done" | Step 2, then the loop of step 3. |
 | Every phase is "Done", and the plan is not reviewed | Step 2, then the review of step 5. |
 | The plan is "Reviewed" | Say so, name `/close-work`, and stop. |
@@ -174,8 +173,8 @@ for it first (step 7).
 
 ### 5. The review
 
-Start one run that follows `review-implementation` for every phase, with `bar=`, `rounds=`
-and `stage` from the invocation. Its brief asks for the path of its findings file.
+Start one run that follows `review-implementation` for every phase, with `bar=` and `rounds=`
+from the invocation. Its brief asks for the path of its findings file.
 
 When it ends, handle its questions by step 4. Answers that need a change go to one more run of
 `review-implementation`, with the answers and the path of the findings file, so that it
@@ -195,8 +194,8 @@ to rebuild their picture of the work, so explain; do not list files.
 2. **How it works:** a few sentences on the whole change, then one or two per phase, with
    links to the design sections it implements.
 3. **How to read the changes:** the contracts first, with section 2 of the plan beside the
-   code, then each phase in reading order, then the review's fixes. Say how to see the diff:
-   staged or unstaged.
+   code, then each phase in reading order, then the review's fixes. Say what is staged and
+   what is unstaged; the unstaged changes are the latest work, usually the review's fixes.
 4. **Decisions made by the agent:** each with the question, the choice and the reason, and
    where it was recorded. These are the ones to check.
 5. **Review:** the result, the fixed findings in one line each, the declined ones with their
@@ -223,8 +222,8 @@ A run knows only its brief. Give it:
   it with the file-reading tool and follows it step by step, with the paths in it relative to
   that file. A sub-agent cannot start a skill as a command.
 - **The working directory and the plan's path.**
-- **The arguments** as the user would type them: `stage`, `bar=`, `rounds=`,
-  "plan approved", and the special instructions.
+- **The arguments** as the user would type them: `bar=`, `rounds=`, "plan approved", and the
+  special instructions.
 - **The answers:** each question with its answer and who decided it, the user or the agent.
   The run records each answer as a row in section 6 of the plan, starting with
   "Agent decision:" when the agent decided it, removes the question from section 8, and acts
@@ -241,7 +240,8 @@ A run knows only its brief. Give it:
     questions <n>`, and for a review, the path of its findings file.
 
 **A follow-up run** applies answers that no run of a skill can take. Its brief names the
-answers, the phase or the review they concern, and the rules to follow: implementing.md,
+answers, the phase or the review they concern, and the rules to follow: git.md, implementing.md,
 including section 7 on keeping the documents true, and for a finding, review.md, section 5.
-It runs the checks for what it changed and ends with what changed, the checks and the result
+It records its change in the progress notes as git.md, section 3 says, and stages nothing. It
+runs the checks for what it changed and ends with what changed, the checks and the result
 line.
