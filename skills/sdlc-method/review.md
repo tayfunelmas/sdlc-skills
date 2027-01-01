@@ -139,11 +139,19 @@ A reviewer who wrote the work reads what was meant, not what is there.
 3. **Questions for you:** each put so that it can be decided from the chat alone
    ([stops.md](stops.md), section 3).
 4. **Declined:** each with its reason.
-5. **Below the bar:** one line each, not fixed, with what a fix would take or what the user
-   would have to decide, and the follow-up you recommend: fix now, a task of its own for a
-   larger change, or one shared task for the small rest. Offer to create the tasks in the
-   tracker, and create them only after the user agrees. A finding that is fixed now gets no
-   task.
+5. **Below the bar:** not fixed. For each, in short: the follow-up you recommend and why, what
+   the fix would take, and what happens if it waits. The first that matches decides:
+   - **A task of its own:** the fix needs a design, a review or a release of its own.
+   - **Fix now:** the fix is small, and this change caused the finding or already touches its
+     code. When something is open, put the question with your recommendation; while it is
+     not answered, the finding belongs to the shared task.
+   - **One shared task:** the rest, sorted into "needs a decision" and "can wait", where the
+     harm is too small to be worth touching the code now.
+
+   Findings with one cause get one follow-up. The user can move any finding. Offer to create
+   the tasks in the tracker, and create them only after the user agrees. A finding that is
+   fixed now gets no task. Each task can be done without the report: the scenario, the code,
+   the fix, the test, and what is still to be decided.
 6. **Checks:** the commands and their results, and what was not run.
 7. **What changed where:** the document sections and the files, and the state in git.
 8. **Next:** the next command.
