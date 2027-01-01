@@ -140,7 +140,10 @@ A reviewer who wrote the work reads what was meant, not what is there.
    ([stops.md](stops.md), section 3).
 4. **Declined:** each with its reason.
 5. **Below the bar:** one line each, not fixed, with what a fix would take or what the user
-   would have to decide. The user can ask for any of them to be fixed.
+   would have to decide, and the follow-up you recommend: fix now, a task of its own for a
+   larger change, or one shared task for the small rest. Offer to create the tasks in the
+   tracker, and create them only after the user agrees. A finding that is fixed now gets no
+   task.
 6. **Checks:** the commands and their results, and what was not run.
 7. **What changed where:** the document sections and the files, and the state in git.
 8. **Next:** the next command.
